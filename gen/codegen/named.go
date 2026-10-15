@@ -65,7 +65,7 @@ func genNamedPkgNamedVar(ctx *Context, w *writer.GoWriter) {
 			fn = "Rgba"
 
 			temp = append(temp, ',', ' ')
-			temp = appendFormatFloatPrec(temp, float64(nc.RGBA[3])/math.MaxUint8, AlphaPrecision)
+			temp = appendFloat(temp, float64(nc.RGBA[3])/math.MaxUint8, AlphaPrecision)
 		}
 
 		if i > 0 {

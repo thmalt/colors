@@ -17,8 +17,10 @@ const (
 	DefaultPrecision = 6
 	AlphaPrecision   = DefaultPrecision
 
-	AppendFloatFormatNormalizedPrecFuncName = "appendFormatNormalizedFloatPrec"
-	AppendFloatFormatPrecFuncName           = "appendFormatFloatPrec"
+	DebugPrecision = 8
+
+	AppendFloatFuncName  = "appendFloat"
+	snapToAnchorFuncName = "snapToAnchor"
 
 	PanicUnreachable = `panic("unreachable")`
 
@@ -83,4 +85,12 @@ func ModuleAndPathByType(a any) (module string, path string) {
 	path = "." + strings.TrimPrefix(pkgPath, module)
 
 	return module, path
+}
+
+func genFloat(x float64) string {
+	s := formatFloat(snapToAnchor(x), shortest)
+	if strings.IndexByte(s, '.') >= 0 {
+		return s
+	}
+	return s + ".0"
 }

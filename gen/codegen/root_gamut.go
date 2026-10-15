@@ -101,7 +101,7 @@ func rootPkgInGamutGroup(ctx *Context, w *writer.GoWriter, eps string) []groupSp
 }
 
 func formatGamutBound(v float64, eps string, lower bool) string {
-	v = normalizeFloat(v)
+	v = snapToAnchor(v)
 	if v == 0 {
 		if lower {
 			return "-" + eps
@@ -110,7 +110,7 @@ func formatGamutBound(v float64, eps string, lower bool) string {
 	}
 
 	if v < 0 {
-		return formatFloat(v) + "-" + eps
+		return formatFloat(v, shortest) + "-" + eps
 	}
-	return formatFloat(v) + "+" + eps
+	return formatFloat(v, shortest) + "+" + eps
 }

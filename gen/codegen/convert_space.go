@@ -312,7 +312,7 @@ func genConvertPkgSpacePair(ctx *Context, w *writer.GoWriter, from, to *model.Sp
 				count := 0
 
 				for j, v := range inputVars {
-					f := normalizeFloat(op.Matrix[i*l+j])
+					f := snapToAnchor(op.Matrix[i*l+j])
 					if f == 0 {
 						continue
 					}
@@ -337,7 +337,7 @@ func genConvertPkgSpacePair(ctx *Context, w *writer.GoWriter, from, to *model.Sp
 							varName = ""
 						}
 					} else {
-						sub.Write(formatFloat(f), '*', v)
+						sub.Write(formatFloat(f, shortest), '*', v)
 						varName = ""
 					}
 				}

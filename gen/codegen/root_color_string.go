@@ -18,20 +18,14 @@ func genRootPkgColorStringMethod(ctx *Context, w *writer.GoWriter) {
 	w.LineWriteln("buf := arr[:0]")
 
 	w.Separate()
-	w.If("!c.space.IsValid()")
-	w.LineWriteln(`buf = append(buf, "Color(<invalid space: "...)`)
-	w.LineWriteln("buf = strconv.AppendUint(buf, uint64(c.space), 10)")
-	w.LineWriteln("buf = append(buf, '>', ')')")
-	w.Return("string(buf)")
-	w.End()
-
-	w.Separate()
 	w.Switch("c.space")
+	w.Case(ctx.SpacePkg.Join("InvalidSpace"))
+	w.Return("string(c.appendDebug(buf, ", DebugPrecision, ", false))")
 
 	funcNames := make([]string, len(ctx.BuiltSpaces))
 	for _, group := range groups {
 		for _, index := range group.Indexes {
-			funcNames[index] = "appendFormat" + group.Spaces[0].Name
+			funcNames[index] = "appendFormat" + group.Spaces[0].Name + "Like"
 		}
 	}
 
@@ -53,18 +47,15 @@ func genRootPkgColorStringMethod(ctx *Context, w *writer.GoWriter) {
 	}
 
 	w.Default()
-	w.LineWriteln(`buf = append(buf, "Color(<unhandled space: "...)`)
-	w.LineWriteln("buf = strconv.AppendUint(buf, uint64(c.space), 10)")
-	w.LineWriteln("buf = append(buf, '>', ')')")
-	w.Return("string(buf)")
+	w.Return("string(c.appendDebug(buf, ", DebugPrecision, ", c.space.IsValid()))")
 	w.End()
 
 	w.Separate()
 
-	w.If("alpha := normalizeFloat(c.alpha); alpha != 1")
+	w.If("alpha := ", snapToAnchorFuncName, "(c.alpha); alpha != 1")
 	w.LineWriteln("buf = append(buf, ' ', '/', ' ')")
 	w.LineWrite("buf = ")
-	w.Write(AppendFloatFormatPrecFuncName, "(buf, ")
+	w.Write(AppendFloatFuncName, "(buf, ")
 	w.Write("alpha, ", AlphaPrecision)
 	w.Writeln(")")
 	w.End()
@@ -74,7 +65,30 @@ func genRootPkgColorStringMethod(ctx *Context, w *writer.GoWriter) {
 
 	w.Separate()
 	w.Return("string(buf)")
+	w.End()
 
+	w.Separate()
+	// func (c Color) appendDebug(buf []byte, prec int, unhandled bool) []byte
+	w.Method("c Color", "appendDebug")
+	w.FuncParams("buf []byte, prec int, unhandled bool")
+	w.FuncResults("[]byte")
+	w.FuncBody()
+	w.LineWriteln(`buf = append(buf, "Color{"...)`)
+	w.LineWriteln("buf = append(buf, c.space.String()...)")
+	w.LineWriteln("buf = append(buf, ' ', '[')")
+	for i := range ctx.MaxChannelCount {
+		if i > 0 {
+			w.LineWriteln("buf = append(buf, ' ')")
+		}
+		w.LineWriteln("buf = appendFloat(buf, c.c", i+1, ", prec)")
+	}
+	w.LineWriteln(`buf = append(buf, " / "...)`)
+	w.LineWriteln("buf = appendFloat(buf, c.alpha, prec)")
+	w.LineWriteln("buf = append(buf, ']')")
+	w.If("unhandled")
+	w.LineWriteln(`buf = append(buf, " unhandled"...)`)
+	w.End()
+	w.Return("append(buf, '}')")
 	w.End()
 
 	vars = appendVars(vars[:0], "c", ctx.MaxChannelCount)
@@ -115,27 +129,21 @@ func rootPkgColorStringsSpace(ctx *Context, w *writer.GoWriter) []groupSpaceValu
 				w.Writeln("' ')")
 			}
 
-			w.LineWrite("dst = ", AppendFloatFormatNormalizedPrecFuncName, "(dst, ")
+			w.LineWrite("dst = ", AppendFloatFuncName, "(dst, ")
 			percent := ch.Unit == model.UnitPercent
 			w.Write("c", i+1)
-
 			if percent {
 				w.Write("*100")
 			}
-
 			w.Write(", ")
-
 			prec := ch.Precision
 			if prec == 0 {
 				prec = DefaultPrecision
 			}
-
 			if percent {
 				prec = max(0, prec-2)
 			}
-
 			w.Write(prec)
-
 			w.Writeln(")")
 
 			if percent && i == len(space.Channels)-1 {

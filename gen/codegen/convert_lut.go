@@ -62,7 +62,7 @@ func genConvertPkgPrecomputedLUT(w *writer.GoWriter, bits int) {
 				w.Write(' ')
 			}
 		}
-		w.Write(formatFloat(v), ',')
+		w.Write(formatFloat(v, shortest), ',')
 	}
 	w.End()
 
@@ -76,7 +76,7 @@ func genConvertPkgPrecomputedLUT(w *writer.GoWriter, bits int) {
 				w.Write(' ')
 			}
 		}
-		w.Write(formatFloat(v), ',')
+		w.Write(formatFloat(v, shortest), ',')
 	}
 	w.End()
 

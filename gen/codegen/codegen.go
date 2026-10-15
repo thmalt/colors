@@ -21,7 +21,7 @@ func emitGoFile(ctx *Context, pkg Pkg, w *writer.GoWriter, filename string, emit
 
 	written := w.SaveGoFile(filepath.Join(path, filename), pkgName, ctx.Opts.ForceWrite)
 	if written {
-		fmt.Println("  Generate file", filename)
+		fmt.Println("· Generate file", filename)
 	}
 }
 

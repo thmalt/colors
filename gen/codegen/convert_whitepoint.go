@@ -17,9 +17,9 @@ func genConvertPkgWhitePoint(ctx *Context, w *writer.GoWriter) bool {
 		name := whitepoint.Name
 		privateName := toLowerCaseFirstWord(name)
 
-		w.LineWriteln(privateName, "X = ", formatNormalizedFloat(xyz[0]))
-		w.LineWriteln(privateName, "Y = ", formatNormalizedFloat(xyz[1]))
-		w.LineWriteln(privateName, "Z = ", formatNormalizedFloat(xyz[2]))
+		w.LineWriteln(privateName, "X = ", genFloat(xyz[0]))
+		w.LineWriteln(privateName, "Y = ", genFloat(xyz[1]))
+		w.LineWriteln(privateName, "Z = ", genFloat(xyz[2]))
 
 		w.Separate()
 

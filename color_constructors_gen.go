@@ -636,7 +636,7 @@ func LchD50(l, c, h float64) Color {
 		space: space.LchD50,
 		c1:    l,
 		c2:    c,
-		c3:    h,
+		c3:    wrap360(h),
 		alpha: 1,
 	}
 }
@@ -652,7 +652,7 @@ func LchD50Alpha(l, c, h, alpha float64) Color {
 		space: space.LchD50,
 		c1:    l,
 		c2:    c,
-		c3:    h,
+		c3:    wrap360(h),
 		alpha: alpha,
 	}
 }
@@ -698,7 +698,7 @@ func LchD65(l, c, h float64) Color {
 		space: space.LchD65,
 		c1:    l,
 		c2:    c,
-		c3:    h,
+		c3:    wrap360(h),
 		alpha: 1,
 	}
 }
@@ -714,7 +714,7 @@ func LchD65Alpha(l, c, h, alpha float64) Color {
 		space: space.LchD65,
 		c1:    l,
 		c2:    c,
-		c3:    h,
+		c3:    wrap360(h),
 		alpha: alpha,
 	}
 }
@@ -760,7 +760,7 @@ func LchuvD50(l, c, h float64) Color {
 		space: space.LchuvD50,
 		c1:    l,
 		c2:    c,
-		c3:    h,
+		c3:    wrap360(h),
 		alpha: 1,
 	}
 }
@@ -776,7 +776,7 @@ func LchuvD50Alpha(l, c, h, alpha float64) Color {
 		space: space.LchuvD50,
 		c1:    l,
 		c2:    c,
-		c3:    h,
+		c3:    wrap360(h),
 		alpha: alpha,
 	}
 }
@@ -822,7 +822,7 @@ func LchuvD65(l, c, h float64) Color {
 		space: space.LchuvD65,
 		c1:    l,
 		c2:    c,
-		c3:    h,
+		c3:    wrap360(h),
 		alpha: 1,
 	}
 }
@@ -838,7 +838,7 @@ func LchuvD65Alpha(l, c, h, alpha float64) Color {
 		space: space.LchuvD65,
 		c1:    l,
 		c2:    c,
-		c3:    h,
+		c3:    wrap360(h),
 		alpha: alpha,
 	}
 }
@@ -884,7 +884,7 @@ func Oklch(l, c, h float64) Color {
 		space: space.Oklch,
 		c1:    l,
 		c2:    c,
-		c3:    h,
+		c3:    wrap360(h),
 		alpha: 1,
 	}
 }
@@ -900,7 +900,7 @@ func OklchAlpha(l, c, h, alpha float64) Color {
 		space: space.Oklch,
 		c1:    l,
 		c2:    c,
-		c3:    h,
+		c3:    wrap360(h),
 		alpha: alpha,
 	}
 }
@@ -913,7 +913,7 @@ func OklchAlpha(l, c, h, alpha float64) Color {
 func Hsl(h, s, l float64) Color {
 	return Color{
 		space: space.Hsl,
-		c1:    h,
+		c1:    wrap360(h),
 		c2:    s,
 		c3:    l,
 		alpha: 1,
@@ -929,7 +929,7 @@ func Hsl(h, s, l float64) Color {
 func HslAlpha(h, s, l, alpha float64) Color {
 	return Color{
 		space: space.Hsl,
-		c1:    h,
+		c1:    wrap360(h),
 		c2:    s,
 		c3:    l,
 		alpha: alpha,
@@ -944,7 +944,7 @@ func HslAlpha(h, s, l, alpha float64) Color {
 func Hsv(h, s, v float64) Color {
 	return Color{
 		space: space.Hsv,
-		c1:    h,
+		c1:    wrap360(h),
 		c2:    s,
 		c3:    v,
 		alpha: 1,
@@ -960,7 +960,7 @@ func Hsv(h, s, v float64) Color {
 func HsvAlpha(h, s, v, alpha float64) Color {
 	return Color{
 		space: space.Hsv,
-		c1:    h,
+		c1:    wrap360(h),
 		c2:    s,
 		c3:    v,
 		alpha: alpha,
@@ -975,7 +975,7 @@ func HsvAlpha(h, s, v, alpha float64) Color {
 func Hwb(h, w, b float64) Color {
 	return Color{
 		space: space.Hwb,
-		c1:    h,
+		c1:    wrap360(h),
 		c2:    w,
 		c3:    b,
 		alpha: 1,
@@ -991,7 +991,7 @@ func Hwb(h, w, b float64) Color {
 func HwbAlpha(h, w, b, alpha float64) Color {
 	return Color{
 		space: space.Hwb,
-		c1:    h,
+		c1:    wrap360(h),
 		c2:    w,
 		c3:    b,
 		alpha: alpha,

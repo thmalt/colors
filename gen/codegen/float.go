@@ -4,28 +4,24 @@ import (
 	"bytes"
 	"math"
 	"strconv"
-	"strings"
 )
 
-func normalizeFloat(x float64) float64 {
-	const eps = 1e-15
+const shortest = -1
+const anchorEps = 1e-15
 
-	if math.Abs(x) < eps {
+func snapToAnchor(x float64) float64 {
+	switch {
+	case math.Abs(x) < anchorEps:
 		return 0
-	}
-
-	if math.Abs(x-1) < eps {
+	case math.Abs(x-1) < anchorEps:
 		return 1
-	}
-
-	if math.Abs(x+1) < eps {
+	case math.Abs(x+1) < anchorEps:
 		return -1
 	}
-
 	return x
 }
 
-func appendFormatFloatPrec(dst []byte, x float64, precision int) []byte {
+func appendFloat(dst []byte, x float64, prec int) []byte {
 	switch x {
 	case 0:
 		return append(dst, '0')
@@ -36,97 +32,75 @@ func appendFormatFloatPrec(dst []byte, x float64, precision int) []byte {
 	}
 
 	start := len(dst)
-	dst = strconv.AppendFloat(dst, x, 'f', precision, 64)
-
-	n := len(dst)
+	dst = strconv.AppendFloat(dst, x, 'f', prec, 64)
 
 	// Trim trailing zeros and the decimal point.
 	if bytes.IndexByte(dst[start:], '.') >= 0 {
+		n := len(dst)
 		for n > start && dst[n-1] == '0' {
 			n--
 		}
 		if n > start && dst[n-1] == '.' {
 			n--
 		}
-
 		dst = dst[:n]
 	}
 
 	// Normalize negative zero.
-	if n-start == 2 && dst[start+1] == '0' && dst[start] == '-' {
-		dst[start] = '0'
-		dst = dst[:start+1]
+	if string(dst[start:]) == "-0" {
+		dst = append(dst[:start], '0')
 	}
 
 	return dst
 }
 
-func appendFormatNormalizedFloatPrec(dst []byte, x float64, precision int) []byte {
-	return appendFormatFloatPrec(dst, normalizeFloat(x), precision)
-}
-
-func formatFloatPrec(x float64, precision int) string {
-	switch x {
-	case 0:
-		return "0"
-	case 1:
-		return "1"
-	case -1:
-		return "-1"
-	}
-
-	s := strconv.FormatFloat(x, 'f', precision, 64)
-
-	// Trim trailing zeros and the decimal point.
-	if strings.IndexByte(s, '.') >= 0 {
-		s = strings.TrimRight(s, "0")
-		s = strings.TrimRight(s, ".")
-	}
-
-	// Normalize negative zero.
-	if len(s) == 2 && s[1] == '0' && s[0] == '-' {
-		return "0"
-	}
-
-	return s
-}
-
-func formatFloat(x float64) string {
-	return formatFloatPrec(x, -1)
-}
-
-func formatNormalizedFloatPrec(x float64, precision int) string {
-	return formatFloatPrec(normalizeFloat(x), precision)
-}
-
-func formatNormalizedFloat(x float64) string {
-	return formatNormalizedFloatPrec(x, -1)
-}
-
-func clamp01(x float64) float64 {
-	return min(1, max(0, x))
+func formatFloat(x float64, prec int) string {
+	var buf [32]byte
+	return string(appendFloat(buf[:0], x, prec))
 }
 
 func clamp(x, lo, hi float64) float64 {
-	return min(hi, max(lo, x))
+	return min(max(x, lo), hi)
 }
 
-func wrap01(v float64) float64 {
-	return v - math.Floor(v)
+func clamp01(x float64) float64 {
+	return min(max(x, 0), 1)
+}
+
+func wrap(x, lo, hi float64) float64 {
+	r := hi - lo
+	t := x - lo
+	t -= math.Floor(t/r) * r
+	if t < 0 {
+		t += r
+	}
+	if t >= r || t == 0 {
+		return lo
+	}
+	if res := lo + t; res < hi {
+		return res
+	}
+	return lo
+}
+
+func wrap01(x float64) float64 {
+	r := x - math.Floor(x)
+	if r >= 1 || r == 0 {
+		return 0
+	}
+	return r
 }
 
 func wrap360(x float64) float64 {
-	const inv360 = 1 / 360.0
-	return x - math.Floor(x*inv360)*360
-}
-
-func wrap(v, min, max float64) float64 {
-	r := max - min
-	v -= min
-	v -= math.Floor(v/r) * r
-	return v + min
-}
-
-func wrapMod(v, min, max float64) float64 {
-	return math.Mod(v-min, max-min) + (min)
+	if x > 0 && x < 360 {
+		return x
+	}
+	r := x - 360*math.Floor(x/360)
+	if r < 0 {
+		r += 360
+	}
+	if r >= 360 || r == 0 {
+		return 0
+	}
+	return r
 }

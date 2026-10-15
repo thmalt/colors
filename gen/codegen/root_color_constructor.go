@@ -38,9 +38,9 @@ func genRootPkgSpaceColorConstructor(ctx *Context, w *writer.GoWriter, space *mo
 				'\t',
 				c.Ident,
 				": [",
-				formatNormalizedFloat(c.Min),
+				formatFloat(c.Min, shortest),
 				", ",
-				formatNormalizedFloat(c.Max),
+				formatFloat(c.Max, shortest),
 			)
 
 			if c.Circular {
@@ -66,8 +66,26 @@ func genRootPkgSpaceColorConstructor(ctx *Context, w *writer.GoWriter, space *mo
 
 	w.Begin("return Color")
 	w.LineWriteln("space: ", ctx.SpacePkg.Join(space.Name), ",")
-	for i := range space.ChannelCount() {
-		w.LineWriteln("c", i+1, ": ", params[i], ",")
+	for i, c := range space.Channels {
+		w.LineWrite("c", i+1, ": ")
+		if c.Circular {
+			min := snapToAnchor(c.Min)
+			max := snapToAnchor(c.Max)
+			if min == 0 && max == 360 {
+				w.Write("wrap360", '(', params[i], ')')
+			} else {
+				w.Write(
+					"wrap", '(',
+					params[i],
+					", ", formatFloat(min, shortest),
+					", ", formatFloat(max, shortest),
+					')',
+				)
+			}
+		} else {
+			w.Write(params[i])
+		}
+		w.Write(',')
 	}
 	w.LineWriteln("alpha: ", alpha, ",")
 	w.End()

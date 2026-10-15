@@ -30,9 +30,9 @@ func genSpacePkgWhitePoint(ctx *Context, w *writer.GoWriter) {
 		w.Begin(whitePoint.Name, " = WhitePoint")
 
 		w.LineWritef("Name: %q,\n", whitePoint.Name)
-		w.LineWritef("X:    %s,\n", formatNormalizedFloat(xyz[0]))
-		w.LineWritef("Y:    %s,\n", formatNormalizedFloat(xyz[1]))
-		w.LineWritef("Z:    %s,\n", formatNormalizedFloat(xyz[2]))
+		w.LineWritef("X:    %s,\n", formatFloat(xyz[0], shortest))
+		w.LineWritef("Y:    %s,\n", formatFloat(xyz[1], shortest))
+		w.LineWritef("Z:    %s,\n", formatFloat(xyz[2], shortest))
 
 		w.End()
 	}

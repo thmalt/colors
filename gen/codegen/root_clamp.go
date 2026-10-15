@@ -62,8 +62,8 @@ func rootPkgClampGroup(ctx *Context, w *writer.GoWriter) []groupSpaceValue {
 
 			w.LineWrite("c.c", j+1, " = ")
 
-			min := normalizeFloat(ch.Min)
-			max := normalizeFloat(ch.Max)
+			min := snapToAnchor(ch.Min)
+			max := snapToAnchor(ch.Max)
 
 			if ch.Circular {
 				if min == 0 && max == 360 {
@@ -72,8 +72,8 @@ func rootPkgClampGroup(ctx *Context, w *writer.GoWriter) []groupSpaceValue {
 					w.Writeln(
 						"wrap", '(',
 						"c.c", j+1,
-						", ", formatFloat(min),
-						", ", formatFloat(max),
+						", ", formatFloat(min, shortest),
+						", ", formatFloat(max, shortest),
 						')',
 					)
 				}
@@ -83,8 +83,8 @@ func rootPkgClampGroup(ctx *Context, w *writer.GoWriter) []groupSpaceValue {
 				w.Writeln(
 					"clamp", '(',
 					"c.c", j+1,
-					", ", formatFloat(min),
-					", ", formatFloat(max),
+					", ", formatFloat(min, shortest),
+					", ", formatFloat(max, shortest),
 					')',
 				)
 			}

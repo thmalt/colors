@@ -3,8 +3,6 @@
 package colors
 
 import (
-	"strconv"
-
 	"github.com/thmalt/colors/space"
 )
 
@@ -12,120 +10,112 @@ func (c Color) String() string {
 	var arr [128]byte
 	buf := arr[:0]
 
-	if !c.space.IsValid() {
-		buf = append(buf, "Color(<invalid space: "...)
-		buf = strconv.AppendUint(buf, uint64(c.space), 10)
-		buf = append(buf, '>', ')')
-		return string(buf)
-	}
-
 	switch c.space {
+	case space.InvalidSpace:
+		return string(c.appendDebug(buf, 8, false))
 	case space.Srgb:
 		buf = append(buf, "color(srgb "...)
-		buf = appendFormatSrgb(buf, c.c1, c.c2, c.c3)
+		buf = appendFormatSrgbLike(buf, c.c1, c.c2, c.c3)
 	case space.LinearSrgb:
 		buf = append(buf, "color(srgb-linear "...)
-		buf = appendFormatSrgb(buf, c.c1, c.c2, c.c3)
+		buf = appendFormatSrgbLike(buf, c.c1, c.c2, c.c3)
 	case space.DisplayP3:
 		buf = append(buf, "color(display-p3 "...)
-		buf = appendFormatSrgb(buf, c.c1, c.c2, c.c3)
+		buf = appendFormatSrgbLike(buf, c.c1, c.c2, c.c3)
 	case space.LinearDisplayP3:
 		buf = append(buf, "color(display-p3-linear "...)
-		buf = appendFormatSrgb(buf, c.c1, c.c2, c.c3)
+		buf = appendFormatSrgbLike(buf, c.c1, c.c2, c.c3)
 	case space.A98:
 		buf = append(buf, "color(a98-rgb "...)
-		buf = appendFormatSrgb(buf, c.c1, c.c2, c.c3)
+		buf = appendFormatSrgbLike(buf, c.c1, c.c2, c.c3)
 	case space.LinearA98:
 		buf = append(buf, "color(a98-rgb-linear "...)
-		buf = appendFormatSrgb(buf, c.c1, c.c2, c.c3)
+		buf = appendFormatSrgbLike(buf, c.c1, c.c2, c.c3)
 	case space.ProPhoto:
 		buf = append(buf, "color(prophoto-rgb "...)
-		buf = appendFormatSrgb(buf, c.c1, c.c2, c.c3)
+		buf = appendFormatSrgbLike(buf, c.c1, c.c2, c.c3)
 	case space.LinearProPhoto:
 		buf = append(buf, "color(prophoto-rgb-linear "...)
-		buf = appendFormatSrgb(buf, c.c1, c.c2, c.c3)
+		buf = appendFormatSrgbLike(buf, c.c1, c.c2, c.c3)
 	case space.Rec2020:
 		buf = append(buf, "color(rec2020 "...)
-		buf = appendFormatSrgb(buf, c.c1, c.c2, c.c3)
+		buf = appendFormatSrgbLike(buf, c.c1, c.c2, c.c3)
 	case space.Rec2020OETF:
 		buf = append(buf, "color(rec2020-oetf "...)
-		buf = appendFormatSrgb(buf, c.c1, c.c2, c.c3)
+		buf = appendFormatSrgbLike(buf, c.c1, c.c2, c.c3)
 	case space.LinearRec2020:
 		buf = append(buf, "color(rec2020-linear "...)
-		buf = appendFormatSrgb(buf, c.c1, c.c2, c.c3)
+		buf = appendFormatSrgbLike(buf, c.c1, c.c2, c.c3)
 	case space.LinearRec2100:
 		buf = append(buf, "color(rec2100-linear "...)
-		buf = appendFormatSrgb(buf, c.c1, c.c2, c.c3)
+		buf = appendFormatSrgbLike(buf, c.c1, c.c2, c.c3)
 	case space.Rec2100PQ:
 		buf = append(buf, "color(rec2100-pq "...)
-		buf = appendFormatSrgb(buf, c.c1, c.c2, c.c3)
+		buf = appendFormatSrgbLike(buf, c.c1, c.c2, c.c3)
 	case space.Rec2100HLG:
 		buf = append(buf, "color(rec2100-hlg "...)
-		buf = appendFormatSrgb(buf, c.c1, c.c2, c.c3)
+		buf = appendFormatSrgbLike(buf, c.c1, c.c2, c.c3)
 	case space.XyzD50:
 		buf = append(buf, "color(xyz-d50 "...)
-		buf = appendFormatXyzD50(buf, c.c1, c.c2, c.c3)
+		buf = appendFormatXyzD50Like(buf, c.c1, c.c2, c.c3)
 	case space.XyzD65:
 		buf = append(buf, "color(xyz-d65 "...)
-		buf = appendFormatXyzD50(buf, c.c1, c.c2, c.c3)
+		buf = appendFormatXyzD50Like(buf, c.c1, c.c2, c.c3)
 	case space.XyzAbsD65:
 		buf = append(buf, "color(xyz-abs-d65 "...)
-		buf = appendFormatSrgb(buf, c.c1, c.c2, c.c3)
+		buf = appendFormatSrgbLike(buf, c.c1, c.c2, c.c3)
 	case space.XyYD50:
 		buf = append(buf, "color(xyy-d50 "...)
-		buf = appendFormatXyzD50(buf, c.c1, c.c2, c.c3)
+		buf = appendFormatXyzD50Like(buf, c.c1, c.c2, c.c3)
 	case space.XyYD65:
 		buf = append(buf, "color(xyy-d65 "...)
-		buf = appendFormatXyzD50(buf, c.c1, c.c2, c.c3)
+		buf = appendFormatXyzD50Like(buf, c.c1, c.c2, c.c3)
 	case space.LabD50:
 		buf = append(buf, "lab("...)
-		buf = appendFormatLabD50(buf, c.c1, c.c2, c.c3)
+		buf = appendFormatLabD50Like(buf, c.c1, c.c2, c.c3)
 	case space.LchD50:
 		buf = append(buf, "lch("...)
-		buf = appendFormatLabD50(buf, c.c1, c.c2, c.c3)
+		buf = appendFormatLabD50Like(buf, c.c1, c.c2, c.c3)
 	case space.LabD65:
 		buf = append(buf, "color(lab-d65 "...)
-		buf = appendFormatLabD50(buf, c.c1, c.c2, c.c3)
+		buf = appendFormatLabD50Like(buf, c.c1, c.c2, c.c3)
 	case space.LchD65:
 		buf = append(buf, "color(lch-d65 "...)
-		buf = appendFormatLabD50(buf, c.c1, c.c2, c.c3)
+		buf = appendFormatLabD50Like(buf, c.c1, c.c2, c.c3)
 	case space.LuvD50:
 		buf = append(buf, "luv("...)
-		buf = appendFormatLabD50(buf, c.c1, c.c2, c.c3)
+		buf = appendFormatLabD50Like(buf, c.c1, c.c2, c.c3)
 	case space.LchuvD50:
 		buf = append(buf, "lchuv("...)
-		buf = appendFormatLabD50(buf, c.c1, c.c2, c.c3)
+		buf = appendFormatLabD50Like(buf, c.c1, c.c2, c.c3)
 	case space.LuvD65:
 		buf = append(buf, "color(luv-d65 "...)
-		buf = appendFormatLabD50(buf, c.c1, c.c2, c.c3)
+		buf = appendFormatLabD50Like(buf, c.c1, c.c2, c.c3)
 	case space.LchuvD65:
 		buf = append(buf, "color(lchuv-d65 "...)
-		buf = appendFormatLabD50(buf, c.c1, c.c2, c.c3)
+		buf = appendFormatLabD50Like(buf, c.c1, c.c2, c.c3)
 	case space.Oklab:
 		buf = append(buf, "oklab("...)
-		buf = appendFormatSrgb(buf, c.c1, c.c2, c.c3)
+		buf = appendFormatSrgbLike(buf, c.c1, c.c2, c.c3)
 	case space.Oklch:
 		buf = append(buf, "oklch("...)
-		buf = appendFormatOklch(buf, c.c1, c.c2, c.c3)
+		buf = appendFormatOklchLike(buf, c.c1, c.c2, c.c3)
 	case space.Hsl:
 		buf = append(buf, "hsl("...)
-		buf = appendFormatHsl(buf, c.c1, c.c2, c.c3)
+		buf = appendFormatHslLike(buf, c.c1, c.c2, c.c3)
 	case space.Hsv:
 		buf = append(buf, "hsv("...)
-		buf = appendFormatHsl(buf, c.c1, c.c2, c.c3)
+		buf = appendFormatHslLike(buf, c.c1, c.c2, c.c3)
 	case space.Hwb:
 		buf = append(buf, "hwb("...)
-		buf = appendFormatHsl(buf, c.c1, c.c2, c.c3)
+		buf = appendFormatHslLike(buf, c.c1, c.c2, c.c3)
 	default:
-		buf = append(buf, "Color(<unhandled space: "...)
-		buf = strconv.AppendUint(buf, uint64(c.space), 10)
-		buf = append(buf, '>', ')')
-		return string(buf)
+		return string(c.appendDebug(buf, 8, c.space.IsValid()))
 	}
 
-	if alpha := normalizeFloat(c.alpha); alpha != 1 {
+	if alpha := snapToAnchor(c.alpha); alpha != 1 {
 		buf = append(buf, ' ', '/', ' ')
-		buf = appendFormatFloatPrec(buf, alpha, 6)
+		buf = appendFloat(buf, alpha, 6)
 	}
 
 	buf = append(buf, ')')
@@ -133,48 +123,68 @@ func (c Color) String() string {
 	return string(buf)
 }
 
-func appendFormatSrgb(dst []byte, c1, c2, c3 float64) []byte {
-	dst = appendFormatNormalizedFloatPrec(dst, c1, 6)
+func (c Color) appendDebug(buf []byte, prec int, unhandled bool) []byte {
+	buf = append(buf, "Color{"...)
+	buf = append(buf, c.space.String()...)
+	buf = append(buf, ' ', '[')
+	buf = appendFloat(buf, c.c1, prec)
+	buf = append(buf, ' ')
+	buf = appendFloat(buf, c.c2, prec)
+	buf = append(buf, ' ')
+	buf = appendFloat(buf, c.c3, prec)
+	buf = append(buf, ' ')
+	buf = appendFloat(buf, c.c4, prec)
+	buf = append(buf, " / "...)
+	buf = appendFloat(buf, c.alpha, prec)
+	buf = append(buf, ']')
+	if unhandled {
+		buf = append(buf, " unhandled"...)
+	}
+	return append(buf, '}')
+}
+
+func appendFormatSrgbLike(dst []byte, c1, c2, c3 float64) []byte {
+	dst = appendFloat(dst, c1, 6)
 	dst = append(dst, ' ')
-	dst = appendFormatNormalizedFloatPrec(dst, c2, 6)
+	dst = appendFloat(dst, c2, 6)
 	dst = append(dst, ' ')
-	dst = appendFormatNormalizedFloatPrec(dst, c3, 6)
+	dst = appendFloat(dst, c3, 6)
 	return dst
 }
 
-func appendFormatXyzD50(dst []byte, c1, c2, c3 float64) []byte {
-	dst = appendFormatNormalizedFloatPrec(dst, c1, 8)
+func appendFormatXyzD50Like(dst []byte, c1, c2, c3 float64) []byte {
+	dst = appendFloat(dst, c1, 8)
 	dst = append(dst, ' ')
-	dst = appendFormatNormalizedFloatPrec(dst, c2, 8)
+	dst = appendFloat(dst, c2, 8)
 	dst = append(dst, ' ')
-	dst = appendFormatNormalizedFloatPrec(dst, c3, 8)
+	dst = appendFloat(dst, c3, 8)
 	return dst
 }
 
-func appendFormatLabD50(dst []byte, c1, c2, c3 float64) []byte {
-	dst = appendFormatNormalizedFloatPrec(dst, c1, 4)
+func appendFormatLabD50Like(dst []byte, c1, c2, c3 float64) []byte {
+	dst = appendFloat(dst, c1, 4)
 	dst = append(dst, ' ')
-	dst = appendFormatNormalizedFloatPrec(dst, c2, 4)
+	dst = appendFloat(dst, c2, 4)
 	dst = append(dst, ' ')
-	dst = appendFormatNormalizedFloatPrec(dst, c3, 4)
+	dst = appendFloat(dst, c3, 4)
 	return dst
 }
 
-func appendFormatOklch(dst []byte, c1, c2, c3 float64) []byte {
-	dst = appendFormatNormalizedFloatPrec(dst, c1, 6)
+func appendFormatOklchLike(dst []byte, c1, c2, c3 float64) []byte {
+	dst = appendFloat(dst, c1, 6)
 	dst = append(dst, ' ')
-	dst = appendFormatNormalizedFloatPrec(dst, c2, 6)
+	dst = appendFloat(dst, c2, 6)
 	dst = append(dst, ' ')
-	dst = appendFormatNormalizedFloatPrec(dst, c3, 4)
+	dst = appendFloat(dst, c3, 4)
 	return dst
 }
 
-func appendFormatHsl(dst []byte, c1, c2, c3 float64) []byte {
-	dst = appendFormatNormalizedFloatPrec(dst, c1, 2)
+func appendFormatHslLike(dst []byte, c1, c2, c3 float64) []byte {
+	dst = appendFloat(dst, c1, 2)
 	dst = append(dst, ' ')
-	dst = appendFormatNormalizedFloatPrec(dst, c2*100, 2)
+	dst = appendFloat(dst, c2*100, 2)
 	dst = append(dst, '%', ' ')
-	dst = appendFormatNormalizedFloatPrec(dst, c3*100, 2)
+	dst = appendFloat(dst, c3*100, 2)
 	dst = append(dst, '%')
 	return dst
 }

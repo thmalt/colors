@@ -70,7 +70,6 @@ func GenerateRootPkg(ctx *Context) {
 
 	emitGoFile(ctx, pkg, w, "color_string", func(w *writer.GoWriter) {
 		w.Import(
-			"strconv",
 			ctx.SpacePkg.Path,
 		)
 
