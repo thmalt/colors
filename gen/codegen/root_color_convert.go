@@ -59,6 +59,20 @@ func genRootPkgColorConvertMethod(ctx *Context, w *writer.GoWriter, dst *model.S
 	}
 	w.End()
 
+	for _, alias := range dst.Aliases {
+		w.Separate()
+		w.Comment(alias, " is an alias for [Color.", dst.Name, "].")
+		w.Method("c Color", alias)
+		w.FuncResults(retList)
+		w.FuncBody()
+		if eq := ctx.SpaceByName(dst.Equivalent); eq != nil {
+			w.Return("c.", toLowerCaseFirstWord(eq.Name), "()")
+		} else {
+			w.Return("c.", lowerFnName, "()")
+		}
+		w.End()
+	}
+
 	w.Separate()
 	w.Comment(lowerFnName, " returns the color components in the [", dstIdent, "] color space.")
 	w.Method("c *Color", lowerFnName)

@@ -1074,6 +1074,11 @@ func (c Color) XyzD65() (x, y, z float64) {
 	return c.xyzD65()
 }
 
+// Xyz is an alias for [Color.XyzD65].
+func (c Color) Xyz() (x, y, z float64) {
+	return c.xyzD65()
+}
+
 // xyzD65 returns the color components in the [space.XyzD65] color space.
 func (c *Color) xyzD65() (x, y, z float64) {
 	switch c.space {
@@ -1299,6 +1304,11 @@ func (c Color) XyYD65() (x, y, luminance float64) {
 	return c.xyYD65()
 }
 
+// XyY is an alias for [Color.XyYD65].
+func (c Color) XyY() (x, y, luminance float64) {
+	return c.xyYD65()
+}
+
 // xyYD65 returns the color components in the [space.XyYD65] color space.
 func (c *Color) xyYD65() (x, y, luminance float64) {
 	switch c.space {
@@ -1374,6 +1384,11 @@ func (c Color) LabD50() (l, a, b float64) {
 	return c.labD50()
 }
 
+// Lab is an alias for [Color.LabD50].
+func (c Color) Lab() (l, a, b float64) {
+	return c.labD50()
+}
+
 // labD50 returns the color components in the [space.LabD50] color space.
 func (c *Color) labD50() (l, a, b float64) {
 	switch c.space {
@@ -1446,6 +1461,11 @@ func (c *Color) labD50() (l, a, b float64) {
 
 // LchD50 returns the color components in the [space.LchD50] color space.
 func (c Color) LchD50() (float64, float64, float64) {
+	return c.lchD50()
+}
+
+// Lch is an alias for [Color.LchD50].
+func (c Color) Lch() (float64, float64, float64) {
 	return c.lchD50()
 }
 
@@ -1674,6 +1694,11 @@ func (c Color) LuvD50() (l, u, v float64) {
 	return c.luvD50()
 }
 
+// Luv is an alias for [Color.LuvD50].
+func (c Color) Luv() (l, u, v float64) {
+	return c.luvD50()
+}
+
 // luvD50 returns the color components in the [space.LuvD50] color space.
 func (c *Color) luvD50() (l, u, v float64) {
 	switch c.space {
@@ -1746,6 +1771,11 @@ func (c *Color) luvD50() (l, u, v float64) {
 
 // LchuvD50 returns the color components in the [space.LchuvD50] color space.
 func (c Color) LchuvD50() (float64, float64, float64) {
+	return c.lchuvD50()
+}
+
+// Lchuv is an alias for [Color.LchuvD50].
+func (c Color) Lchuv() (float64, float64, float64) {
 	return c.lchuvD50()
 }
 
