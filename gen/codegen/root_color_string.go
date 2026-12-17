@@ -39,7 +39,11 @@ func genRootPkgColorStringMethod(ctx *Context, w *writer.GoWriter) {
 			w.LineWriteln(`buf = append(buf, "`, space.CssName, `("...)`)
 		}
 
-		w.LineWrite("buf = ", funcNames[i], '(')
+		fn := space.FormatFunc
+		if fn == "" {
+			fn = funcNames[i]
+		}
+		w.LineWrite("buf = ", fn, '(')
 		w.Write("buf, ")
 		w.WriteJoin(vars[:space.ChannelCount()], ", ")
 		w.Writeln(')')

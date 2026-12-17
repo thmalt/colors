@@ -35,6 +35,7 @@ type Space struct {
 	SnakeName   string    `json:"snakeName,omitempty"`
 	Description string    `json:"description,omitempty"`
 	ParseKind   ParseKind `json:"parseKind,omitempty"`
+	FormatFunc  string    `json:"formatFunc,omitempty"`
 }
 
 type Channel struct {

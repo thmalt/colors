@@ -24,8 +24,6 @@ type Options struct {
 	// instead of calling generated conversion functions that contain the matrices.
 	EmbedMatrix bool
 
-	SeparateAfterComment bool
-
 	LUT bool
 
 	// FormatSource formats generated Go source code with gofmt.

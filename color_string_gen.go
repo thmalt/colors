@@ -102,7 +102,7 @@ func (c Color) String() string {
 		buf = appendFormatOklchLike(buf, c.c1, c.c2, c.c3)
 	case space.Hsl:
 		buf = append(buf, "hsl("...)
-		buf = appendFormatHslLike(buf, c.c1, c.c2, c.c3)
+		buf = appendFormatHsl(buf, c.c1, c.c2, c.c3)
 	case space.Hsv:
 		buf = append(buf, "hsv("...)
 		buf = appendFormatHslLike(buf, c.c1, c.c2, c.c3)

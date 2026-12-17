@@ -464,6 +464,7 @@ var (
 			WhitePoint:  "D65",
 			Coordinate:  model.Polar,
 			Channels:    hslChannels,
+			FormatFunc:  "appendFormatHsl",
 		},
 		{
 			Name:        "Hsv",
