@@ -11,37 +11,192 @@ type Space uint8
 const (
 	InvalidSpace Space = iota
 
+	// Srgb
+	//
+	//	r, g, b: [0, 1]
 	Srgb
+
+	// LinearSrgb
+	//
+	//	r, g, b: [0, 1]
 	LinearSrgb
+
+	// DisplayP3
+	//
+	//	r, g, b: [0, 1]
 	DisplayP3
+
+	// LinearDisplayP3
+	//
+	//	r, g, b: [0, 1]
 	LinearDisplayP3
+
+	// A98
+	//
+	//	r, g, b: [0, 1]
 	A98
+
+	// LinearA98
+	//
+	//	r, g, b: [0, 1]
 	LinearA98
+
+	// ProPhoto
+	//
+	//	r, g, b: [0, 1]
 	ProPhoto
+
+	// LinearProPhoto
+	//
+	//	r, g, b: [0, 1]
 	LinearProPhoto
+
+	// Rec2020
+	//
+	//	r, g, b: [0, 1]
 	Rec2020
+
+	// Rec2020OETF
+	//
+	//	r, g, b: [0, 1]
 	Rec2020OETF
+
+	// LinearRec2020
+	//
+	//	r, g, b: [0, 1]
 	LinearRec2020
+
+	// LinearRec2100
+	//
+	//	r, g, b: [0, 1]
 	LinearRec2100
+
+	// Rec2100PQ
+	//
+	//	r, g, b: [0, 1]
 	Rec2100PQ
+
+	// Rec2100HLG
+	//
+	//	r, g, b: [0, 1]
 	Rec2100HLG
+
+	// XyzD50
+	//
+	//	x: [0, 0.9642956764295677] (typical)
+	//	y: [0, 1] (typical)
+	//	z: [0, 0.8251046025104602] (typical)
 	XyzD50
+
+	// XyzD65
+	//
+	//	x: [0, 0.9504559270516716] (typical)
+	//	y: [0, 1] (typical)
+	//	z: [0, 1.0890577507598784] (typical)
 	XyzD65
+
+	// XyzAbsD65
+	//
+	//	x: [0, 193] (typical)
+	//	y: [0, 203] (typical)
+	//	z: [0, 221] (typical)
 	XyzAbsD65
+
+	// XyYD50
+	//
+	//	x, y: [0, 1]
+	//	luminance: [0, 1] (typical)
 	XyYD50
+
+	// XyYD65
+	//
+	//	x, y: [0, 1]
+	//	luminance: [0, 1] (typical)
 	XyYD65
+
+	// LabD50
+	//
+	//	l: [0, 100]
+	//	a, b: [-125, 125] (typical)
 	LabD50
+
+	// LchD50
+	//
+	//	l: [0, 100]
+	//	c: [0, 150] (typical)
+	//	h: [0, 360)
 	LchD50
+
+	// LabD65
+	//
+	//	l: [0, 100]
+	//	a, b: [-125, 125] (typical)
 	LabD65
+
+	// LchD65
+	//
+	//	l: [0, 100]
+	//	c: [0, 150] (typical)
+	//	h: [0, 360)
 	LchD65
+
+	// LuvD50
+	//
+	//	l: [0, 100]
+	//	u: [-134, 220] (typical)
+	//	v: [-140, 122] (typical)
 	LuvD50
+
+	// LchuvD50
+	//
+	//	l: [0, 100]
+	//	c: [0, 180] (typical)
+	//	h: [0, 360)
 	LchuvD50
+
+	// LuvD65
+	//
+	//	l: [0, 100]
+	//	u: [-134, 220] (typical)
+	//	v: [-140, 122] (typical)
 	LuvD65
+
+	// LchuvD65
+	//
+	//	l: [0, 100]
+	//	c: [0, 180] (typical)
+	//	h: [0, 360)
 	LchuvD65
+
+	// Oklab
+	//
+	//	l: [0, 1]
+	//	a, b: [-0.4, 0.4] (typical)
 	Oklab
+
+	// Oklch
+	//
+	//	l: [0, 1]
+	//	c: [0, 0.4] (typical)
+	//	h: [0, 360)
 	Oklch
+
+	// Hsl
+	//
+	//	h: [0, 360)
+	//	s, l: [0, 1]
 	Hsl
+
+	// Hsv
+	//
+	//	h: [0, 360)
+	//	s, v: [0, 1]
 	Hsv
+
+	// Hwb
+	//
+	//	h: [0, 360)
+	//	w, b: [0, 1]
 	Hwb
 
 	// SpaceCount is the number of defined spaces, including InvalidSpace.

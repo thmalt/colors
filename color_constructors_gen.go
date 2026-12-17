@@ -8,9 +8,7 @@ import (
 
 // Srgb returns a [Color] from sRGB components.
 //
-//	r: [0, 1]
-//	g: [0, 1]
-//	b: [0, 1]
+//	r, g, b: [0, 1]
 func Srgb(r, g, b float64) Color {
 	return Color{
 		space: space.Srgb,
@@ -23,9 +21,7 @@ func Srgb(r, g, b float64) Color {
 
 // SrgbAlpha returns a [Color] from sRGB components with alpha.
 //
-//	r: [0, 1]
-//	g: [0, 1]
-//	b: [0, 1]
+//	r, g, b: [0, 1]
 //	alpha: [0, 1]
 func SrgbAlpha(r, g, b, alpha float64) Color {
 	return Color{
@@ -39,9 +35,7 @@ func SrgbAlpha(r, g, b, alpha float64) Color {
 
 // LinearSrgb returns a [Color] from Linear sRGB components.
 //
-//	r: [0, 1]
-//	g: [0, 1]
-//	b: [0, 1]
+//	r, g, b: [0, 1]
 func LinearSrgb(r, g, b float64) Color {
 	return Color{
 		space: space.LinearSrgb,
@@ -54,9 +48,7 @@ func LinearSrgb(r, g, b float64) Color {
 
 // LinearSrgbAlpha returns a [Color] from Linear sRGB components with alpha.
 //
-//	r: [0, 1]
-//	g: [0, 1]
-//	b: [0, 1]
+//	r, g, b: [0, 1]
 //	alpha: [0, 1]
 func LinearSrgbAlpha(r, g, b, alpha float64) Color {
 	return Color{
@@ -70,9 +62,7 @@ func LinearSrgbAlpha(r, g, b, alpha float64) Color {
 
 // DisplayP3 returns a [Color] from Display P3 components.
 //
-//	r: [0, 1]
-//	g: [0, 1]
-//	b: [0, 1]
+//	r, g, b: [0, 1]
 func DisplayP3(r, g, b float64) Color {
 	return Color{
 		space: space.DisplayP3,
@@ -85,9 +75,7 @@ func DisplayP3(r, g, b float64) Color {
 
 // DisplayP3Alpha returns a [Color] from Display P3 components with alpha.
 //
-//	r: [0, 1]
-//	g: [0, 1]
-//	b: [0, 1]
+//	r, g, b: [0, 1]
 //	alpha: [0, 1]
 func DisplayP3Alpha(r, g, b, alpha float64) Color {
 	return Color{
@@ -101,9 +89,7 @@ func DisplayP3Alpha(r, g, b, alpha float64) Color {
 
 // LinearDisplayP3 returns a [Color] from Linear Display P3 components.
 //
-//	r: [0, 1]
-//	g: [0, 1]
-//	b: [0, 1]
+//	r, g, b: [0, 1]
 func LinearDisplayP3(r, g, b float64) Color {
 	return Color{
 		space: space.LinearDisplayP3,
@@ -116,9 +102,7 @@ func LinearDisplayP3(r, g, b float64) Color {
 
 // LinearDisplayP3Alpha returns a [Color] from Linear Display P3 components with alpha.
 //
-//	r: [0, 1]
-//	g: [0, 1]
-//	b: [0, 1]
+//	r, g, b: [0, 1]
 //	alpha: [0, 1]
 func LinearDisplayP3Alpha(r, g, b, alpha float64) Color {
 	return Color{
@@ -132,9 +116,7 @@ func LinearDisplayP3Alpha(r, g, b, alpha float64) Color {
 
 // A98 returns a [Color] from Adobe RGB (1998) components.
 //
-//	r: [0, 1]
-//	g: [0, 1]
-//	b: [0, 1]
+//	r, g, b: [0, 1]
 func A98(r, g, b float64) Color {
 	return Color{
 		space: space.A98,
@@ -147,9 +129,7 @@ func A98(r, g, b float64) Color {
 
 // A98Alpha returns a [Color] from Adobe RGB (1998) components with alpha.
 //
-//	r: [0, 1]
-//	g: [0, 1]
-//	b: [0, 1]
+//	r, g, b: [0, 1]
 //	alpha: [0, 1]
 func A98Alpha(r, g, b, alpha float64) Color {
 	return Color{
@@ -163,9 +143,7 @@ func A98Alpha(r, g, b, alpha float64) Color {
 
 // LinearA98 returns a [Color] from Linear Adobe RGB (1998) components.
 //
-//	r: [0, 1]
-//	g: [0, 1]
-//	b: [0, 1]
+//	r, g, b: [0, 1]
 func LinearA98(r, g, b float64) Color {
 	return Color{
 		space: space.LinearA98,
@@ -178,9 +156,7 @@ func LinearA98(r, g, b float64) Color {
 
 // LinearA98Alpha returns a [Color] from Linear Adobe RGB (1998) components with alpha.
 //
-//	r: [0, 1]
-//	g: [0, 1]
-//	b: [0, 1]
+//	r, g, b: [0, 1]
 //	alpha: [0, 1]
 func LinearA98Alpha(r, g, b, alpha float64) Color {
 	return Color{
@@ -194,9 +170,7 @@ func LinearA98Alpha(r, g, b, alpha float64) Color {
 
 // ProPhoto returns a [Color] from ProPhoto components.
 //
-//	r: [0, 1]
-//	g: [0, 1]
-//	b: [0, 1]
+//	r, g, b: [0, 1]
 func ProPhoto(r, g, b float64) Color {
 	return Color{
 		space: space.ProPhoto,
@@ -209,9 +183,7 @@ func ProPhoto(r, g, b float64) Color {
 
 // ProPhotoAlpha returns a [Color] from ProPhoto components with alpha.
 //
-//	r: [0, 1]
-//	g: [0, 1]
-//	b: [0, 1]
+//	r, g, b: [0, 1]
 //	alpha: [0, 1]
 func ProPhotoAlpha(r, g, b, alpha float64) Color {
 	return Color{
@@ -225,9 +197,7 @@ func ProPhotoAlpha(r, g, b, alpha float64) Color {
 
 // LinearProPhoto returns a [Color] from Linear ProPhoto components.
 //
-//	r: [0, 1]
-//	g: [0, 1]
-//	b: [0, 1]
+//	r, g, b: [0, 1]
 func LinearProPhoto(r, g, b float64) Color {
 	return Color{
 		space: space.LinearProPhoto,
@@ -240,9 +210,7 @@ func LinearProPhoto(r, g, b float64) Color {
 
 // LinearProPhotoAlpha returns a [Color] from Linear ProPhoto components with alpha.
 //
-//	r: [0, 1]
-//	g: [0, 1]
-//	b: [0, 1]
+//	r, g, b: [0, 1]
 //	alpha: [0, 1]
 func LinearProPhotoAlpha(r, g, b, alpha float64) Color {
 	return Color{
@@ -256,9 +224,7 @@ func LinearProPhotoAlpha(r, g, b, alpha float64) Color {
 
 // Rec2020 returns a [Color] from Rec. 2020 components.
 //
-//	r: [0, 1]
-//	g: [0, 1]
-//	b: [0, 1]
+//	r, g, b: [0, 1]
 func Rec2020(r, g, b float64) Color {
 	return Color{
 		space: space.Rec2020,
@@ -271,9 +237,7 @@ func Rec2020(r, g, b float64) Color {
 
 // Rec2020Alpha returns a [Color] from Rec. 2020 components with alpha.
 //
-//	r: [0, 1]
-//	g: [0, 1]
-//	b: [0, 1]
+//	r, g, b: [0, 1]
 //	alpha: [0, 1]
 func Rec2020Alpha(r, g, b, alpha float64) Color {
 	return Color{
@@ -287,9 +251,7 @@ func Rec2020Alpha(r, g, b, alpha float64) Color {
 
 // Rec2020OETF returns a [Color] from Rec. 2020 Scene Referred components.
 //
-//	r: [0, 1]
-//	g: [0, 1]
-//	b: [0, 1]
+//	r, g, b: [0, 1]
 func Rec2020OETF(r, g, b float64) Color {
 	return Color{
 		space: space.Rec2020OETF,
@@ -302,9 +264,7 @@ func Rec2020OETF(r, g, b float64) Color {
 
 // Rec2020OETFAlpha returns a [Color] from Rec. 2020 Scene Referred components with alpha.
 //
-//	r: [0, 1]
-//	g: [0, 1]
-//	b: [0, 1]
+//	r, g, b: [0, 1]
 //	alpha: [0, 1]
 func Rec2020OETFAlpha(r, g, b, alpha float64) Color {
 	return Color{
@@ -318,9 +278,7 @@ func Rec2020OETFAlpha(r, g, b, alpha float64) Color {
 
 // LinearRec2020 returns a [Color] from Linear Rec. 2020 components.
 //
-//	r: [0, 1]
-//	g: [0, 1]
-//	b: [0, 1]
+//	r, g, b: [0, 1]
 func LinearRec2020(r, g, b float64) Color {
 	return Color{
 		space: space.LinearRec2020,
@@ -333,9 +291,7 @@ func LinearRec2020(r, g, b float64) Color {
 
 // LinearRec2020Alpha returns a [Color] from Linear Rec. 2020 components with alpha.
 //
-//	r: [0, 1]
-//	g: [0, 1]
-//	b: [0, 1]
+//	r, g, b: [0, 1]
 //	alpha: [0, 1]
 func LinearRec2020Alpha(r, g, b, alpha float64) Color {
 	return Color{
@@ -349,9 +305,7 @@ func LinearRec2020Alpha(r, g, b, alpha float64) Color {
 
 // LinearRec2100 returns a [Color] from Linear Rec. 2100 components.
 //
-//	r: [0, 1]
-//	g: [0, 1]
-//	b: [0, 1]
+//	r, g, b: [0, 1]
 func LinearRec2100(r, g, b float64) Color {
 	return Color{
 		space: space.LinearRec2100,
@@ -364,9 +318,7 @@ func LinearRec2100(r, g, b float64) Color {
 
 // LinearRec2100Alpha returns a [Color] from Linear Rec. 2100 components with alpha.
 //
-//	r: [0, 1]
-//	g: [0, 1]
-//	b: [0, 1]
+//	r, g, b: [0, 1]
 //	alpha: [0, 1]
 func LinearRec2100Alpha(r, g, b, alpha float64) Color {
 	return Color{
@@ -380,9 +332,7 @@ func LinearRec2100Alpha(r, g, b, alpha float64) Color {
 
 // Rec2100PQ returns a [Color] from Rec. 2100 PQ components.
 //
-//	r: [0, 1]
-//	g: [0, 1]
-//	b: [0, 1]
+//	r, g, b: [0, 1]
 func Rec2100PQ(r, g, b float64) Color {
 	return Color{
 		space: space.Rec2100PQ,
@@ -395,9 +345,7 @@ func Rec2100PQ(r, g, b float64) Color {
 
 // Rec2100PQAlpha returns a [Color] from Rec. 2100 PQ components with alpha.
 //
-//	r: [0, 1]
-//	g: [0, 1]
-//	b: [0, 1]
+//	r, g, b: [0, 1]
 //	alpha: [0, 1]
 func Rec2100PQAlpha(r, g, b, alpha float64) Color {
 	return Color{
@@ -411,9 +359,7 @@ func Rec2100PQAlpha(r, g, b, alpha float64) Color {
 
 // Rec2100HLG returns a [Color] from Rec. 2100 HLG components.
 //
-//	r: [0, 1]
-//	g: [0, 1]
-//	b: [0, 1]
+//	r, g, b: [0, 1]
 func Rec2100HLG(r, g, b float64) Color {
 	return Color{
 		space: space.Rec2100HLG,
@@ -426,9 +372,7 @@ func Rec2100HLG(r, g, b float64) Color {
 
 // Rec2100HLGAlpha returns a [Color] from Rec. 2100 HLG components with alpha.
 //
-//	r: [0, 1]
-//	g: [0, 1]
-//	b: [0, 1]
+//	r, g, b: [0, 1]
 //	alpha: [0, 1]
 func Rec2100HLGAlpha(r, g, b, alpha float64) Color {
 	return Color{
@@ -535,8 +479,7 @@ func XyzAbsD65Alpha(x, y, z, alpha float64) Color {
 
 // XyYD50 returns a [Color] from CIE xyY components.
 //
-//	x: [0, 1]
-//	y: [0, 1]
+//	x, y: [0, 1]
 //	luminance: [0, 1] (typical)
 func XyYD50(x, y, luminance float64) Color {
 	return Color{
@@ -550,8 +493,7 @@ func XyYD50(x, y, luminance float64) Color {
 
 // XyYD50Alpha returns a [Color] from CIE xyY components with alpha.
 //
-//	x: [0, 1]
-//	y: [0, 1]
+//	x, y: [0, 1]
 //	luminance: [0, 1] (typical)
 //	alpha: [0, 1]
 func XyYD50Alpha(x, y, luminance, alpha float64) Color {
@@ -566,8 +508,7 @@ func XyYD50Alpha(x, y, luminance, alpha float64) Color {
 
 // XyYD65 returns a [Color] from CIE xyY components.
 //
-//	x: [0, 1]
-//	y: [0, 1]
+//	x, y: [0, 1]
 //	luminance: [0, 1] (typical)
 func XyYD65(x, y, luminance float64) Color {
 	return Color{
@@ -581,8 +522,7 @@ func XyYD65(x, y, luminance float64) Color {
 
 // XyYD65Alpha returns a [Color] from CIE xyY components with alpha.
 //
-//	x: [0, 1]
-//	y: [0, 1]
+//	x, y: [0, 1]
 //	luminance: [0, 1] (typical)
 //	alpha: [0, 1]
 func XyYD65Alpha(x, y, luminance, alpha float64) Color {
@@ -598,8 +538,7 @@ func XyYD65Alpha(x, y, luminance, alpha float64) Color {
 // LabD50 returns a [Color] from CIE Lab D50 components.
 //
 //	l: [0, 100]
-//	a: [-125, 125] (typical)
-//	b: [-125, 125] (typical)
+//	a, b: [-125, 125] (typical)
 func LabD50(l, a, b float64) Color {
 	return Color{
 		space: space.LabD50,
@@ -613,8 +552,7 @@ func LabD50(l, a, b float64) Color {
 // LabD50Alpha returns a [Color] from CIE Lab D50 components with alpha.
 //
 //	l: [0, 100]
-//	a: [-125, 125] (typical)
-//	b: [-125, 125] (typical)
+//	a, b: [-125, 125] (typical)
 //	alpha: [0, 1]
 func LabD50Alpha(l, a, b, alpha float64) Color {
 	return Color{
@@ -660,8 +598,7 @@ func LchD50Alpha(l, c, h, alpha float64) Color {
 // LabD65 returns a [Color] from CIE Lab D65 components.
 //
 //	l: [0, 100]
-//	a: [-125, 125] (typical)
-//	b: [-125, 125] (typical)
+//	a, b: [-125, 125] (typical)
 func LabD65(l, a, b float64) Color {
 	return Color{
 		space: space.LabD65,
@@ -675,8 +612,7 @@ func LabD65(l, a, b float64) Color {
 // LabD65Alpha returns a [Color] from CIE Lab D65 components with alpha.
 //
 //	l: [0, 100]
-//	a: [-125, 125] (typical)
-//	b: [-125, 125] (typical)
+//	a, b: [-125, 125] (typical)
 //	alpha: [0, 1]
 func LabD65Alpha(l, a, b, alpha float64) Color {
 	return Color{
@@ -846,8 +782,7 @@ func LchuvD65Alpha(l, c, h, alpha float64) Color {
 // Oklab returns a [Color] from Oklab components.
 //
 //	l: [0, 1]
-//	a: [-0.4, 0.4] (typical)
-//	b: [-0.4, 0.4] (typical)
+//	a, b: [-0.4, 0.4] (typical)
 func Oklab(l, a, b float64) Color {
 	return Color{
 		space: space.Oklab,
@@ -861,8 +796,7 @@ func Oklab(l, a, b float64) Color {
 // OklabAlpha returns a [Color] from Oklab components with alpha.
 //
 //	l: [0, 1]
-//	a: [-0.4, 0.4] (typical)
-//	b: [-0.4, 0.4] (typical)
+//	a, b: [-0.4, 0.4] (typical)
 //	alpha: [0, 1]
 func OklabAlpha(l, a, b, alpha float64) Color {
 	return Color{
@@ -908,8 +842,7 @@ func OklchAlpha(l, c, h, alpha float64) Color {
 // Hsl returns a [Color] from HSL components.
 //
 //	h: [0, 360)
-//	s: [0, 1]
-//	l: [0, 1]
+//	s, l: [0, 1]
 func Hsl(h, s, l float64) Color {
 	return Color{
 		space: space.Hsl,
@@ -923,8 +856,7 @@ func Hsl(h, s, l float64) Color {
 // HslAlpha returns a [Color] from HSL components with alpha.
 //
 //	h: [0, 360)
-//	s: [0, 1]
-//	l: [0, 1]
+//	s, l: [0, 1]
 //	alpha: [0, 1]
 func HslAlpha(h, s, l, alpha float64) Color {
 	return Color{
@@ -939,8 +871,7 @@ func HslAlpha(h, s, l, alpha float64) Color {
 // Hsv returns a [Color] from HSV components.
 //
 //	h: [0, 360)
-//	s: [0, 1]
-//	v: [0, 1]
+//	s, v: [0, 1]
 func Hsv(h, s, v float64) Color {
 	return Color{
 		space: space.Hsv,
@@ -954,8 +885,7 @@ func Hsv(h, s, v float64) Color {
 // HsvAlpha returns a [Color] from HSV components with alpha.
 //
 //	h: [0, 360)
-//	s: [0, 1]
-//	v: [0, 1]
+//	s, v: [0, 1]
 //	alpha: [0, 1]
 func HsvAlpha(h, s, v, alpha float64) Color {
 	return Color{
@@ -970,8 +900,7 @@ func HsvAlpha(h, s, v, alpha float64) Color {
 // Hwb returns a [Color] from HWB components.
 //
 //	h: [0, 360)
-//	w: [0, 1]
-//	b: [0, 1]
+//	w, b: [0, 1]
 func Hwb(h, w, b float64) Color {
 	return Color{
 		space: space.Hwb,
@@ -985,8 +914,7 @@ func Hwb(h, w, b float64) Color {
 // HwbAlpha returns a [Color] from HWB components with alpha.
 //
 //	h: [0, 360)
-//	w: [0, 1]
-//	b: [0, 1]
+//	w, b: [0, 1]
 //	alpha: [0, 1]
 func HwbAlpha(h, w, b, alpha float64) Color {
 	return Color{

@@ -33,26 +33,7 @@ func genRootPkgSpaceColorConstructor(ctx *Context, w *writer.GoWriter, space *mo
 
 		w.Separate()
 
-		for _, c := range space.Channels {
-			w.LineWrite(
-				'\t',
-				c.Ident,
-				": [",
-				formatFloat(c.Min, shortest),
-				", ",
-				formatFloat(c.Max, shortest),
-			)
-
-			if c.Circular {
-				w.Write(')')
-			} else {
-				w.Write(']')
-			}
-
-			if c.Unrestricted {
-				w.Write(" (typical)")
-			}
-		}
+		writeSpaceCommentChannel(w, space)
 
 		if withAlpha {
 			w.LineWriteln("\talpha: [0, 1]")

@@ -57,13 +57,16 @@ func genSpacePkgSpace(ctx *Context, w *writer.GoWriter) {
 			firstSpace = space.Name
 		}
 
-		if space.Description != "" {
-			if ctx.Opts.SeparateAfterComment {
-				w.Separate()
-			}
+		w.Separate()
 
-			w.Comment(space.Description)
-		}
+		w.CommentFunc(func(w *writer.GoWriter) {
+			w.Write(space.Name)
+			if space.Description != "" {
+				w.Write(" ", space.Description)
+			}
+			w.Separate()
+			writeSpaceCommentChannel(w, space)
+		})
 		w.LineWriteln(space.Name)
 
 		if len(space.Aliases) > 0 {
@@ -118,4 +121,46 @@ func genSpacePkgSpace(ctx *Context, w *writer.GoWriter) {
 	w.End()
 
 	w.End()
+}
+
+func writeSpaceCommentChannel(w *writer.GoWriter, space *model.Space) {
+	for i := 0; i < len(space.Channels); {
+		first := space.Channels[i]
+
+		j := i + 1
+		for j < len(space.Channels) && sameRange(first, space.Channels[j]) {
+			j++
+		}
+
+		w.Write("\n\t")
+		for k := i; k < j; k++ {
+			if k > i {
+				w.Write(", ")
+			}
+			w.Write(space.Channels[k].Ident)
+		}
+
+		w.Write(
+			": [",
+			formatFloat(first.Min, shortest),
+			", ",
+			formatFloat(first.Max, shortest),
+		)
+
+		if first.Circular {
+			w.Write(')')
+		} else {
+			w.Write(']')
+		}
+
+		if first.Unrestricted {
+			w.Write(" (typical)")
+		}
+
+		i = j
+	}
+}
+
+func sameRange(a, b model.Channel) bool {
+	return a.Min == b.Min && a.Max == b.Max && a.Circular == b.Circular && a.Unrestricted == b.Unrestricted
 }
