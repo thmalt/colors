@@ -28,7 +28,7 @@ func TryNew(space space.Space, channels ...float64) (Color, bool) {
 
 	alpha := 1.0
 	if len(channels) > sc {
-		alpha = channels[sc]
+		alpha = clamp01(channels[sc])
 	}
 
 	switch sc {
@@ -87,9 +87,9 @@ func (c Color) Alpha8() uint8 {
 }
 
 // WithAlpha returns a copy of [Color] with the specified alpha value.
-// Alpha values in the range [0, 1] are typical.
+// Alpha values in the range [0, 1].
 func (c Color) WithAlpha(alpha float64) Color {
-	c.alpha = alpha
+	c.alpha = clamp01(alpha)
 	return c
 }
 

@@ -438,8 +438,10 @@ const (
 	unitTurn // turn
 
 	// time
-	unitS   // s
-	unitMs  // ms
+	unitS  // s
+	unitMs // ms
+
+	// frequency
 	unitHz  // Hz
 	unitKHz // kHz
 
@@ -516,8 +518,10 @@ var unitTable = [256]unitInfo{
 	unitTurn: {kind: kindAngle, scale: 360},
 
 	// time
-	unitS:   {kind: kindTime, scale: 1},
-	unitMs:  {kind: kindTime, scale: 1 / 1000.},
+	unitS:  {kind: kindTime, scale: 1},
+	unitMs: {kind: kindTime, scale: 1 / 1000.},
+
+	// frequency
 	unitHz:  {kind: kindTime, scale: 1},
 	unitKHz: {kind: kindTime, scale: 1000},
 

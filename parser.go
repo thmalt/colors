@@ -132,9 +132,6 @@ type parser struct {
 	mathSpace   bool
 	originDepth int
 
-	prevBeg, prevEnd int
-	curBeg, curEnd   int
-
 	err parseError
 }
 
@@ -143,7 +140,7 @@ func (p *parser) init(text string) {
 }
 
 func (p *parser) initBytes(b []byte) {
-	p.t.Init(unsafe.String(unsafe.SliceData(b), len(b)))
+	p.init(unsafe.String(unsafe.SliceData(b), len(b)))
 }
 
 func (p *parser) fail() error { return &p.err }
@@ -330,7 +327,8 @@ func (p *parser) parseRgb(originColor Color) (Color, error) {
 	ctx := &colorCompCtx{}
 	isLegacy := true
 
-	if originColor.IsValid() {
+	hasOrigin := originColor.IsValid()
+	if hasOrigin {
 		const sp = space.Srgb
 
 		originColor.mutTo(sp)
@@ -429,12 +427,12 @@ func (p *parser) parseRgb(originColor Color) (Color, error) {
 		return Color{}, errParserExpectedCloseParenthesis
 	}
 
-	return SrgbAlpha(
-		clamp01(red.value*inv255),
-		clamp01(green.value*inv255),
-		clamp01(blue.value*inv255),
-		alpha.value,
-	), nil
+	r, g, b := red.value/maxUint8, green.value/maxUint8, blue.value/maxUint8
+	if !hasOrigin {
+		r, g, b = clamp01(r), clamp01(g), clamp01(b)
+	}
+
+	return SrgbAlpha(r, g, b, alpha.value), nil
 }
 
 // legacy ( <hue>, <percentage>, <percentage>, <alpha-value>? )
@@ -444,7 +442,8 @@ func (p *parser) parseHxxLike(originColor Color, sp space.Space, chSet space.ChI
 	ctx := &colorCompCtx{}
 	isLegacy := allowLegacy
 
-	if originColor.IsValid() {
+	hasOrigin := originColor.IsValid()
+	if hasOrigin {
 		originColor.mutTo(sp)
 		ctx.space = sp
 		ctx.chSet = chSet
@@ -518,14 +517,12 @@ func (p *parser) parseHxxLike(originColor Color, sp space.Space, chSet space.ChI
 		return Color{}, errParserExpectedCloseParenthesis
 	}
 
-	const inv = 1 / 100.0
-	return new3(
-		sp,
-		hue.value,
-		c2.value*inv,
-		c3.value*inv,
-		alpha.value,
-	), nil
+	v2, v3 := c2.value/100, c3.value/100
+	if !hasOrigin {
+		v2, v3 = max(v2, 0), max(v3, 0)
+	}
+
+	return new3(sp, hue.value, v2, v3, alpha.value), nil
 }
 
 /*
@@ -581,10 +578,10 @@ func (p *parser) parseLabLike(originColor Color, sp space.Space, lightnessRange,
 
 	return new3(
 		sp,
-		lightness.value,
+		max(lightness.value, 0),
 		a.value,
 		b.value,
-		clamp01(alpha.value),
+		alpha.value,
 	), nil
 }
 
@@ -641,8 +638,8 @@ func (p *parser) parseLchLike(originColor Color, sp space.Space, lightnessRange,
 
 	return new3(
 		sp,
-		lightness.value,
-		chroma.value,
+		max(lightness.value, 0),
+		max(chroma.value, 0),
 		hue.value,
 		alpha.value,
 	), nil

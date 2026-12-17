@@ -500,6 +500,7 @@ func (p *parser) mathSign(ctx *colorCompCtx, depth int) (numValue, bool) {
 	return numValue{value: signf(v.value), kind: kindNumber}, true
 }
 
+// random( <random-key>? , <calc-sum> , <calc-sum> , <calc-sum>? )
 func (p *parser) mathRandom() (numValue, bool) {
 	return numValue{value: rand.Float64()}, false
 }
