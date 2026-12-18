@@ -9,9 +9,11 @@ import (
 type Space uint8
 
 const (
-	InvalidSpace Space = iota
+	// Invalid is the zero value of [Space]. It does not identify a color space,
+	// so a zero-initialized value is never mistaken for a valid one.
+	Invalid Space = iota
 
-	// Srgb
+	// Srgb 2.4 gamut
 	//
 	//	r, g, b: [0, 1]
 	Srgb
@@ -199,14 +201,15 @@ const (
 	//	w, b: [0, 1]
 	Hwb
 
-	// SpaceCount is the number of defined spaces, including InvalidSpace.
-	SpaceCount
+	// Len is the number of [Space] values, including [Invalid].
+	// It is the length of an array indexed by Space.
+	Len
 
-	// FirstSpace is the first valid color space.
-	FirstSpace = Srgb
+	// First is the first valid color space.
+	First = Srgb
 
-	// LastSpace is the last valid color space.
-	LastSpace = Hwb
+	// Last is the last valid color space.
+	Last = Hwb
 )
 
 const (
@@ -226,7 +229,7 @@ const (
 
 func (s Space) String() string {
 	switch s {
-	case InvalidSpace:
+	case Invalid:
 		return "Invalid"
 	case Srgb:
 		return "Srgb"

@@ -40,12 +40,21 @@ func GenerateSpacePkg(ctx *Context) {
 	})
 }
 
+const (
+	nameInvalid = "Invalid"
+	nameFirst   = "First"
+	nameLast    = "Last"
+	nameLen     = "Len"
+)
+
 func genSpacePkgSpace(ctx *Context, w *writer.GoWriter) {
 	w.LineWriteln("type Space uint", uintBitsForValue(len(ctx.BuiltSpaces)))
 
 	w.Separate()
 	w.BeginGroup("const ")
-	w.LineWriteln("InvalidSpace Space = iota")
+	w.Comment(nameInvalid, " is the zero value of [Space]. It does not identify a color space,")
+	w.Comment("so a zero-initialized value is never mistaken for a valid one.")
+	w.LineWriteln(nameInvalid, " Space = iota")
 
 	w.Separate()
 	var firstSpace, lastSpace string
@@ -77,16 +86,17 @@ func genSpacePkgSpace(ctx *Context, w *writer.GoWriter) {
 	}
 
 	w.Separate()
-	w.Comment("SpaceCount is the number of defined spaces, including InvalidSpace.")
-	w.LineWriteln("SpaceCount")
+	w.Comment(nameLen, " is the number of [Space] values, including [", nameInvalid, "].")
+	w.Comment("It is the length of an array indexed by Space.")
+	w.LineWriteln(nameLen)
 
 	w.Separate()
-	w.Comment("FirstSpace is the first valid color space.")
-	w.LineWriteln("FirstSpace = ", firstSpace)
+	w.Comment(nameFirst, " is the first valid color space.")
+	w.LineWriteln(nameFirst, " = ", firstSpace)
 
 	w.Separate()
-	w.Comment("LastSpace is the last valid color space.")
-	w.LineWriteln("LastSpace = ", lastSpace)
+	w.Comment(nameLast, " is the last valid color space.")
+	w.LineWriteln(nameLast, " = ", lastSpace)
 
 	w.End()
 
@@ -106,8 +116,8 @@ func genSpacePkgSpace(ctx *Context, w *writer.GoWriter) {
 	w.FuncBody()
 
 	w.Switch("s")
-	w.Case("InvalidSpace")
-	w.Return(`"Invalid"`)
+	w.Case(nameInvalid)
+	w.Return('"', nameInvalid, '"')
 
 	for _, space := range ctx.BuiltSpaces {
 		w.Case(space.Name)

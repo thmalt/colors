@@ -19,7 +19,7 @@ func genRootPkgColorStringMethod(ctx *Context, w *writer.GoWriter) {
 
 	w.Separate()
 	w.Switch("c.space")
-	w.Case(ctx.SpacePkg.Join("InvalidSpace"))
+	w.Case(ctx.SpacePkg.Join(nameInvalid))
 	w.Return("string(c.appendDebug(buf, ", DebugPrecision, ", false))")
 
 	funcNames := make([]string, len(ctx.BuiltSpaces))

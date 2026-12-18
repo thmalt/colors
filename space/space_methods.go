@@ -2,7 +2,7 @@ package space
 
 // IsValid reports whether s is a valid color space.
 func (s Space) IsValid() bool {
-	return s >= FirstSpace && s <= LastSpace
+	return s >= First && s <= Last
 }
 
 // ChannelCount returns the number of channels in the color space.

@@ -11,7 +11,7 @@ func (c Color) String() string {
 	buf := arr[:0]
 
 	switch c.space {
-	case space.InvalidSpace:
+	case space.Invalid:
 		return string(c.appendDebug(buf, 8, false))
 	case space.Srgb:
 		buf = append(buf, "color(srgb "...)
