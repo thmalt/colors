@@ -22,15 +22,21 @@ func GenerateConvertPkg(ctx *Context) {
 		emitGoFile(ctx, pkg, w, "srgb_lut_static", func(w *writer.GoWriter) {
 			w.AddBuildTags("static || st || colors_full")
 
+			w.Separate()
+			w.LineWriteln("type nopOnce struct{}")
+			w.Separate()
+			w.LineWriteln("func (nopOnce) Do(func()) {}")
+
 			genConvertPkgPrecomputedLUT(w, 8)
 			genConvertPkgPrecomputedLUT(w, 16)
 		})
 
-		emitGoFile(ctx, pkg, w, "srgb_lut_init", func(w *writer.GoWriter) {
+		emitGoFile(ctx, pkg, w, "srgb_lut_runtime", func(w *writer.GoWriter) {
 			w.AddBuildTags("!static && !st && !colors_full")
+			w.Import("sync")
 
-			genConvertPkgRuntimeInitLUT(w, 8)
-			genConvertPkgRuntimeInitLUT(w, 16)
+			genConvertPkgRuntimeLUT(w, 8)
+			genConvertPkgRuntimeLUT(w, 16)
 		})
 	}
 

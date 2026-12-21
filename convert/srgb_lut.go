@@ -36,6 +36,7 @@ func Srgb8Encode(x float64) uint8 {
 
 // Srgb16Decode converts a 16-bit sRGB value to linear sRGB.
 func Srgb16Decode(x uint16) float64 {
+	srgb16Once.Do(initSrgb16)
 	return srgb16DecLUT[x]
 }
 
@@ -59,6 +60,7 @@ func Srgb16Encode(x float64) uint16 {
 		return maxValue
 	}
 
+	srgb16Once.Do(initSrgb16)
 	n := srgb16EncCLUT[uint16(x*size)]
 
 	for n < maxValue && x >= srgb16EncTLUT[n+1] {

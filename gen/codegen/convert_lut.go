@@ -1,9 +1,13 @@
 package codegen
 
 import (
+	"strconv"
+
 	"github.com/thmalt/colors/gen/codegen/internal/convert"
 	"github.com/thmalt/colors/gen/codegen/writer"
 )
+
+func lazyLUT(bitsSize int) bool { return bitsSize > 8 }
 
 func genSrgbLUT(bits int) (dec, encThreshold []float64, encCoarse []uint16) {
 	if bits > 16 {
@@ -43,6 +47,7 @@ func genConvertPkgPrecomputedLUT(w *writer.GoWriter, bits int) {
 	bitsSize := uintBits(bits)
 
 	dec, encT, encC := genSrgbLUT(bitsSize)
+	lazy := lazyLUT(bitsSize)
 
 	w.Separate()
 	w.Comment(
@@ -94,27 +99,44 @@ func genConvertPkgPrecomputedLUT(w *writer.GoWriter, bits int) {
 	}
 	w.End()
 
-	w.Separate()
+	if lazy {
+		w.Separate()
+		w.LineWriteln("srgb", bitsSize, "Once nopOnce")
+	}
+
 	w.End()
+
+	if lazy {
+		w.LineWriteln("func initSrgb", bitsSize, "() {}")
+	}
 }
 
-func genConvertPkgRuntimeInitLUT(w *writer.GoWriter, bits int) {
+func genConvertPkgRuntimeLUT(w *writer.GoWriter, bits int) {
 	if bits > 16 {
 		panic("colors: LUT supports at most 16 bits")
 	}
 
 	bitsSize := uintBits(bits)
 	size := 1 << bitsSize
+	lazy := lazyLUT(bitsSize)
 
 	w.Separate()
 	w.BeginGroup("var")
 	w.LineWriteln("srgb", bitsSize, "DecLUT[", size, "]", FloatType)
 	w.LineWriteln("srgb", bitsSize, "EncTLUT[", size, "]", FloatType)
 	w.LineWriteln("srgb", bitsSize, "EncCLUT[", size+1, "]uint", bitsSize)
+	if lazy {
+		w.Separate()
+		w.LineWriteln("srgb", bitsSize, "Once sync.Once")
+	}
 	w.End()
 
 	w.Separate()
-	w.Func("init")
+	if lazy {
+		w.Func("initSrgb", strconv.Itoa(bitsSize))
+	} else {
+		w.Func("init")
+	}
 	w.FuncBody()
 	w.BeginGroup("const")
 	w.LineWriteln("size        = 1 << ", bitsSize)

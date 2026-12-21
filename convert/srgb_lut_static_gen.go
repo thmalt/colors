@@ -4,6 +4,10 @@
 
 package convert
 
+type nopOnce struct{}
+
+func (nopOnce) Do(func()) {}
+
 // 4353 bytes
 
 var (
@@ -20586,4 +20590,8 @@ var (
 		65528, 65528, 65529, 65529, 65530, 65530, 65531, 65531, 65531, 65532, 65532, 65533, 65533, 65534, 65534, 65535,
 		65535,
 	}
+
+	srgb16Once nopOnce
 )
+
+func initSrgb16() {}

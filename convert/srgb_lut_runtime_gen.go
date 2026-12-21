@@ -4,6 +4,10 @@
 
 package convert
 
+import (
+	"sync"
+)
+
 var (
 	srgb8DecLUT  [256]float64
 	srgb8EncTLUT [256]float64
@@ -40,9 +44,11 @@ var (
 	srgb16DecLUT  [65536]float64
 	srgb16EncTLUT [65536]float64
 	srgb16EncCLUT [65537]uint16
+
+	srgb16Once sync.Once
 )
 
-func init() {
+func initSrgb16() {
 	const (
 		size        = 1 << 16
 		scale       = size - 1
