@@ -578,7 +578,7 @@ func (p *parser) parseLabLike(originColor Color, sp space.Space, lightnessRange,
 
 	return new3(
 		sp,
-		max(lightness.value, 0),
+		clamp(lightness.value, 0, lightnessRange),
 		a.value,
 		b.value,
 		alpha.value,
@@ -638,7 +638,7 @@ func (p *parser) parseLchLike(originColor Color, sp space.Space, lightnessRange,
 
 	return new3(
 		sp,
-		max(lightness.value, 0),
+		clamp(lightness.value, 0, lightnessRange),
 		max(chroma.value, 0),
 		hue.value,
 		alpha.value,

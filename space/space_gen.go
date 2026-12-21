@@ -13,7 +13,7 @@ const (
 	// so a zero-initialized value is never mistaken for a valid one.
 	Invalid Space = iota
 
-	// Srgb 2.4 gamut
+	// Srgb
 	//
 	//	r, g, b: [0, 1]
 	Srgb
