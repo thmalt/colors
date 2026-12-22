@@ -6,7 +6,7 @@ import (
 	"math"
 	"testing"
 
-	"github.com/thmalt/colors"
+	"colors.thma.dev"
 )
 
 type ycbcrRGBAOnly struct{ color.Color }

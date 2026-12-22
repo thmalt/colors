@@ -4,9 +4,9 @@ import (
 	"math"
 	"math/rand"
 
-	"github.com/thmalt/colors/internal/ascii"
-	"github.com/thmalt/colors/internal/css/token"
-	"github.com/thmalt/colors/space"
+	"colors.thma.dev/internal/ascii"
+	"colors.thma.dev/internal/css/token"
+	"colors.thma.dev/space"
 )
 
 func (p *parser) lookupMathFunc(name string) (mathFunc, bool) {

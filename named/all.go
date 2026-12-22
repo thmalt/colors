@@ -4,7 +4,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/thmalt/colors"
+	"colors.thma.dev"
 )
 
 type NamedColor struct {

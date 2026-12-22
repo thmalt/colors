@@ -4,8 +4,8 @@ import (
 	"image/color"
 	"reflect"
 
-	"github.com/thmalt/colors/convert"
-	"github.com/thmalt/colors/space"
+	"colors.thma.dev/convert"
+	"colors.thma.dev/space"
 )
 
 // RGBA implements the [color.Color] interface

@@ -4,8 +4,8 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/thmalt/colors/internal/ascii"
-	"github.com/thmalt/colors/internal/hexlut"
+	"colors.thma.dev/internal/ascii"
+	"colors.thma.dev/internal/hexlut"
 )
 
 const replacementCharStr = "\uFFFD"

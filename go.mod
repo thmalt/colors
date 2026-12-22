@@ -1,3 +1,3 @@
-module github.com/thmalt/colors
+module colors.thma.dev
 
 go 1.22.0

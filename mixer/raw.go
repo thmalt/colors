@@ -1,6 +1,6 @@
 package mixer
 
-import "github.com/thmalt/colors/interp"
+import "colors.thma.dev/interp"
 
 // RawMixer performs color interpolation directly on channel values.
 type RawMixer struct {

@@ -14,7 +14,7 @@ package colors
 import (
 	"math"
 
-	"github.com/thmalt/colors/space"
+	"colors.thma.dev/space"
 )
 
 func resolveStops(stops []GradientStop, mixer Mixer) []GradientStop {

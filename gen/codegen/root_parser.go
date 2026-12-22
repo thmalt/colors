@@ -4,9 +4,9 @@ import (
 	"math"
 	"strings"
 
-	"github.com/thmalt/colors/gen/codegen/data"
-	"github.com/thmalt/colors/gen/codegen/model"
-	"github.com/thmalt/colors/gen/codegen/writer"
+	"colors.thma.dev/gen/codegen/data"
+	"colors.thma.dev/gen/codegen/model"
+	"colors.thma.dev/gen/codegen/writer"
 )
 
 func genRootPkgParser(ctx *Context, w *writer.GoWriter) {

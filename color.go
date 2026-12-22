@@ -1,7 +1,7 @@
 package colors
 
 import (
-	"github.com/thmalt/colors/space"
+	"colors.thma.dev/space"
 )
 
 // New creates a [Color] from a color space and its channel values.

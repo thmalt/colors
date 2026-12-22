@@ -1,7 +1,7 @@
 package colors
 
 import (
-	"github.com/thmalt/colors/space"
+	"colors.thma.dev/space"
 )
 
 // Adjuster provides chained adjustments for a color in [space.Oklch].

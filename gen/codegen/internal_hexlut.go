@@ -3,7 +3,7 @@ package codegen
 import (
 	"math"
 
-	"github.com/thmalt/colors/gen/codegen/writer"
+	"colors.thma.dev/gen/codegen/writer"
 )
 
 const hexEnc = "0123456789abcdef"

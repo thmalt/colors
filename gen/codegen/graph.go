@@ -4,7 +4,7 @@ import (
 	"math"
 	"slices"
 
-	"github.com/thmalt/colors/gen/codegen/model"
+	"colors.thma.dev/gen/codegen/model"
 )
 
 type Node struct {

@@ -3,8 +3,8 @@ package tokenizer
 import (
 	"strconv"
 
-	"github.com/thmalt/colors/internal/ascii"
-	"github.com/thmalt/colors/internal/css/token"
+	"colors.thma.dev/internal/ascii"
+	"colors.thma.dev/internal/css/token"
 )
 
 type Tokenizer struct {

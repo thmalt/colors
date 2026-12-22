@@ -5,8 +5,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/thmalt/colors/internal/ascii"
-	"github.com/thmalt/colors/space"
+	"colors.thma.dev/internal/ascii"
+	"colors.thma.dev/space"
 )
 
 type colorCompCtx struct {

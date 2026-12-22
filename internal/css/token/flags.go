@@ -3,7 +3,7 @@ package token
 import (
 	"strings"
 
-	"github.com/thmalt/colors/internal/hexlut"
+	"colors.thma.dev/internal/hexlut"
 )
 
 type Flags uint16

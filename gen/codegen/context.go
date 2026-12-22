@@ -6,8 +6,8 @@ import (
 	"log"
 	"slices"
 
-	"github.com/thmalt/colors/gen/codegen/data"
-	"github.com/thmalt/colors/gen/codegen/model"
+	"colors.thma.dev/gen/codegen/data"
+	"colors.thma.dev/gen/codegen/model"
 )
 
 type Pkg struct {

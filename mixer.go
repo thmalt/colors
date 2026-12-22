@@ -1,8 +1,8 @@
 package colors
 
 import (
-	"github.com/thmalt/colors/mixer"
-	"github.com/thmalt/colors/space"
+	"colors.thma.dev/mixer"
+	"colors.thma.dev/space"
 )
 
 type Mixer struct {

@@ -3,8 +3,8 @@ package codegen
 import (
 	"math"
 
-	"github.com/thmalt/colors/gen/codegen/data"
-	"github.com/thmalt/colors/gen/codegen/model"
+	"colors.thma.dev/gen/codegen/data"
+	"colors.thma.dev/gen/codegen/model"
 )
 
 var (

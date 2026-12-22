@@ -1,8 +1,8 @@
 package codegen
 
 import (
-	"github.com/thmalt/colors/gen/codegen/data"
-	"github.com/thmalt/colors/gen/codegen/writer"
+	"colors.thma.dev/gen/codegen/data"
+	"colors.thma.dev/gen/codegen/writer"
 )
 
 func genConvertPkgWhitePoint(ctx *Context, w *writer.GoWriter) bool {

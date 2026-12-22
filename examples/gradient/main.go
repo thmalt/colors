@@ -7,8 +7,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/thmalt/colors"
-	"github.com/thmalt/colors/gradient"
+	"colors.thma.dev"
+	"colors.thma.dev/gradient"
 )
 
 const width, height = 512, 256

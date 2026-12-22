@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/thmalt/colors/gen/codegen/writer"
+	"colors.thma.dev/gen/codegen/writer"
 )
 
 func pkgInfo(ctx *Context, pkg Pkg) (name, path string) {

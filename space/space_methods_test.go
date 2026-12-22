@@ -1,8 +1,9 @@
 package space_test
 
 import (
-	"github.com/thmalt/colors/space"
 	"testing"
+
+	"colors.thma.dev/space"
 )
 
 func TestInfoReturnsNilForEveryInvalidSpace(t *testing.T) {

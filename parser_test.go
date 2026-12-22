@@ -3,7 +3,7 @@ package colors_test
 import (
 	"testing"
 
-	"github.com/thmalt/colors"
+	"colors.thma.dev"
 )
 
 func TestParseRejectsURLs(t *testing.T) {

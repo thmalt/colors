@@ -1,8 +1,8 @@
 package colors
 
 import (
-	"github.com/thmalt/colors/convert"
-	"github.com/thmalt/colors/space"
+	"colors.thma.dev/convert"
+	"colors.thma.dev/space"
 )
 
 // Luminance returns the relative luminance of the color.

@@ -5,8 +5,8 @@ import (
 	"math"
 	"testing"
 
-	"github.com/thmalt/colors"
-	"github.com/thmalt/colors/space"
+	"colors.thma.dev"
+	"colors.thma.dev/space"
 )
 
 func TestGradientEmpty(t *testing.T) {

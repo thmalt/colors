@@ -1,8 +1,8 @@
 package colors
 
 import (
-	"github.com/thmalt/colors/interp"
-	"github.com/thmalt/colors/space"
+	"colors.thma.dev/interp"
+	"colors.thma.dev/space"
 )
 
 type HueInterpolation = interp.HueInterpolation

@@ -3,8 +3,8 @@ package codegen
 import (
 	"strconv"
 
-	"github.com/thmalt/colors/gen/codegen/internal/interp"
-	"github.com/thmalt/colors/gen/codegen/writer"
+	"colors.thma.dev/gen/codegen/internal/interp"
+	"colors.thma.dev/gen/codegen/writer"
 )
 
 func genMixerPkgRawMixer(ctx *Context, w *writer.GoWriter) {

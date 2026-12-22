@@ -1,7 +1,7 @@
 package codegen
 
 import (
-	"github.com/thmalt/colors/gen/codegen/writer"
+	"colors.thma.dev/gen/codegen/writer"
 )
 
 func genRootPkgMixerMethod(ctx *Context, w *writer.GoWriter) {

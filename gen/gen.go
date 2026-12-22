@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/thmalt/colors/gen/codegen"
+	"colors.thma.dev/gen/codegen"
 )
 
 func main() {

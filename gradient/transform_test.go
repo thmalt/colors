@@ -4,7 +4,7 @@ import (
 	"math"
 	"testing"
 
-	"github.com/thmalt/colors/gradient"
+	"colors.thma.dev/gradient"
 )
 
 func assertNear(t *testing.T, name string, got, want float64) {

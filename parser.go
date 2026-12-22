@@ -5,10 +5,10 @@ import (
 	"strings"
 	"unsafe"
 
-	"github.com/thmalt/colors/internal/ascii"
-	"github.com/thmalt/colors/internal/css/token"
-	"github.com/thmalt/colors/internal/css/tokenizer"
-	"github.com/thmalt/colors/space"
+	"colors.thma.dev/internal/ascii"
+	"colors.thma.dev/internal/css/token"
+	"colors.thma.dev/internal/css/tokenizer"
+	"colors.thma.dev/space"
 )
 
 const (

@@ -1,6 +1,6 @@
 package codegen
 
-import "github.com/thmalt/colors/gen/codegen/writer"
+import "colors.thma.dev/gen/codegen/writer"
 
 func genConvertPkgAliasFunc(ctx *Context, w *writer.GoWriter, alias Pair, target Pair, params, result []string) int {
 	if _, ok := ctx.impls[alias]; ok {

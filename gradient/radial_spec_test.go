@@ -4,7 +4,7 @@ import (
 	"math"
 	"testing"
 
-	"github.com/thmalt/colors/gradient"
+	"colors.thma.dev/gradient"
 )
 
 func checkRadialRadii(t *testing.T, s *gradient.RadialSpec, wantX, wantY float64) {

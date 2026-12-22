@@ -1,6 +1,6 @@
 # colors
 
-[![Go Reference](https://pkg.go.dev/badge/github.com/thmalt/colors.svg)](https://pkg.go.dev/github.com/thmalt/colors)
+[![Go Reference](https://pkg.go.dev/badge/colors.thma.dev.svg)](https://pkg.go.dev/colors.thma.dev)
 ![Go Version](https://img.shields.io/github/go-mod/go-version/thmalt/colors?color=506070)
 [![License: MIT](https://img.shields.io/badge/License-MIT-506070.svg)](LICENSE)
 
@@ -9,13 +9,7 @@ A Go library for color space conversions, interpolation, and gradients.
 ## Installation
 
 ```sh
-go get github.com/thmalt/colors
-```
-
-## Usage
-
-```go
-import "github.com/thmalt/colors"
+go get colors.thma.dev
 ```
 
 ### Example
@@ -26,8 +20,8 @@ package main
 import (
 	"fmt"
 
-	"github.com/thmalt/colors"
-	"github.com/thmalt/colors/space"
+	"colors.thma.dev"
+	"colors.thma.dev/space"
 )
 
 func main() {
@@ -41,7 +35,7 @@ func main() {
 
 ## Color Conversion
 
-The `github.com/thmalt/colors/convert` package provides direct conversion functions between color spaces.
+The `colors.thma.dev/convert` package provides direct conversion functions between color spaces.
 
 Direct conversion functions are generated for the supported color-space pairs.
 The `convert` package provides low-overhead conversion APIs, but it is
@@ -51,7 +45,7 @@ The `convert` package provides low-overhead conversion APIs, but it is
 l, a, b := convert.SrgbToOklab(r, g, b)
 ```
 
-The root `github.com/thmalt/colors` package builds on `github.com/thmalt/colors/convert` and provides two conversion modes.
+The root `colors.thma.dev` package builds on `colors.thma.dev/convert` and provides two conversion modes.
 
 ### `colors` build modes
 
@@ -114,8 +108,8 @@ package main
 import (
 	"fmt"
 
-	"github.com/thmalt/colors"
-	"github.com/thmalt/colors/space"
+	"colors.thma.dev"
+	"colors.thma.dev/space"
 )
 
 func main() {

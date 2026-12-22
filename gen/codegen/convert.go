@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/thmalt/colors/gen/codegen/model"
-	"github.com/thmalt/colors/gen/codegen/writer"
+	"colors.thma.dev/gen/codegen/model"
+	"colors.thma.dev/gen/codegen/writer"
 )
 
 func GenerateConvertPkg(ctx *Context) {

@@ -1,8 +1,8 @@
 package colors
 
 import (
-	"github.com/thmalt/colors/convert"
-	"github.com/thmalt/colors/space"
+	"colors.thma.dev/convert"
+	"colors.thma.dev/space"
 )
 
 // Srgb8 returns a [Color] from 8-bit sRGB components.

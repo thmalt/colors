@@ -1,7 +1,7 @@
 package codegen
 
 import (
-	"github.com/thmalt/colors/gen/codegen/data"
+	"colors.thma.dev/gen/codegen/data"
 )
 
 type GenOp struct {

@@ -3,8 +3,8 @@ package colors
 import (
 	"image/color"
 
-	"github.com/thmalt/colors/convert"
-	"github.com/thmalt/colors/space"
+	"colors.thma.dev/convert"
+	"colors.thma.dev/space"
 )
 
 // FromStdToLinear converts a [color.Color] to a [Color] in [space.LinearSrgb].

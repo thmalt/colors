@@ -1,6 +1,6 @@
 package colors
 
-import "github.com/thmalt/colors/space"
+import "colors.thma.dev/space"
 
 // MutTo converts the color to the specified color space in place
 // and returns the receiver.

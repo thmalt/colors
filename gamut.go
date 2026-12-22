@@ -1,6 +1,6 @@
 package colors
 
-import "github.com/thmalt/colors/space"
+import "colors.thma.dev/space"
 
 // Clamp clamps the color channels to the valid range of the color space.
 func (c Color) Clamp() Color {

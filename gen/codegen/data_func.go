@@ -1,7 +1,7 @@
 package codegen
 
 import (
-	"github.com/thmalt/colors/gen/codegen/model"
+	"colors.thma.dev/gen/codegen/model"
 )
 
 func channelName(name, ident, symbol, displayName string) model.Channel {

@@ -3,8 +3,8 @@ package colors
 import (
 	"unsafe"
 
-	"github.com/thmalt/colors/internal/hexlut"
-	"github.com/thmalt/colors/space"
+	"colors.thma.dev/internal/hexlut"
+	"colors.thma.dev/space"
 )
 
 var nibbleToFloat = [16]float64{

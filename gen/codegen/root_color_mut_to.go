@@ -1,6 +1,6 @@
 package codegen
 
-import "github.com/thmalt/colors/gen/codegen/writer"
+import "colors.thma.dev/gen/codegen/writer"
 
 func genRootPkgColorMutTo(ctx *Context, w *writer.GoWriter) {
 	var spacePkg = ctx.SpacePkg

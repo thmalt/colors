@@ -3,7 +3,7 @@ package convert
 import (
 	"testing"
 
-	public "github.com/thmalt/colors/convert"
+	public "colors.thma.dev/convert"
 )
 
 // The generator's handwritten conversion copies must agree with the runtime

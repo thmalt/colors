@@ -3,7 +3,7 @@ package codegen
 import (
 	"fmt"
 
-	"github.com/thmalt/colors/gen/codegen/writer"
+	"colors.thma.dev/gen/codegen/writer"
 )
 
 func GenerateRootPkg(ctx *Context) {

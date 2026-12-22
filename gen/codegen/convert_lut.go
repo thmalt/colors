@@ -3,8 +3,8 @@ package codegen
 import (
 	"strconv"
 
-	"github.com/thmalt/colors/gen/codegen/internal/convert"
-	"github.com/thmalt/colors/gen/codegen/writer"
+	"colors.thma.dev/gen/codegen/internal/convert"
+	"colors.thma.dev/gen/codegen/writer"
 )
 
 func lazyLUT(bitsSize int) bool { return bitsSize > 8 }

@@ -1,9 +1,9 @@
 package colors
 
 import (
-	"github.com/thmalt/colors/convert"
-	"github.com/thmalt/colors/dither"
-	"github.com/thmalt/colors/space"
+	"colors.thma.dev/convert"
+	"colors.thma.dev/dither"
+	"colors.thma.dev/space"
 )
 
 // To converts the color to the destination color space.

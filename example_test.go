@@ -3,8 +3,8 @@ package colors_test
 import (
 	"fmt"
 
-	"github.com/thmalt/colors"
-	"github.com/thmalt/colors/space"
+	"colors.thma.dev"
+	"colors.thma.dev/space"
 )
 
 func ExampleColor_To() {

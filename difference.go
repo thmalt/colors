@@ -3,7 +3,7 @@ package colors
 import (
 	"math"
 
-	"github.com/thmalt/colors/space"
+	"colors.thma.dev/space"
 )
 
 // DeltaEOK returns the Euclidean distance between two [Color]s in the [space.Oklab] color space.

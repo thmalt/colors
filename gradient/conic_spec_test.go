@@ -4,7 +4,7 @@ import (
 	"math"
 	"testing"
 
-	"github.com/thmalt/colors/gradient"
+	"colors.thma.dev/gradient"
 )
 
 func TestConicTransformPreservesLocalPosition(t *testing.T) {

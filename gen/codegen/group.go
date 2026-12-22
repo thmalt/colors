@@ -3,7 +3,7 @@ package codegen
 import (
 	"sort"
 
-	"github.com/thmalt/colors/gen/codegen/model"
+	"colors.thma.dev/gen/codegen/model"
 )
 
 type groupSpaceValue struct {
