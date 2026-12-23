@@ -3,50 +3,54 @@
 package main
 
 import (
-	"fmt"
+	"log"
 	"os"
 	"path/filepath"
+	"strings"
 	"time"
 
 	"colors.thma.dev/gen/codegen"
+	"colors.thma.dev/gen/codegen/writer"
 )
 
-func main() {
-	var enableDebug = os.Getenv("DEBUG") != ""
-
-	lut := os.Getenv("GEN_LUT") != ""
-	ctx := codegen.NewContext(codegen.Options{
-		FormatSource: true,
-		EmbedMatrix:  true,
-		LUT:          lut,
-		// ForceWrite:   true,
-		// SeparateAfterComment: true,
-	})
-
-	if enableDebug {
-		ctx.Opts.FormatSource = false
+func logOption(name string, enabled bool) {
+	state := "disabled"
+	if enabled {
+		state = "enabled"
 	}
+
+	log.Printf("    %-14s %s", name+":", state)
+}
+
+func main() {
+	log.SetFlags(0)
+
+	var (
+		enableDebug = os.Getenv("DEBUG") != ""
+
+		all    = os.Getenv("ALL") != ""
+		lut    = os.Getenv("LUT") != ""
+		force  = os.Getenv("FW") != ""
+		format = os.Getenv("NOFMT") == ""
+		embed  = os.Getenv("NOEMBED") == ""
+	)
+
+	ctx := codegen.NewContext(codegen.Options{
+		FormatSource: format,
+		EmbedMatrix:  embed,
+		LUT:          all || lut,
+		ForceWrite:   force,
+	})
 
 	ctx.SetModuleByType(ctx)
 	ctx.Directory = findRoot("./")
 
-	ctx.RootPkg.Name = "colors"
-	ctx.RootPkg.Path = "/"
-
-	ctx.ConvertPkg.Name = "convert"
-	ctx.ConvertPkg.Path = "/convert"
-
-	ctx.SpacePkg.Name = "space"
-	ctx.SpacePkg.Path = "/space"
-
-	ctx.InterpPkg.Name = "interp"
-	ctx.InterpPkg.Path = "/interp"
-
-	ctx.MixerPkg.Name = "mixer"
-	ctx.MixerPkg.Path = "/mixer"
-
-	ctx.NamedPkg.Name = "named"
-	ctx.NamedPkg.Path = "/named"
+	ctx.ConvertPkg = writer.NewPkg("convert", "/convert")
+	ctx.RootPkg = writer.NewPkg("colors", "/")
+	ctx.SpacePkg = writer.NewPkg("space", "/space")
+	ctx.InterpPkg = writer.NewPkg("interp", "/interp")
+	ctx.MixerPkg = writer.NewPkg("mixer", "/mixer")
+	ctx.NamedPkg = writer.NewPkg("named", "/named")
 
 	ctx.AddSpace(codegen.Spaces[:]...)
 	ctx.AddConvertFunc(codegen.ConvertFuncs[:]...)
@@ -54,80 +58,86 @@ func main() {
 
 	beg := time.Now()
 
-	fmt.Println("Building...")
+	log.Println("Build options:")
+	logOption("LUT", ctx.Opts.LUT)
+	logOption("Embed matrix", ctx.Opts.EmbedMatrix)
+	logOption("Format source", ctx.Opts.FormatSource)
+	logOption("Force write", ctx.Opts.ForceWrite)
+
+	log.Println()
+	log.Println("Building...")
 	ctx.Build()
 
-	fmt.Println()
+	log.Println()
 
 	if enableDebug {
-		fmt.Println("Spaces order:")
+		log.Println("Spaces order:")
 		for i, space := range ctx.BuiltSpaces {
-			fmt.Printf("%d\t%s\n", i, space.Name)
+			log.Printf("%d\t%s\n", i, space.Name)
 		}
 		logGraphPaths(ctx)
 	}
 
-	fmt.Println("Generating convert package...")
+	log.Println("Generating convert package...")
 	codegen.GenerateConvertPkg(ctx)
 
-	fmt.Println("Generating space package...")
+	log.Println("Generating space package...")
 	codegen.GenerateSpacePkg(ctx)
 
-	fmt.Println("Generating colors package...")
+	log.Println("Generating colors package...")
 	codegen.GenerateRootPkg(ctx)
 
-	fmt.Println("Generating mixer package...")
+	log.Println("Generating mixer package...")
 	codegen.GenerateMixerPkg(ctx)
 
-	fmt.Println("Generating named package...")
+	log.Println("Generating named package...")
 	codegen.GenerateNamedPkg(ctx)
 
-	fmt.Println("Generating internal packages...")
+	log.Println("Generating internal packages...")
 	codegen.GenerateInternalPkgs(ctx)
 
 	end := time.Now()
 
-	if !ctx.Opts.FormatSource {
-		fmt.Println()
-		fmt.Println("NOTICE: Source formatting is disabled")
-	}
+	log.Println()
+	log.Printf("INFO: Spaces: %d, Conversion: %d\n", len(ctx.BuiltSpaces), ctx.TotalConversionGenerated)
 
-	fmt.Println()
-	fmt.Printf("INFO: Spaces: %d, Conversion: %d\n", len(ctx.BuiltSpaces), ctx.TotalConversionGenerated)
-
-	fmt.Println()
-	fmt.Printf("Completed in %v.\n", end.Sub(beg))
-
-	fmt.Scanln()
+	log.Println()
+	log.Printf("Completed in %v.\n", end.Sub(beg))
 }
 
 func logGraphPaths(ctx *codegen.Context) {
-	fmt.Println()
-	fmt.Println("Conversion path counts:")
+	log.Println()
+	log.Println("Conversion path counts:")
 	for i, s := range ctx.BuiltSpaces {
 		for j := i + 1; j < len(ctx.BuiltSpaces); j++ {
 			to := ctx.BuiltSpaces[j]
 
 			allPath := ctx.Graph.FindAllPath(s, to)
-			fmt.Println(len(allPath), s.Name, "->", to.Name)
+			log.Println(len(allPath), s.Name, "->", to.Name)
 			printPaths(allPath)
 			allPath = ctx.Graph.FindAllPath(to, s)
-			fmt.Println(len(allPath), to.Name, "->", s.Name)
+			log.Println(len(allPath), to.Name, "->", s.Name)
 			printPaths(allPath)
 
-			fmt.Println()
+			log.Println()
 		}
 	}
-	fmt.Println()
+	log.Println()
 }
 
 func printPaths(allPath []codegen.Path) {
+	var sb strings.Builder
 	for _, path := range allPath {
-		fmt.Print("\t", path[0].From.Name)
-		for _, node := range path {
-			fmt.Print(" -> ", node.To.Name)
+		if len(path) == 0 {
+			continue
 		}
-		fmt.Println()
+		sb.Reset()
+		sb.WriteString(path[0].From.Name)
+		for _, node := range path {
+			sb.WriteString(" -> ")
+			sb.WriteString(node.To.Name)
+		}
+		log.Printf("\t%s", sb.String())
 	}
 }
 

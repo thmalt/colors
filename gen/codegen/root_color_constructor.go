@@ -46,7 +46,7 @@ func genRootPkgSpaceColorConstructor(ctx *Context, w *writer.GoWriter, space *mo
 	w.FuncBody()
 
 	w.Begin("return Color")
-	w.LineWriteln("space: ", ctx.SpacePkg.Join(space.Name), ",")
+	w.LineWriteln("space: ", w.Qual(ctx.SpacePkg, space.Name), ",")
 	for i, c := range space.Channels {
 		w.LineWrite("c", i+1, ": ")
 		if c.Circular {

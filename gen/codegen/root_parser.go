@@ -1,7 +1,10 @@
 package codegen
 
 import (
+	"fmt"
+	"log"
 	"math"
+	"strconv"
 	"strings"
 
 	"colors.thma.dev/gen/codegen/data"
@@ -38,21 +41,23 @@ func genRootPkgParser(ctx *Context, w *writer.GoWriter) {
 
 			switch s.ParseKind {
 			case model.Parse01:
-				w.Return("p.parseColorSpace01(originColor, ", ctx.SpacePkg.Join(s.Name), ", ", ctx.SpacePkg.Join(chIdentSetType+s.ChannelIdentFlagsName()), ")")
+				w.Return("p.parseColorSpace01(originColor, ", w.Qual(ctx.SpacePkg, s.Name), ", ", w.Qual(ctx.SpacePkg, chIdentSetType+s.ChannelIdentFlagsName()), ")")
 
 			case model.ParseLabLike:
 				scale := s.Channels[1].Max
 				if ps := s.Channels[1].PercentScale; ps != 0 {
 					scale = ps
 				}
-				w.Return("p.parseLabLike(originColor, ", ctx.SpacePkg.Join(s.Name), ", ", s.Channels[0].Max, ", ", scale, ")")
+				w.Return("p.parseLabLike(originColor, ", w.Qual(ctx.SpacePkg, s.Name), ", ", s.Channels[0].Max, ", ", scale, ")")
 
 			case model.ParseLchLike:
 				scale := s.Channels[1].Max
 				if ps := s.Channels[1].PercentScale; ps != 0 {
 					scale = ps
 				}
-				w.Return("p.parseLchLike(originColor, ", ctx.SpacePkg.Join(s.Name), ", ", s.Channels[0].Max, ", ", scale, ")")
+				w.Return("p.parseLchLike(originColor, ", w.Qual(ctx.SpacePkg, s.Name), ", ", s.Channels[0].Max, ", ", scale, ")")
+			default:
+				log.Printf("gen: RootPkg: unknown ParseKind: %v\n", s.ParseKind)
 			}
 		}
 	}
@@ -65,33 +70,82 @@ func genRootPkgParser(ctx *Context, w *writer.GoWriter) {
 	w.End()
 }
 
+type group struct {
+	name       string
+	names      []string
+	r, g, b, a uint8
+}
+
+func groupNamedColor(namedColors []data.NamedColor) (minLen, maxLen int, groups []*group) {
+	byColor := make(map[[4]uint8]*group)
+	minLen, maxLen = math.MaxInt, 0
+	for _, nc := range namedColors {
+		name := nc.Lower()
+		minLen, maxLen = min(minLen, len(name)), max(maxLen, len(name))
+
+		key := [4]uint8{nc.R, nc.G, nc.B, nc.A}
+		g := byColor[key]
+		if g == nil {
+			g = &group{name: nc.Name, r: nc.R, g: nc.G, b: nc.B, a: nc.A}
+			byColor[key] = g
+			groups = append(groups, g)
+		}
+		g.names = append(g.names, strconv.Quote(name))
+	}
+	return
+}
+
 func genRootPkgNamedColor(ctx *Context, w *writer.GoWriter) {
+	minLen, maxLen, groups := groupNamedColor(ctx.NamedColors)
+
+	w.Separate()
+	w.BeginGroup("const ")
+	w.LineWriteln("minNamedColorLength = ", minLen)
+	w.LineWriteln("maxNamedColorLength = ", maxLen)
+	w.End()
+
 	w.Separate()
 	w.Func("lookupNamedColor")
 	w.FuncParams("name string")
 	w.FuncResults("Color, bool")
 	w.FuncBody()
-	w.LineWriteln("var buf [", data.MaxNamedColorLength+1, "]byte")
+
+	w.LineWriteln("const maxU8F ", FloatType, "= 255")
+
+	w.Separate()
+	w.If("len(name) < minNamedColorLength || len(name) > maxNamedColorLength")
+	w.Return("Color{}, false")
+	w.End()
+
+	w.Separate()
+	w.LineWriteln("var buf [maxNamedColorLength]byte")
 	w.LineWriteln("n := copy(buf[:], name)")
 	w.LineWriteln("ascii.ToLowerBytes(buf[:n])")
 	w.Separate()
 	w.Switch("string(buf[:n])")
-
-	for _, nc := range ctx.NamedColors {
-		w.Case('"', nc.Lower(), '"')
-		w.ReturnInline("Color{")
-		w.In()
-		w.LineWriteln("space: ", ctx.SpacePkg.Join("Srgb"), ',')
-		w.LineWriteln("c1: ", float64(nc.RGBA[0])/math.MaxUint8, ',')
-		w.LineWriteln("c2: ", float64(nc.RGBA[1])/math.MaxUint8, ',')
-		w.LineWriteln("c3: ", float64(nc.RGBA[2])/math.MaxUint8, ',')
-		w.LineWriteln("alpha: ", float64(nc.RGBA[3])/math.MaxUint8, ',')
-		w.Out()
-		w.LineWriteln("}, true")
+	for _, g := range groups {
+		w.Case(strings.Join(g.names, ", "))
+		w.Begin("return Color")
+		w.LineWrite("space: ", w.Qual(ctx.SpacePkg, "Srgb"), ',')
+		w.LineWritef("c1: %s,", fmtU8F(g.r))
+		w.LineWritef("c2: %s,", fmtU8F(g.g))
+		w.LineWritef("c3: %s,", fmtU8F(g.b))
+		w.LineWritef("alpha: %s,", fmtU8F(g.a))
+		w.End(", true")
 	}
-
 	w.Default()
 	w.Return("Color{}, false")
 	w.End()
 	w.End()
+}
+
+func fmtU8F(v uint8) string {
+	switch v {
+	case 0:
+		return "0"
+	case math.MaxUint8:
+		return "1"
+	default:
+		return fmt.Sprintf("%d / maxU8F", v)
+	}
 }

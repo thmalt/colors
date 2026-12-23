@@ -1,18 +1,20 @@
 package codegen
 
 import (
+	"log"
+
 	"colors.thma.dev/gen/codegen/writer"
 )
 
 func GenerateMixerPkg(ctx *Context) {
 	pkg := ctx.MixerPkg
-	if pkg.Name == "" {
-		return
+	if !pkg.IsValid() {
+		log.Fatalf("codegen: mixer: invalid package %+v", pkg)
 	}
 
-	w := newWriter(ctx)
+	w := newWriter(ctx, pkg)
 
-	emitGoFile(ctx, pkg, w, "raw", func(w *writer.GoWriter) {
+	emitGoFile(ctx, w, "raw", func(w *writer.GoWriter) {
 		w.Import(ctx.InterpPkg.Path)
 
 		genMixerPkgRawMixer(ctx, w)

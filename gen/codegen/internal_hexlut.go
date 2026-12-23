@@ -1,6 +1,7 @@
 package codegen
 
 import (
+	"log"
 	"math"
 
 	"colors.thma.dev/gen/codegen/writer"
@@ -9,25 +10,27 @@ import (
 const hexEnc = "0123456789abcdef"
 
 func generateHexLUTPkg(ctx *Context) {
-	if !ctx.Opts.genLUT() {
+	if !ctx.Opts.LUT {
 		return
 	}
 
-	pkg := Pkg{Name: "hexlut", Path: "internal/hexlut"}
+	log.Println("    Generating hex LUT")
 
-	w := newWriter(ctx)
+	pkg := writer.NewPkg("hexlut", "internal/hexlut")
 
-	emitGoFile(ctx, pkg, w, "lut", func(w *writer.GoWriter) {
+	w := newWriter(ctx, pkg)
+
+	emitGoFile(ctx, w, "lut", func(w *writer.GoWriter) {
 		genHexLUTPkgDec(w)
 	})
 
-	emitGoFile(ctx, pkg, w, "lut_little", func(w *writer.GoWriter) {
+	emitGoFile(ctx, w, "lut_little", func(w *writer.GoWriter) {
 		w.AddBuildTags("386 || amd64 || amd64p32 || alpha || arm || arm64 || loong64 || mipsle || mips64le || mips64p32le || nios2 || ppc64le || riscv || riscv64 || sh || wasm")
 
 		genHexLUTPkgEnc(w, true)
 	})
 
-	emitGoFile(ctx, pkg, w, "lut_big", func(w *writer.GoWriter) {
+	emitGoFile(ctx, w, "lut_big", func(w *writer.GoWriter) {
 		w.AddBuildTags("armbe || arm64be || m68k || mips || mips64 || mips64p32 || ppc || ppc64 || s390 || s390x || shbe || sparc || sparc64")
 
 		genHexLUTPkgEnc(w, false)

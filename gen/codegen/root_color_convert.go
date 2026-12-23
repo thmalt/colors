@@ -38,7 +38,7 @@ func genRootPkgColorConvertMethod(ctx *Context, w *writer.GoWriter, dst *model.S
 	hasNamedReturn := slices.Contains(names, "c")
 
 	lowerFnName := toLowerCaseFirstWord(dst.Name)
-	dstIdent := ctx.SpacePkg.Join(dst.Name)
+	dstIdent := w.Qual(ctx.SpacePkg, dst.Name)
 
 	var retList string
 	if !hasNamedReturn {
@@ -117,9 +117,9 @@ func genRootPkgColorConvertMethod(ctx *Context, w *writer.GoWriter, dst *model.S
 			continue
 		}
 
-		cases = append(cases[:0], ctx.SpacePkg.Join(src.Name))
+		cases = append(cases[:0], w.Qual(ctx.SpacePkg, src.Name))
 		for _, name := range src.Equivalents {
-			cases = append(cases, ctx.SpacePkg.Join(name))
+			cases = append(cases, w.Qual(ctx.SpacePkg, name))
 		}
 
 		if dst == src {
@@ -154,7 +154,7 @@ func genRootPkgColorConvertMethod(ctx *Context, w *writer.GoWriter, dst *model.S
 				fnName = fn.Pair.FuncName()
 			}
 
-			sub.WriteCallln(ctx.ConvertPkg.Join(fnName), args...)
+			sub.WriteCallln(w.Qual(ctx.ConvertPkg, fnName), args...)
 
 			stats.directFuncs[fnName] = struct{}{}
 		} else {
@@ -171,8 +171,8 @@ func genRootPkgColorConvertMethod(ctx *Context, w *writer.GoWriter, dst *model.S
 				hubToDstFn = fn.Pair.FuncName()
 			}
 
-			sub.Write(ctx.ConvertPkg.Join(hubToDstFn), '(')
-			sub.WriteCall(ctx.ConvertPkg.Join(srcToHubFn), args...)
+			sub.Write(w.Qual(ctx.ConvertPkg, hubToDstFn), '(')
+			sub.WriteCall(w.Qual(ctx.ConvertPkg, srcToHubFn), args...)
 			sub.Writeln(')')
 
 			stats.hubFuncs[srcToHubFn] = struct{}{}

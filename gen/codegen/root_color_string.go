@@ -19,7 +19,7 @@ func genRootPkgColorStringMethod(ctx *Context, w *writer.GoWriter) {
 
 	w.Separate()
 	w.Switch("c.space")
-	w.Case(ctx.SpacePkg.Join(nameInvalid))
+	w.Case(w.Qual(ctx.SpacePkg, nameInvalid))
 	w.Return("string(c.appendDebug(buf, ", DebugPrecision, ", false))")
 
 	funcNames := make([]string, len(ctx.BuiltSpaces))
@@ -31,7 +31,7 @@ func genRootPkgColorStringMethod(ctx *Context, w *writer.GoWriter) {
 
 	vars := appendVars(nil, "c.c", ctx.MaxChannelCount)
 	for i, space := range ctx.BuiltSpaces {
-		w.Case(ctx.SpacePkg.Join(space.Name))
+		w.Case(w.Qual(ctx.SpacePkg, space.Name))
 
 		if space.UseGenericColorFunction {
 			w.LineWriteln(`buf = append(buf, "color(`, space.CssName, ` "...)`)

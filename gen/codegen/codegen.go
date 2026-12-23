@@ -1,27 +1,24 @@
 package codegen
 
 import (
-	"fmt"
+	"log"
 	"path/filepath"
 	"strings"
 
 	"colors.thma.dev/gen/codegen/writer"
 )
 
-func emitGoFile(ctx *Context, pkg Pkg, w *writer.GoWriter, filename string, emit func(w *writer.GoWriter)) {
+func emitGoFile(ctx *Context, w *writer.GoWriter, filename string, emit func(w *writer.GoWriter)) {
 	w.Reset()
 
 	w.SetBuildTags(ctx.Opts.BuildTags)
 
 	emit(w)
 
-	pkgName, path := pkgInfo(ctx, pkg)
-
-	filename = normalizeGenFilename(filename)
-
-	written := w.SaveGoFile(filepath.Join(path, filename), pkgName, ctx.Opts.ForceWrite)
+	rel := filepath.Join(w.Pkg().Path, normalizeGenFilename(filename))
+	written := w.SaveGoFile(filepath.Join(ctx.Directory, rel), ctx.Opts.ForceWrite)
 	if written {
-		fmt.Println("· Generate file", filename)
+		log.Printf("· Generate file %q", filepath.ToSlash(rel))
 	}
 }
 

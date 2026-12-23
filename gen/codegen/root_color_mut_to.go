@@ -3,13 +3,12 @@ package codegen
 import "colors.thma.dev/gen/codegen/writer"
 
 func genRootPkgColorMutTo(ctx *Context, w *writer.GoWriter) {
-	var spacePkg = ctx.SpacePkg
 	w.Separate()
 	// func (c *Color) mutTo(dst space.Space) bool
 	w.Comment("mutTo converts the color to the specified color space in place")
 	w.Comment("and reports whether the conversion succeeded.")
 	w.Method("c *Color", "mutTo")
-	w.FuncParams("dst ", spacePkg.Join("Space"))
+	w.FuncParams("dst ", w.Qual(ctx.SpacePkg, "Space"))
 	w.FuncResults("bool")
 	w.FuncBody()
 	w.If("!c.space.IsValid()")
@@ -25,7 +24,7 @@ func genRootPkgColorMutTo(ctx *Context, w *writer.GoWriter) {
 	w.Switch("dst")
 	temp := make([]string, ctx.MaxChannelCount)
 	for _, space := range ctx.BuiltSpaces {
-		spaceIdent := spacePkg.Join(space.Name)
+		spaceIdent := w.Qual(ctx.SpacePkg, space.Name)
 		channelCount := space.ChannelCount()
 
 		w.Case(spaceIdent)

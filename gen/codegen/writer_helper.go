@@ -8,15 +8,11 @@ import (
 	"colors.thma.dev/gen/codegen/writer"
 )
 
-func pkgInfo(ctx *Context, pkg Pkg) (name, path string) {
-	return pkg.Name, filepath.Join(ctx.Directory, pkg.Path)
-}
-
-func newWriter(ctx *Context) *writer.GoWriter {
+func newWriter(ctx *Context, pkg writer.Pkg) *writer.GoWriter {
 	w := writer.NewGoWriter()
+	w.SetPkg(pkg)
 	w.SetGeneratedBy(ctx.Module, "./"+filepath.Dir(ctx.Path))
 	w.SetFormatSource(ctx.Opts.FormatSource)
-
 	return w
 }
 

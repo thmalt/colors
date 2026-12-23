@@ -1,7 +1,6 @@
 package codegen
 
 import (
-	"fmt"
 	"log"
 
 	"colors.thma.dev/gen/codegen/model"
@@ -10,16 +9,18 @@ import (
 
 func GenerateConvertPkg(ctx *Context) {
 	pkg := ctx.ConvertPkg
-	if pkg.Name == "" {
-		return
+	if !pkg.IsValid() {
+		log.Fatalf("codegen: convert: invalid package %+v", pkg)
 	}
 
-	w := newWriter(ctx)
+	w := newWriter(ctx, pkg)
 
-	genConvertPkgConversionFiles(ctx, w, pkg)
+	genConvertPkgConversionFiles(ctx, w)
 
-	if ctx.Opts.genLUT() {
-		emitGoFile(ctx, pkg, w, "srgb_lut_static", func(w *writer.GoWriter) {
+	if ctx.Opts.LUT {
+		log.Println("    Generating sRGB LUT")
+
+		emitGoFile(ctx, w, "srgb_lut_static", func(w *writer.GoWriter) {
 			w.AddBuildTags("static || st || colors_full")
 
 			w.Separate()
@@ -31,7 +32,7 @@ func GenerateConvertPkg(ctx *Context) {
 			genConvertPkgPrecomputedLUT(w, 16)
 		})
 
-		emitGoFile(ctx, pkg, w, "srgb_lut_runtime", func(w *writer.GoWriter) {
+		emitGoFile(ctx, w, "srgb_lut_runtime", func(w *writer.GoWriter) {
 			w.AddBuildTags("!static && !st && !colors_full")
 			w.Import("sync")
 
@@ -40,12 +41,12 @@ func GenerateConvertPkg(ctx *Context) {
 		})
 	}
 
-	emitGoFile(ctx, pkg, w, "whitepoint", func(w *writer.GoWriter) {
+	emitGoFile(ctx, w, "whitepoint", func(w *writer.GoWriter) {
 		genConvertPkgWhitePoint(ctx, w)
 	})
 }
 
-func genConvertPkgConversionFiles(ctx *Context, w *writer.GoWriter, pkg Pkg) {
+func genConvertPkgConversionFiles(ctx *Context, w *writer.GoWriter) {
 	ctx.TotalConversionGenerated = 0
 
 	type spaceAlias struct {
@@ -75,13 +76,13 @@ func genConvertPkgConversionFiles(ctx *Context, w *writer.GoWriter, pkg Pkg) {
 			filename = space.SnakeName
 		}
 
-		emitGoFile(ctx, pkg, w, snakeCase(filename), func(w *writer.GoWriter) {
+		emitGoFile(ctx, w, snakeCase(filename), func(w *writer.GoWriter) {
 			ctx.TotalConversionGenerated += genConvertPkgSpaceConversions(ctx, w, space)
 		})
 	}
 
 	aliasCount := 0
-	emitGoFile(ctx, pkg, w, "aliases", func(w *writer.GoWriter) {
+	emitGoFile(ctx, w, "aliases", func(w *writer.GoWriter) {
 		// alias <-> alias
 		for i, spaceAlias := range spaceAliases {
 			paramsVars := spaceAlias.Space.ChannelIdent()
@@ -142,6 +143,4 @@ func genConvertPkgConversionFiles(ctx *Context, w *writer.GoWriter, pkg Pkg) {
 	})
 
 	ctx.TotalConversionGenerated += aliasCount
-
-	fmt.Println()
 }

@@ -7,166 +7,305 @@ import (
 	"colors.thma.dev/internal/ascii"
 )
 
-// Lookup returns the named color with the given name.
+const (
+	minNamedColorLength = 3
+	maxNamedColorLength = 20
+)
+
+// Lookup returns the named color with the given name and reports whether it was found.
 //
-// The name is case-insensitive.
+// The name is matched case-insensitively.
 func Lookup(name string) (colors.Color, bool) {
-	var buf [21]byte
+	if len(name) < minNamedColorLength || len(name) > maxNamedColorLength {
+		return colors.Color{}, false
+	}
+
+	var buf [maxNamedColorLength]byte
 	n := copy(buf[:], name)
 	ascii.ToLowerBytes(buf[:n])
 
-	c, ok := lookup[string(buf[:n])]
-	return c, ok
-}
-
-var lookup = map[string]colors.Color{
-	"aliceblue":            AliceBlue,
-	"antiquewhite":         AntiqueWhite,
-	"aqua":                 Aqua,
-	"aquamarine":           Aquamarine,
-	"azure":                Azure,
-	"beige":                Beige,
-	"bisque":               Bisque,
-	"black":                Black,
-	"blanchedalmond":       BlanchedAlmond,
-	"blue":                 Blue,
-	"blueviolet":           BlueViolet,
-	"brown":                Brown,
-	"burlywood":            BurlyWood,
-	"cadetblue":            CadetBlue,
-	"chartreuse":           Chartreuse,
-	"chocolate":            Chocolate,
-	"coral":                Coral,
-	"cornflowerblue":       CornflowerBlue,
-	"cornsilk":             Cornsilk,
-	"crimson":              Crimson,
-	"cyan":                 Cyan,
-	"darkblue":             DarkBlue,
-	"darkcyan":             DarkCyan,
-	"darkgoldenrod":        DarkGoldenrod,
-	"darkgray":             DarkGray,
-	"darkgreen":            DarkGreen,
-	"darkgrey":             DarkGrey,
-	"darkkhaki":            DarkKhaki,
-	"darkmagenta":          DarkMagenta,
-	"darkolivegreen":       DarkOliveGreen,
-	"darkorange":           DarkOrange,
-	"darkorchid":           DarkOrchid,
-	"darkred":              DarkRed,
-	"darksalmon":           DarkSalmon,
-	"darkseagreen":         DarkSeaGreen,
-	"darkslateblue":        DarkSlateBlue,
-	"darkslategray":        DarkSlateGray,
-	"darkslategrey":        DarkSlateGrey,
-	"darkturquoise":        DarkTurquoise,
-	"darkviolet":           DarkViolet,
-	"deeppink":             DeepPink,
-	"deepskyblue":          DeepSkyBlue,
-	"dimgray":              DimGray,
-	"dimgrey":              DimGrey,
-	"dodgerblue":           DodgerBlue,
-	"firebrick":            Firebrick,
-	"floralwhite":          FloralWhite,
-	"forestgreen":          ForestGreen,
-	"fuchsia":              Fuchsia,
-	"gainsboro":            Gainsboro,
-	"ghostwhite":           GhostWhite,
-	"gold":                 Gold,
-	"goldenrod":            Goldenrod,
-	"gray":                 Gray,
-	"green":                Green,
-	"greenyellow":          GreenYellow,
-	"grey":                 Grey,
-	"honeydew":             Honeydew,
-	"hotpink":              HotPink,
-	"indianred":            IndianRed,
-	"indigo":               Indigo,
-	"ivory":                Ivory,
-	"khaki":                Khaki,
-	"lavender":             Lavender,
-	"lavenderblush":        LavenderBlush,
-	"lawngreen":            LawnGreen,
-	"lemonchiffon":         LemonChiffon,
-	"lightblue":            LightBlue,
-	"lightcoral":           LightCoral,
-	"lightcyan":            LightCyan,
-	"lightgoldenrodyellow": LightGoldenrodYellow,
-	"lightgray":            LightGray,
-	"lightgreen":           LightGreen,
-	"lightgrey":            LightGrey,
-	"lightpink":            LightPink,
-	"lightsalmon":          LightSalmon,
-	"lightseagreen":        LightSeaGreen,
-	"lightskyblue":         LightSkyBlue,
-	"lightslategray":       LightSlateGray,
-	"lightslategrey":       LightSlateGrey,
-	"lightsteelblue":       LightSteelBlue,
-	"lightyellow":          LightYellow,
-	"lime":                 Lime,
-	"limegreen":            LimeGreen,
-	"linen":                Linen,
-	"magenta":              Magenta,
-	"maroon":               Maroon,
-	"mediumaquamarine":     MediumAquamarine,
-	"mediumblue":           MediumBlue,
-	"mediumorchid":         MediumOrchid,
-	"mediumpurple":         MediumPurple,
-	"mediumseagreen":       MediumSeaGreen,
-	"mediumslateblue":      MediumSlateBlue,
-	"mediumspringgreen":    MediumSpringGreen,
-	"mediumturquoise":      MediumTurquoise,
-	"mediumvioletred":      MediumVioletRed,
-	"midnightblue":         MidnightBlue,
-	"mintcream":            MintCream,
-	"mistyrose":            MistyRose,
-	"moccasin":             Moccasin,
-	"navajowhite":          NavajoWhite,
-	"navy":                 Navy,
-	"oldlace":              OldLace,
-	"olive":                Olive,
-	"olivedrab":            OliveDrab,
-	"orange":               Orange,
-	"orangered":            OrangeRed,
-	"orchid":               Orchid,
-	"palegoldenrod":        PaleGoldenrod,
-	"palegreen":            PaleGreen,
-	"paleturquoise":        PaleTurquoise,
-	"palevioletred":        PaleVioletRed,
-	"papayawhip":           PapayaWhip,
-	"peachpuff":            PeachPuff,
-	"peru":                 Peru,
-	"pink":                 Pink,
-	"plum":                 Plum,
-	"powderblue":           PowderBlue,
-	"purple":               Purple,
-	"rebeccapurple":        RebeccaPurple,
-	"red":                  Red,
-	"rosybrown":            RosyBrown,
-	"royalblue":            RoyalBlue,
-	"saddlebrown":          SaddleBrown,
-	"salmon":               Salmon,
-	"sandybrown":           SandyBrown,
-	"seagreen":             SeaGreen,
-	"seashell":             SeaShell,
-	"sienna":               Sienna,
-	"silver":               Silver,
-	"skyblue":              SkyBlue,
-	"slateblue":            SlateBlue,
-	"slategray":            SlateGray,
-	"slategrey":            SlateGrey,
-	"snow":                 Snow,
-	"springgreen":          SpringGreen,
-	"steelblue":            SteelBlue,
-	"tan":                  Tan,
-	"teal":                 Teal,
-	"thistle":              Thistle,
-	"tomato":               Tomato,
-	"transparent":          Transparent,
-	"turquoise":            Turquoise,
-	"violet":               Violet,
-	"wheat":                Wheat,
-	"white":                White,
-	"whitesmoke":           WhiteSmoke,
-	"yellow":               Yellow,
-	"yellowgreen":          YellowGreen,
+	switch string(buf[:n]) {
+	case "aliceblue":
+		return AliceBlue, true
+	case "antiquewhite":
+		return AntiqueWhite, true
+	case "aqua", "cyan":
+		return Aqua, true
+	case "aquamarine":
+		return Aquamarine, true
+	case "azure":
+		return Azure, true
+	case "beige":
+		return Beige, true
+	case "bisque":
+		return Bisque, true
+	case "black":
+		return Black, true
+	case "blanchedalmond":
+		return BlanchedAlmond, true
+	case "blue":
+		return Blue, true
+	case "blueviolet":
+		return BlueViolet, true
+	case "brown":
+		return Brown, true
+	case "burlywood":
+		return BurlyWood, true
+	case "cadetblue":
+		return CadetBlue, true
+	case "chartreuse":
+		return Chartreuse, true
+	case "chocolate":
+		return Chocolate, true
+	case "coral":
+		return Coral, true
+	case "cornflowerblue":
+		return CornflowerBlue, true
+	case "cornsilk":
+		return Cornsilk, true
+	case "crimson":
+		return Crimson, true
+	case "darkblue":
+		return DarkBlue, true
+	case "darkcyan":
+		return DarkCyan, true
+	case "darkgoldenrod":
+		return DarkGoldenrod, true
+	case "darkgray", "darkgrey":
+		return DarkGray, true
+	case "darkgreen":
+		return DarkGreen, true
+	case "darkkhaki":
+		return DarkKhaki, true
+	case "darkmagenta":
+		return DarkMagenta, true
+	case "darkolivegreen":
+		return DarkOliveGreen, true
+	case "darkorange":
+		return DarkOrange, true
+	case "darkorchid":
+		return DarkOrchid, true
+	case "darkred":
+		return DarkRed, true
+	case "darksalmon":
+		return DarkSalmon, true
+	case "darkseagreen":
+		return DarkSeaGreen, true
+	case "darkslateblue":
+		return DarkSlateBlue, true
+	case "darkslategray", "darkslategrey":
+		return DarkSlateGray, true
+	case "darkturquoise":
+		return DarkTurquoise, true
+	case "darkviolet":
+		return DarkViolet, true
+	case "deeppink":
+		return DeepPink, true
+	case "deepskyblue":
+		return DeepSkyBlue, true
+	case "dimgray", "dimgrey":
+		return DimGray, true
+	case "dodgerblue":
+		return DodgerBlue, true
+	case "firebrick":
+		return Firebrick, true
+	case "floralwhite":
+		return FloralWhite, true
+	case "forestgreen":
+		return ForestGreen, true
+	case "fuchsia", "magenta":
+		return Fuchsia, true
+	case "gainsboro":
+		return Gainsboro, true
+	case "ghostwhite":
+		return GhostWhite, true
+	case "gold":
+		return Gold, true
+	case "goldenrod":
+		return Goldenrod, true
+	case "gray", "grey":
+		return Gray, true
+	case "green":
+		return Green, true
+	case "greenyellow":
+		return GreenYellow, true
+	case "honeydew":
+		return Honeydew, true
+	case "hotpink":
+		return HotPink, true
+	case "indianred":
+		return IndianRed, true
+	case "indigo":
+		return Indigo, true
+	case "ivory":
+		return Ivory, true
+	case "khaki":
+		return Khaki, true
+	case "lavender":
+		return Lavender, true
+	case "lavenderblush":
+		return LavenderBlush, true
+	case "lawngreen":
+		return LawnGreen, true
+	case "lemonchiffon":
+		return LemonChiffon, true
+	case "lightblue":
+		return LightBlue, true
+	case "lightcoral":
+		return LightCoral, true
+	case "lightcyan":
+		return LightCyan, true
+	case "lightgoldenrodyellow":
+		return LightGoldenrodYellow, true
+	case "lightgray", "lightgrey":
+		return LightGray, true
+	case "lightgreen":
+		return LightGreen, true
+	case "lightpink":
+		return LightPink, true
+	case "lightsalmon":
+		return LightSalmon, true
+	case "lightseagreen":
+		return LightSeaGreen, true
+	case "lightskyblue":
+		return LightSkyBlue, true
+	case "lightslategray", "lightslategrey":
+		return LightSlateGray, true
+	case "lightsteelblue":
+		return LightSteelBlue, true
+	case "lightyellow":
+		return LightYellow, true
+	case "lime":
+		return Lime, true
+	case "limegreen":
+		return LimeGreen, true
+	case "linen":
+		return Linen, true
+	case "maroon":
+		return Maroon, true
+	case "mediumaquamarine":
+		return MediumAquamarine, true
+	case "mediumblue":
+		return MediumBlue, true
+	case "mediumorchid":
+		return MediumOrchid, true
+	case "mediumpurple":
+		return MediumPurple, true
+	case "mediumseagreen":
+		return MediumSeaGreen, true
+	case "mediumslateblue":
+		return MediumSlateBlue, true
+	case "mediumspringgreen":
+		return MediumSpringGreen, true
+	case "mediumturquoise":
+		return MediumTurquoise, true
+	case "mediumvioletred":
+		return MediumVioletRed, true
+	case "midnightblue":
+		return MidnightBlue, true
+	case "mintcream":
+		return MintCream, true
+	case "mistyrose":
+		return MistyRose, true
+	case "moccasin":
+		return Moccasin, true
+	case "navajowhite":
+		return NavajoWhite, true
+	case "navy":
+		return Navy, true
+	case "oldlace":
+		return OldLace, true
+	case "olive":
+		return Olive, true
+	case "olivedrab":
+		return OliveDrab, true
+	case "orange":
+		return Orange, true
+	case "orangered":
+		return OrangeRed, true
+	case "orchid":
+		return Orchid, true
+	case "palegoldenrod":
+		return PaleGoldenrod, true
+	case "palegreen":
+		return PaleGreen, true
+	case "paleturquoise":
+		return PaleTurquoise, true
+	case "palevioletred":
+		return PaleVioletRed, true
+	case "papayawhip":
+		return PapayaWhip, true
+	case "peachpuff":
+		return PeachPuff, true
+	case "peru":
+		return Peru, true
+	case "pink":
+		return Pink, true
+	case "plum":
+		return Plum, true
+	case "powderblue":
+		return PowderBlue, true
+	case "purple":
+		return Purple, true
+	case "rebeccapurple":
+		return RebeccaPurple, true
+	case "red":
+		return Red, true
+	case "rosybrown":
+		return RosyBrown, true
+	case "royalblue":
+		return RoyalBlue, true
+	case "saddlebrown":
+		return SaddleBrown, true
+	case "salmon":
+		return Salmon, true
+	case "sandybrown":
+		return SandyBrown, true
+	case "seagreen":
+		return SeaGreen, true
+	case "seashell":
+		return SeaShell, true
+	case "sienna":
+		return Sienna, true
+	case "silver":
+		return Silver, true
+	case "skyblue":
+		return SkyBlue, true
+	case "slateblue":
+		return SlateBlue, true
+	case "slategray", "slategrey":
+		return SlateGray, true
+	case "snow":
+		return Snow, true
+	case "springgreen":
+		return SpringGreen, true
+	case "steelblue":
+		return SteelBlue, true
+	case "tan":
+		return Tan, true
+	case "teal":
+		return Teal, true
+	case "thistle":
+		return Thistle, true
+	case "tomato":
+		return Tomato, true
+	case "transparent":
+		return Transparent, true
+	case "turquoise":
+		return Turquoise, true
+	case "violet":
+		return Violet, true
+	case "wheat":
+		return Wheat, true
+	case "white":
+		return White, true
+	case "whitesmoke":
+		return WhiteSmoke, true
+	case "yellow":
+		return Yellow, true
+	case "yellowgreen":
+		return YellowGreen, true
+	default:
+		return colors.Color{}, false
+	}
 }

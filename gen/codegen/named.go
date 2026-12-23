@@ -2,45 +2,38 @@ package codegen
 
 import (
 	_ "embed"
+	"log"
 	"math"
 	"strconv"
+	"strings"
 
-	"colors.thma.dev/gen/codegen/data"
 	"colors.thma.dev/gen/codegen/writer"
 )
 
 func GenerateNamedPkg(ctx *Context) {
 	pkg := ctx.NamedPkg
-	if pkg.Name == "" {
-		return
+	if !pkg.IsValid() {
+		log.Fatalf("codegen: named: invalid package %+v", pkg)
 	}
 
-	w := newWriter(ctx)
+	w := newWriter(ctx, pkg)
 
-	emitGoFile(ctx, pkg, w, "colors", func(w *writer.GoWriter) {
-		w.Import(ctx.RootPkg.Path)
-
-		genNamedPkgNamedVar(ctx, w)
+	emitGoFile(ctx, w, "vars", func(w *writer.GoWriter) {
+		genNamedPkgVar(ctx, w)
 	})
 
-	emitGoFile(ctx, pkg, w, "lookup", func(w *writer.GoWriter) {
-		w.Import(
-			ctx.RootPkg.Path,
-			"/internal/ascii",
-		)
+	emitGoFile(ctx, w, "all", func(w *writer.GoWriter) {
+		genNamedPkgFnAll(ctx, w)
+	})
+
+	emitGoFile(ctx, w, "lookup", func(w *writer.GoWriter) {
+		w.Import("/internal/ascii")
 
 		genNamedPkgLookup(ctx, w)
 	})
 }
 
-func genNamedPkgNamedVar(ctx *Context, w *writer.GoWriter) {
-	pkgJoin := func(ident string) string {
-		if ctx.NamedPkg == ctx.RootPkg {
-			return ident
-		}
-		return ctx.RootPkg.Join(ident)
-	}
-
+func genNamedPkgVar(ctx *Context, w *writer.GoWriter) {
 	var (
 		temp []byte
 		rgb  string
@@ -50,22 +43,19 @@ func genNamedPkgNamedVar(ctx *Context, w *writer.GoWriter) {
 	w.BeginGroup("var ")
 	for i, nc := range ctx.NamedColors {
 		temp = temp[:0]
-		temp = strconv.AppendUint(temp, uint64(nc.RGBA[0]), 10)
+		temp = strconv.AppendUint(temp, uint64(nc.R), 10)
 		temp = append(temp, ',', ' ')
-		temp = strconv.AppendUint(temp, uint64(nc.RGBA[1]), 10)
+		temp = strconv.AppendUint(temp, uint64(nc.G), 10)
 		temp = append(temp, ',', ' ')
-		temp = strconv.AppendUint(temp, uint64(nc.RGBA[2]), 10)
+		temp = strconv.AppendUint(temp, uint64(nc.B), 10)
 
-		opaque := nc.RGBA[3] == math.MaxUint8
+		opaque := nc.A == math.MaxUint8
 		if opaque {
-			rgb = "rgb"
-			fn = "Rgb"
+			fn, rgb = "Rgb", "rgb"
 		} else {
-			rgb = "rgba"
-			fn = "Rgba"
-
+			fn, rgb = "Rgba", "rgba"
 			temp = append(temp, ',', ' ')
-			temp = appendFloat(temp, float64(nc.RGBA[3])/math.MaxUint8, AlphaPrecision)
+			temp = appendFloat(temp, float64(nc.A)/math.MaxUint8, shortest)
 		}
 
 		if i > 0 {
@@ -74,40 +64,73 @@ func genNamedPkgNamedVar(ctx *Context, w *writer.GoWriter) {
 
 		w.Comment(nc.Name, " is the CSS named color ", '"', nc.Lower(), '"')
 		w.Comment('\t', rgb, '(', temp, ')')
-		w.LineWriteln(nc.Name, " = ", pkgJoin(fn), '(', temp, ')')
+		w.LineWriteln(nc.Name, " = ", w.Qual(ctx.RootPkg, fn), '(', temp, ')')
 	}
 
 	w.End()
 }
 
-func genNamedPkgLookup(ctx *Context, w *writer.GoWriter) {
-	pkgJoin := func(ident string) string {
-		if ctx.NamedPkg.Name == ctx.RootPkg.Name {
-			return ident
-		}
-		return ctx.RootPkg.Join(ident)
-	}
-
+func genNamedPkgFnAll(ctx *Context, w *writer.GoWriter) {
 	w.Separate()
-	w.Comment("Lookup returns the named color with the given name.")
-	w.Comment()
-	w.Comment("The name is case-insensitive.")
-	w.Func("Lookup")
-	w.FuncParams("name string")
-	w.FuncResults(pkgJoin("Color"), ", bool")
-	w.FuncBody()
-	w.LineWriteln("var buf [", data.MaxNamedColorLength+1, "]byte")
-	w.LineWriteln("n := copy(buf[:], name)")
-	w.LineWriteln("ascii.ToLowerBytes(buf[:n])")
-	w.Separate()
-	w.LineWriteln("c, ok := lookup[string(buf[:n])]")
-	w.Return("c, ok")
+	w.Begin("type NamedColor struct ")
+	w.LineWrite("Name  string")
+	w.LineWrite("Color ", w.Qual(ctx.RootPkg, "Color"))
 	w.End()
 
 	w.Separate()
-	w.Begin("var lookup = map[string]", pkgJoin("Color"))
+	w.Comment(
+		"All returns all named colors sorted by name.",
+		"\n\n",
+		"Each call returns a new slice, so the caller may modify it freely.",
+	)
+	w.Func("All")
+	w.FuncResults("[]NamedColor")
+	w.FuncBody()
+	w.Begin("return []NamedColor")
 	for _, nc := range ctx.NamedColors {
-		w.LineWriteln('"', nc.Lower(), '"', ": ", nc.Name, ',')
+		w.LineWritef("{%q, %s},", nc.Lower(), nc.Name)
 	}
+	w.End()
+	w.End()
+}
+
+func genNamedPkgLookup(ctx *Context, w *writer.GoWriter) {
+	ct := w.Qual(ctx.RootPkg, "Color")
+	minLen, maxLen, groups := groupNamedColor(ctx.NamedColors)
+
+	w.Separate()
+	w.BeginGroup("const ")
+	w.LineWriteln("minNamedColorLength = ", minLen)
+	w.LineWriteln("maxNamedColorLength = ", maxLen)
+	w.End()
+
+	w.Separate()
+	w.Comment(
+		"Lookup returns the named color with the given name and reports whether it was found.",
+		"\n\n",
+		"The name is matched case-insensitively.",
+	)
+	w.Func("Lookup")
+	w.FuncParams("name string")
+	w.FuncResults(ct, ", bool")
+	w.FuncBody()
+
+	w.If("len(name) < minNamedColorLength || len(name) > maxNamedColorLength")
+	w.Return(ct, "{}, false")
+	w.End()
+
+	w.Separate()
+	w.LineWriteln("var buf [maxNamedColorLength]byte")
+	w.LineWriteln("n := copy(buf[:], name)")
+	w.LineWriteln("ascii.ToLowerBytes(buf[:n])")
+	w.Separate()
+	w.Switch("string(buf[:n])")
+	for _, g := range groups {
+		w.Case(strings.Join(g.names, ", "))
+		w.Return(g.name, ", true")
+	}
+	w.Default()
+	w.Return(ct, "{}, false")
+	w.End()
 	w.End()
 }

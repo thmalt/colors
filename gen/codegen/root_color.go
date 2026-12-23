@@ -9,9 +9,9 @@ import (
 
 func genRootPkgColor(ctx *Context, w *writer.GoWriter) {
 	maxChannelCnt := ctx.MaxChannelCount
+	spaceIdent := w.Qual(ctx.SpacePkg, "Space")
 
 	// type Color struct{}
-	spaceIdent := ctx.SpacePkg.Join("Space")
 	w.Commentf("Color represents a color in a [%s].", spaceIdent)
 	w.Begin("type Color struct ")
 	w.LineWriteln("space ", spaceIdent)

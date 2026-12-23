@@ -74,12 +74,12 @@ func genMixerPkgRawMixerMethod(ctx *Context, w *writer.GoWriter, channelCount in
 }
 
 func genMixerPkgRawMixMethodHue(ctx *Context, w *writer.GoWriter, a, b, c string) {
-	lerpHue := ctx.InterpPkg.Join("LerpHue")
+	lerpHue := w.Qual(ctx.InterpPkg, "LerpHue")
 	w.Switch("m.hueInterp")
 	for i := range interp.HueDecreasing {
 		name := (i + 1).String()
 
-		w.Case(ctx.InterpPkg.Join("Hue" + name))
+		w.Case(w.Qual(ctx.InterpPkg, "Hue"+name))
 		w.LineWrite(c, " = ")
 		w.WriteCall(lerpHue+name, a, b, "t")
 	}

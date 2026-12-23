@@ -1,7 +1,6 @@
 package codegen
 
 import (
-	"fmt"
 	"math"
 	"reflect"
 	"runtime/debug"
@@ -77,7 +76,6 @@ func ModuleAndPathByType(a any) (module string, path string) {
 	pkgPath := t.PkgPath()
 	for _, m := range info.Deps {
 		if strings.HasPrefix(pkgPath, m.Path) {
-			fmt.Println()
 			module = m.Path
 		}
 	}

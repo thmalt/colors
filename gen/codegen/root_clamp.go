@@ -33,7 +33,7 @@ func genRootPkgClamp(ctx *Context, w *writer.GoWriter) {
 					sub.Write(", ")
 				}
 			}
-			sub.Write(ctx.SpacePkg.Join(s.Name))
+			sub.Write(w.Qual(ctx.SpacePkg, s.Name))
 		}
 
 		w.Case(sub.Bytes())

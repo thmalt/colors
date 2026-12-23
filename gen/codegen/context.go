@@ -8,16 +8,8 @@ import (
 
 	"colors.thma.dev/gen/codegen/data"
 	"colors.thma.dev/gen/codegen/model"
+	"colors.thma.dev/gen/codegen/writer"
 )
-
-type Pkg struct {
-	Name string
-	Path string
-}
-
-func (p Pkg) Join(ident string) string {
-	return p.Name + "." + ident
-}
 
 type Options struct {
 	// EmbedMatrix embeds conversion matrices directly into conversion functions
@@ -34,10 +26,6 @@ type Options struct {
 
 	// ForceWrite forces generated files to be written even when their contents have not changed.
 	ForceWrite bool
-}
-
-func (o Options) genLUT() bool {
-	return o.ForceWrite || o.LUT
 }
 
 type Context struct {
@@ -58,12 +46,12 @@ type Context struct {
 	MaxChannelCount  int
 	MaxCssNameLength int
 
-	ConvertPkg Pkg
-	RootPkg    Pkg
-	SpacePkg   Pkg
-	InterpPkg  Pkg
-	MixerPkg   Pkg
-	NamedPkg   Pkg
+	ConvertPkg writer.Pkg
+	RootPkg    writer.Pkg
+	SpacePkg   writer.Pkg
+	InterpPkg  writer.Pkg
+	MixerPkg   writer.Pkg
+	NamedPkg   writer.Pkg
 
 	// Options
 	Opts Options

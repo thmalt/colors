@@ -1,33 +1,35 @@
 package codegen
 
 import (
+	"log"
+
 	"colors.thma.dev/gen/codegen/model"
 	"colors.thma.dev/gen/codegen/writer"
 )
 
 func GenerateSpacePkg(ctx *Context) {
 	pkg := ctx.SpacePkg
-	if pkg.Name == "" {
-		return
+	if !pkg.IsValid() {
+		log.Fatalf("codegen: space: invalid package %+v", pkg)
 	}
 
-	w := newWriter(ctx)
+	w := newWriter(ctx, pkg)
 
-	emitGoFile(ctx, pkg, w, pkg.Name, func(w *writer.GoWriter) {
+	emitGoFile(ctx, w, pkg.Name, func(w *writer.GoWriter) {
 		w.Import("strconv")
 
 		genSpacePkgSpace(ctx, w)
 	})
 
-	emitGoFile(ctx, pkg, w, pkg.Name+"_info", func(w *writer.GoWriter) {
+	emitGoFile(ctx, w, pkg.Name+"_info", func(w *writer.GoWriter) {
 		genSpacePkgSpaceInfo(ctx, w)
 	})
 
-	emitGoFile(ctx, pkg, w, pkg.Name+"_table", func(w *writer.GoWriter) {
+	emitGoFile(ctx, w, pkg.Name+"_table", func(w *writer.GoWriter) {
 		genSpacePkgTables(ctx, w)
 	})
 
-	emitGoFile(ctx, pkg, w, "channel", func(w *writer.GoWriter) {
+	emitGoFile(ctx, w, "channel", func(w *writer.GoWriter) {
 		w.Import(
 			"strconv",
 			"/internal/ascii",
@@ -35,7 +37,7 @@ func GenerateSpacePkg(ctx *Context) {
 		genSpacePkgChannelIdent(ctx, w)
 	})
 
-	emitGoFile(ctx, pkg, w, "whitepoint", func(w *writer.GoWriter) {
+	emitGoFile(ctx, w, "whitepoint", func(w *writer.GoWriter) {
 		genSpacePkgWhitePoint(ctx, w)
 	})
 }

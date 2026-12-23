@@ -7,8 +7,19 @@ import (
 	"colors.thma.dev/space"
 )
 
+const (
+	minNamedColorLength = 3
+	maxNamedColorLength = 20
+)
+
 func lookupNamedColor(name string) (Color, bool) {
-	var buf [21]byte
+	const maxU8F float64 = 255
+
+	if len(name) < minNamedColorLength || len(name) > maxNamedColorLength {
+		return Color{}, false
+	}
+
+	var buf [maxNamedColorLength]byte
 	n := copy(buf[:], name)
 	ascii.ToLowerBytes(buf[:n])
 
@@ -16,20 +27,20 @@ func lookupNamedColor(name string) (Color, bool) {
 	case "aliceblue":
 		return Color{
 			space: space.Srgb,
-			c1:    0.9411764705882353,
-			c2:    0.9725490196078431,
+			c1:    240 / maxU8F,
+			c2:    248 / maxU8F,
 			c3:    1,
 			alpha: 1,
 		}, true
 	case "antiquewhite":
 		return Color{
 			space: space.Srgb,
-			c1:    0.9803921568627451,
-			c2:    0.9215686274509803,
-			c3:    0.8431372549019608,
+			c1:    250 / maxU8F,
+			c2:    235 / maxU8F,
+			c3:    215 / maxU8F,
 			alpha: 1,
 		}, true
-	case "aqua":
+	case "aqua", "cyan":
 		return Color{
 			space: space.Srgb,
 			c1:    0,
@@ -40,15 +51,15 @@ func lookupNamedColor(name string) (Color, bool) {
 	case "aquamarine":
 		return Color{
 			space: space.Srgb,
-			c1:    0.4980392156862745,
+			c1:    127 / maxU8F,
 			c2:    1,
-			c3:    0.8313725490196079,
+			c3:    212 / maxU8F,
 			alpha: 1,
 		}, true
 	case "azure":
 		return Color{
 			space: space.Srgb,
-			c1:    0.9411764705882353,
+			c1:    240 / maxU8F,
 			c2:    1,
 			c3:    1,
 			alpha: 1,
@@ -56,17 +67,17 @@ func lookupNamedColor(name string) (Color, bool) {
 	case "beige":
 		return Color{
 			space: space.Srgb,
-			c1:    0.9607843137254902,
-			c2:    0.9607843137254902,
-			c3:    0.8627450980392157,
+			c1:    245 / maxU8F,
+			c2:    245 / maxU8F,
+			c3:    220 / maxU8F,
 			alpha: 1,
 		}, true
 	case "bisque":
 		return Color{
 			space: space.Srgb,
 			c1:    1,
-			c2:    0.8941176470588236,
-			c3:    0.7686274509803922,
+			c2:    228 / maxU8F,
+			c3:    196 / maxU8F,
 			alpha: 1,
 		}, true
 	case "black":
@@ -81,8 +92,8 @@ func lookupNamedColor(name string) (Color, bool) {
 		return Color{
 			space: space.Srgb,
 			c1:    1,
-			c2:    0.9215686274509803,
-			c3:    0.803921568627451,
+			c2:    235 / maxU8F,
+			c3:    205 / maxU8F,
 			alpha: 1,
 		}, true
 	case "blue":
@@ -96,39 +107,39 @@ func lookupNamedColor(name string) (Color, bool) {
 	case "blueviolet":
 		return Color{
 			space: space.Srgb,
-			c1:    0.5411764705882353,
-			c2:    0.16862745098039217,
-			c3:    0.8862745098039215,
+			c1:    138 / maxU8F,
+			c2:    43 / maxU8F,
+			c3:    226 / maxU8F,
 			alpha: 1,
 		}, true
 	case "brown":
 		return Color{
 			space: space.Srgb,
-			c1:    0.6470588235294118,
-			c2:    0.16470588235294117,
-			c3:    0.16470588235294117,
+			c1:    165 / maxU8F,
+			c2:    42 / maxU8F,
+			c3:    42 / maxU8F,
 			alpha: 1,
 		}, true
 	case "burlywood":
 		return Color{
 			space: space.Srgb,
-			c1:    0.8705882352941177,
-			c2:    0.7215686274509804,
-			c3:    0.5294117647058824,
+			c1:    222 / maxU8F,
+			c2:    184 / maxU8F,
+			c3:    135 / maxU8F,
 			alpha: 1,
 		}, true
 	case "cadetblue":
 		return Color{
 			space: space.Srgb,
-			c1:    0.37254901960784315,
-			c2:    0.6196078431372549,
-			c3:    0.6274509803921569,
+			c1:    95 / maxU8F,
+			c2:    158 / maxU8F,
+			c3:    160 / maxU8F,
 			alpha: 1,
 		}, true
 	case "chartreuse":
 		return Color{
 			space: space.Srgb,
-			c1:    0.4980392156862745,
+			c1:    127 / maxU8F,
 			c2:    1,
 			c3:    0,
 			alpha: 1,
@@ -136,49 +147,41 @@ func lookupNamedColor(name string) (Color, bool) {
 	case "chocolate":
 		return Color{
 			space: space.Srgb,
-			c1:    0.8235294117647058,
-			c2:    0.4117647058823529,
-			c3:    0.11764705882352941,
+			c1:    210 / maxU8F,
+			c2:    105 / maxU8F,
+			c3:    30 / maxU8F,
 			alpha: 1,
 		}, true
 	case "coral":
 		return Color{
 			space: space.Srgb,
 			c1:    1,
-			c2:    0.4980392156862745,
-			c3:    0.3137254901960784,
+			c2:    127 / maxU8F,
+			c3:    80 / maxU8F,
 			alpha: 1,
 		}, true
 	case "cornflowerblue":
 		return Color{
 			space: space.Srgb,
-			c1:    0.39215686274509803,
-			c2:    0.5843137254901961,
-			c3:    0.9294117647058824,
+			c1:    100 / maxU8F,
+			c2:    149 / maxU8F,
+			c3:    237 / maxU8F,
 			alpha: 1,
 		}, true
 	case "cornsilk":
 		return Color{
 			space: space.Srgb,
 			c1:    1,
-			c2:    0.9725490196078431,
-			c3:    0.8627450980392157,
+			c2:    248 / maxU8F,
+			c3:    220 / maxU8F,
 			alpha: 1,
 		}, true
 	case "crimson":
 		return Color{
 			space: space.Srgb,
-			c1:    0.8627450980392157,
-			c2:    0.0784313725490196,
-			c3:    0.23529411764705882,
-			alpha: 1,
-		}, true
-	case "cyan":
-		return Color{
-			space: space.Srgb,
-			c1:    0,
-			c2:    1,
-			c3:    1,
+			c1:    220 / maxU8F,
+			c2:    20 / maxU8F,
+			c3:    60 / maxU8F,
 			alpha: 1,
 		}, true
 	case "darkblue":
@@ -186,93 +189,85 @@ func lookupNamedColor(name string) (Color, bool) {
 			space: space.Srgb,
 			c1:    0,
 			c2:    0,
-			c3:    0.5450980392156862,
+			c3:    139 / maxU8F,
 			alpha: 1,
 		}, true
 	case "darkcyan":
 		return Color{
 			space: space.Srgb,
 			c1:    0,
-			c2:    0.5450980392156862,
-			c3:    0.5450980392156862,
+			c2:    139 / maxU8F,
+			c3:    139 / maxU8F,
 			alpha: 1,
 		}, true
 	case "darkgoldenrod":
 		return Color{
 			space: space.Srgb,
-			c1:    0.7215686274509804,
-			c2:    0.5254901960784314,
-			c3:    0.043137254901960784,
+			c1:    184 / maxU8F,
+			c2:    134 / maxU8F,
+			c3:    11 / maxU8F,
 			alpha: 1,
 		}, true
-	case "darkgray":
+	case "darkgray", "darkgrey":
 		return Color{
 			space: space.Srgb,
-			c1:    0.6627450980392157,
-			c2:    0.6627450980392157,
-			c3:    0.6627450980392157,
+			c1:    169 / maxU8F,
+			c2:    169 / maxU8F,
+			c3:    169 / maxU8F,
 			alpha: 1,
 		}, true
 	case "darkgreen":
 		return Color{
 			space: space.Srgb,
 			c1:    0,
-			c2:    0.39215686274509803,
+			c2:    100 / maxU8F,
 			c3:    0,
-			alpha: 1,
-		}, true
-	case "darkgrey":
-		return Color{
-			space: space.Srgb,
-			c1:    0.6627450980392157,
-			c2:    0.6627450980392157,
-			c3:    0.6627450980392157,
 			alpha: 1,
 		}, true
 	case "darkkhaki":
 		return Color{
 			space: space.Srgb,
-			c1:    0.7411764705882353,
-			c2:    0.7176470588235294,
-			c3:    0.4196078431372549,
+			c1:    189 / maxU8F,
+			c2:    183 / maxU8F,
+			c3:    107 / maxU8F,
 			alpha: 1,
 		}, true
 	case "darkmagenta":
 		return Color{
 			space: space.Srgb,
-			c1:    0.5450980392156862,
+			c1:    139 / maxU8F,
 			c2:    0,
-			c3:    0.5450980392156862,
+			c3:    139 / maxU8F,
 			alpha: 1,
 		}, true
 	case "darkolivegreen":
 		return Color{
 			space: space.Srgb,
-			c1:    0.3333333333333333,
-			c2:    0.4196078431372549,
-			c3:    0.1843137254901961,
+			c1:    85 / maxU8F,
+			c2:    107 / maxU8F,
+			c3:    47 / maxU8F,
 			alpha: 1,
 		}, true
 	case "darkorange":
 		return Color{
 			space: space.Srgb,
 			c1:    1,
-			c2:    0.5490196078431373,
+			c2:    140 / maxU8F,
 			c3:    0,
 			alpha: 1,
 		}, true
 	case "darkorchid":
 		return Color{
 			space: space.Srgb,
-			c1:    0.6,
-			c2:    0.19607843137254902,
-			c3:    0.8,
+			c1:    153 / maxU8F,
+			c2:    50 / maxU8F,
+			c3:    204 / maxU8F,
 			alpha: 1,
 		}, true
 	case "darkred":
 		return Color{
 			space: space.Srgb,
-			c1:    0.5450980392156862,
+			c1:    139 / maxU8F,
 			c2:    0,
 			c3:    0,
 			alpha: 1,
@@ -280,124 +275,108 @@ func lookupNamedColor(name string) (Color, bool) {
 	case "darksalmon":
 		return Color{
 			space: space.Srgb,
-			c1:    0.9137254901960784,
-			c2:    0.5882352941176471,
-			c3:    0.47843137254901963,
+			c1:    233 / maxU8F,
+			c2:    150 / maxU8F,
+			c3:    122 / maxU8F,
 			alpha: 1,
 		}, true
 	case "darkseagreen":
 		return Color{
 			space: space.Srgb,
-			c1:    0.5607843137254902,
-			c2:    0.7372549019607844,
-			c3:    0.5607843137254902,
+			c1:    143 / maxU8F,
+			c2:    188 / maxU8F,
+			c3:    143 / maxU8F,
 			alpha: 1,
 		}, true
 	case "darkslateblue":
 		return Color{
 			space: space.Srgb,
-			c1:    0.2823529411764706,
-			c2:    0.23921568627450981,
-			c3:    0.5450980392156862,
+			c1:    72 / maxU8F,
+			c2:    61 / maxU8F,
+			c3:    139 / maxU8F,
 			alpha: 1,
 		}, true
-	case "darkslategray":
+	case "darkslategray", "darkslategrey":
 		return Color{
 			space: space.Srgb,
-			c1:    0.1843137254901961,
-			c2:    0.30980392156862746,
-			c3:    0.30980392156862746,
-			alpha: 1,
-		}, true
-	case "darkslategrey":
-		return Color{
-			space: space.Srgb,
-			c1:    0.1843137254901961,
-			c2:    0.30980392156862746,
-			c3:    0.30980392156862746,
+			c1:    47 / maxU8F,
+			c2:    79 / maxU8F,
+			c3:    79 / maxU8F,
 			alpha: 1,
 		}, true
 	case "darkturquoise":
 		return Color{
 			space: space.Srgb,
 			c1:    0,
-			c2:    0.807843137254902,
-			c3:    0.8196078431372549,
+			c2:    206 / maxU8F,
+			c3:    209 / maxU8F,
 			alpha: 1,
 		}, true
 	case "darkviolet":
 		return Color{
 			space: space.Srgb,
-			c1:    0.5803921568627451,
+			c1:    148 / maxU8F,
 			c2:    0,
-			c3:    0.8274509803921568,
+			c3:    211 / maxU8F,
 			alpha: 1,
 		}, true
 	case "deeppink":
 		return Color{
 			space: space.Srgb,
 			c1:    1,
-			c2:    0.0784313725490196,
-			c3:    0.5764705882352941,
+			c2:    20 / maxU8F,
+			c3:    147 / maxU8F,
 			alpha: 1,
 		}, true
 	case "deepskyblue":
 		return Color{
 			space: space.Srgb,
 			c1:    0,
-			c2:    0.7490196078431373,
+			c2:    191 / maxU8F,
 			c3:    1,
 			alpha: 1,
 		}, true
-	case "dimgray":
+	case "dimgray", "dimgrey":
 		return Color{
 			space: space.Srgb,
-			c1:    0.4117647058823529,
-			c2:    0.4117647058823529,
-			c3:    0.4117647058823529,
-			alpha: 1,
-		}, true
-	case "dimgrey":
-		return Color{
-			space: space.Srgb,
-			c1:    0.4117647058823529,
-			c2:    0.4117647058823529,
-			c3:    0.4117647058823529,
+			c1:    105 / maxU8F,
+			c2:    105 / maxU8F,
+			c3:    105 / maxU8F,
 			alpha: 1,
 		}, true
 	case "dodgerblue":
 		return Color{
 			space: space.Srgb,
-			c1:    0.11764705882352941,
-			c2:    0.5647058823529412,
+			c1:    30 / maxU8F,
+			c2:    144 / maxU8F,
 			c3:    1,
 			alpha: 1,
 		}, true
 	case "firebrick":
 		return Color{
 			space: space.Srgb,
-			c1:    0.6980392156862745,
-			c2:    0.13333333333333333,
-			c3:    0.13333333333333333,
+			c1:    178 / maxU8F,
+			c2:    34 / maxU8F,
+			c3:    34 / maxU8F,
 			alpha: 1,
 		}, true
 	case "floralwhite":
 		return Color{
 			space: space.Srgb,
 			c1:    1,
-			c2:    0.9803921568627451,
-			c3:    0.9411764705882353,
+			c2:    250 / maxU8F,
+			c3:    240 / maxU8F,
 			alpha: 1,
 		}, true
 	case "forestgreen":
 		return Color{
 			space: space.Srgb,
-			c1:    0.13333333333333333,
-			c2:    0.5450980392156862,
-			c3:    0.13333333333333333,
+			c1:    34 / maxU8F,
+			c2:    139 / maxU8F,
+			c3:    34 / maxU8F,
 			alpha: 1,
 		}, true
-	case "fuchsia":
+	case "fuchsia", "magenta":
 		return Color{
 			space: space.Srgb,
 			c1:    1,
@@ -408,16 +387,16 @@ func lookupNamedColor(name string) (Color, bool) {
 	case "gainsboro":
 		return Color{
 			space: space.Srgb,
-			c1:    0.8627450980392157,
-			c2:    0.8627450980392157,
-			c3:    0.8627450980392157,
+			c1:    220 / maxU8F,
+			c2:    220 / maxU8F,
+			c3:    220 / maxU8F,
 			alpha: 1,
 		}, true
 	case "ghostwhite":
 		return Color{
 			space: space.Srgb,
-			c1:    0.9725490196078431,
-			c2:    0.9725490196078431,
+			c1:    248 / maxU8F,
+			c2:    248 / maxU8F,
 			c3:    1,
 			alpha: 1,
 		}, true
@@ -425,80 +404,72 @@ func lookupNamedColor(name string) (Color, bool) {
 		return Color{
 			space: space.Srgb,
 			c1:    1,
-			c2:    0.8431372549019608,
+			c2:    215 / maxU8F,
 			c3:    0,
 			alpha: 1,
 		}, true
 	case "goldenrod":
 		return Color{
 			space: space.Srgb,
-			c1:    0.8549019607843137,
-			c2:    0.6470588235294118,
-			c3:    0.12549019607843137,
+			c1:    218 / maxU8F,
+			c2:    165 / maxU8F,
+			c3:    32 / maxU8F,
 			alpha: 1,
 		}, true
-	case "gray":
+	case "gray", "grey":
 		return Color{
 			space: space.Srgb,
-			c1:    0.5019607843137255,
-			c2:    0.5019607843137255,
-			c3:    0.5019607843137255,
+			c1:    128 / maxU8F,
+			c2:    128 / maxU8F,
+			c3:    128 / maxU8F,
 			alpha: 1,
 		}, true
 	case "green":
 		return Color{
 			space: space.Srgb,
 			c1:    0,
-			c2:    0.5019607843137255,
+			c2:    128 / maxU8F,
 			c3:    0,
 			alpha: 1,
 		}, true
 	case "greenyellow":
 		return Color{
 			space: space.Srgb,
-			c1:    0.6784313725490196,
+			c1:    173 / maxU8F,
 			c2:    1,
-			c3:    0.1843137254901961,
-			alpha: 1,
-		}, true
-	case "grey":
-		return Color{
-			space: space.Srgb,
-			c1:    0.5019607843137255,
-			c2:    0.5019607843137255,
-			c3:    0.5019607843137255,
+			c3:    47 / maxU8F,
 			alpha: 1,
 		}, true
 	case "honeydew":
 		return Color{
 			space: space.Srgb,
-			c1:    0.9411764705882353,
+			c1:    240 / maxU8F,
 			c2:    1,
-			c3:    0.9411764705882353,
+			c3:    240 / maxU8F,
 			alpha: 1,
 		}, true
 	case "hotpink":
 		return Color{
 			space: space.Srgb,
 			c1:    1,
-			c2:    0.4117647058823529,
-			c3:    0.7058823529411765,
+			c2:    105 / maxU8F,
+			c3:    180 / maxU8F,
 			alpha: 1,
 		}, true
 	case "indianred":
 		return Color{
 			space: space.Srgb,
-			c1:    0.803921568627451,
-			c2:    0.3607843137254902,
-			c3:    0.3607843137254902,
+			c1:    205 / maxU8F,
+			c2:    92 / maxU8F,
+			c3:    92 / maxU8F,
 			alpha: 1,
 		}, true
 	case "indigo":
 		return Color{
 			space: space.Srgb,
-			c1:    0.29411764705882354,
+			c1:    75 / maxU8F,
 			c2:    0,
-			c3:    0.5098039215686274,
+			c3:    130 / maxU8F,
 			alpha: 1,
 		}, true
 	case "ivory":
@@ -506,38 +477,38 @@ func lookupNamedColor(name string) (Color, bool) {
 			space: space.Srgb,
 			c1:    1,
 			c2:    1,
-			c3:    0.9411764705882353,
+			c3:    240 / maxU8F,
 			alpha: 1,
 		}, true
 	case "khaki":
 		return Color{
 			space: space.Srgb,
-			c1:    0.9411764705882353,
-			c2:    0.9019607843137255,
-			c3:    0.5490196078431373,
+			c1:    240 / maxU8F,
+			c2:    230 / maxU8F,
+			c3:    140 / maxU8F,
 			alpha: 1,
 		}, true
 	case "lavender":
 		return Color{
 			space: space.Srgb,
-			c1:    0.9019607843137255,
-			c2:    0.9019607843137255,
-			c3:    0.9803921568627451,
+			c1:    230 / maxU8F,
+			c2:    230 / maxU8F,
+			c3:    250 / maxU8F,
 			alpha: 1,
 		}, true
 	case "lavenderblush":
 		return Color{
 			space: space.Srgb,
 			c1:    1,
-			c2:    0.9411764705882353,
-			c3:    0.9607843137254902,
+			c2:    240 / maxU8F,
+			c3:    245 / maxU8F,
 			alpha: 1,
 		}, true
 	case "lawngreen":
 		return Color{
 			space: space.Srgb,
-			c1:    0.48627450980392156,
-			c2:    0.9882352941176471,
+			c1:    124 / maxU8F,
+			c2:    252 / maxU8F,
 			c3:    0,
 			alpha: 1,
 		}, true
@@ -545,30 +516,30 @@ func lookupNamedColor(name string) (Color, bool) {
 		return Color{
 			space: space.Srgb,
 			c1:    1,
-			c2:    0.9803921568627451,
-			c3:    0.803921568627451,
+			c2:    250 / maxU8F,
+			c3:    205 / maxU8F,
 			alpha: 1,
 		}, true
 	case "lightblue":
 		return Color{
 			space: space.Srgb,
-			c1:    0.6784313725490196,
-			c2:    0.8470588235294118,
-			c3:    0.9019607843137255,
+			c1:    173 / maxU8F,
+			c2:    216 / maxU8F,
+			c3:    230 / maxU8F,
 			alpha: 1,
 		}, true
 	case "lightcoral":
 		return Color{
 			space: space.Srgb,
-			c1:    0.9411764705882353,
-			c2:    0.5019607843137255,
-			c3:    0.5019607843137255,
+			c1:    240 / maxU8F,
+			c2:    128 / maxU8F,
+			c3:    128 / maxU8F,
 			alpha: 1,
 		}, true
 	case "lightcyan":
 		return Color{
 			space: space.Srgb,
-			c1:    0.8784313725490196,
+			c1:    224 / maxU8F,
 			c2:    1,
 			c3:    1,
 			alpha: 1,
@@ -576,89 +547,73 @@ func lookupNamedColor(name string) (Color, bool) {
 	case "lightgoldenrodyellow":
 		return Color{
 			space: space.Srgb,
-			c1:    0.9803921568627451,
-			c2:    0.9803921568627451,
-			c3:    0.8235294117647058,
+			c1:    250 / maxU8F,
+			c2:    250 / maxU8F,
+			c3:    210 / maxU8F,
 			alpha: 1,
 		}, true
-	case "lightgray":
+	case "lightgray", "lightgrey":
 		return Color{
 			space: space.Srgb,
-			c1:    0.8274509803921568,
-			c2:    0.8274509803921568,
-			c3:    0.8274509803921568,
+			c1:    211 / maxU8F,
+			c2:    211 / maxU8F,
+			c3:    211 / maxU8F,
 			alpha: 1,
 		}, true
 	case "lightgreen":
 		return Color{
 			space: space.Srgb,
-			c1:    0.5647058823529412,
-			c2:    0.9333333333333333,
-			c3:    0.5647058823529412,
-			alpha: 1,
-		}, true
-	case "lightgrey":
-		return Color{
-			space: space.Srgb,
-			c1:    0.8274509803921568,
-			c2:    0.8274509803921568,
-			c3:    0.8274509803921568,
+			c1:    144 / maxU8F,
+			c2:    238 / maxU8F,
+			c3:    144 / maxU8F,
 			alpha: 1,
 		}, true
 	case "lightpink":
 		return Color{
 			space: space.Srgb,
 			c1:    1,
-			c2:    0.7137254901960784,
-			c3:    0.7568627450980392,
+			c2:    182 / maxU8F,
+			c3:    193 / maxU8F,
 			alpha: 1,
 		}, true
 	case "lightsalmon":
 		return Color{
 			space: space.Srgb,
 			c1:    1,
-			c2:    0.6274509803921569,
-			c3:    0.47843137254901963,
+			c2:    160 / maxU8F,
+			c3:    122 / maxU8F,
 			alpha: 1,
 		}, true
 	case "lightseagreen":
 		return Color{
 			space: space.Srgb,
-			c1:    0.12549019607843137,
-			c2:    0.6980392156862745,
-			c3:    0.6666666666666666,
+			c1:    32 / maxU8F,
+			c2:    178 / maxU8F,
+			c3:    170 / maxU8F,
 			alpha: 1,
 		}, true
 	case "lightskyblue":
 		return Color{
 			space: space.Srgb,
-			c1:    0.5294117647058824,
-			c2:    0.807843137254902,
-			c3:    0.9803921568627451,
+			c1:    135 / maxU8F,
+			c2:    206 / maxU8F,
+			c3:    250 / maxU8F,
 			alpha: 1,
 		}, true
-	case "lightslategray":
+	case "lightslategray", "lightslategrey":
 		return Color{
 			space: space.Srgb,
-			c1:    0.4666666666666667,
-			c2:    0.5333333333333333,
-			c3:    0.6,
-			alpha: 1,
-		}, true
-	case "lightslategrey":
-		return Color{
-			space: space.Srgb,
-			c1:    0.4666666666666667,
-			c2:    0.5333333333333333,
-			c3:    0.6,
+			c1:    119 / maxU8F,
+			c2:    136 / maxU8F,
+			c3:    153 / maxU8F,
 			alpha: 1,
 		}, true
 	case "lightsteelblue":
 		return Color{
 			space: space.Srgb,
-			c1:    0.6901960784313725,
-			c2:    0.7686274509803922,
-			c3:    0.8705882352941177,
+			c1:    176 / maxU8F,
+			c2:    196 / maxU8F,
+			c3:    222 / maxU8F,
 			alpha: 1,
 		}, true
 	case "lightyellow":
@@ -666,7 +621,7 @@ func lookupNamedColor(name string) (Color, bool) {
 			space: space.Srgb,
 			c1:    1,
 			c2:    1,
-			c3:    0.8784313725490196,
+			c3:    224 / maxU8F,
 			alpha: 1,
 		}, true
 	case "lime":
@@ -680,31 +635,23 @@ func lookupNamedColor(name string) (Color, bool) {
 	case "limegreen":
 		return Color{
 			space: space.Srgb,
-			c1:    0.19607843137254902,
-			c2:    0.803921568627451,
-			c3:    0.19607843137254902,
+			c1:    50 / maxU8F,
+			c2:    205 / maxU8F,
+			c3:    50 / maxU8F,
 			alpha: 1,
 		}, true
 	case "linen":
 		return Color{
 			space: space.Srgb,
-			c1:    0.9803921568627451,
-			c2:    0.9411764705882353,
-			c3:    0.9019607843137255,
-			alpha: 1,
-		}, true
-	case "magenta":
-		return Color{
-			space: space.Srgb,
-			c1:    1,
-			c2:    0,
-			c3:    1,
+			c1:    250 / maxU8F,
+			c2:    240 / maxU8F,
+			c3:    230 / maxU8F,
 			alpha: 1,
 		}, true
 	case "maroon":
 		return Color{
 			space: space.Srgb,
-			c1:    0.5019607843137255,
+			c1:    128 / maxU8F,
 			c2:    0,
 			c3:    0,
 			alpha: 1,
@@ -712,9 +659,9 @@ func lookupNamedColor(name string) (Color, bool) {
 	case "mediumaquamarine":
 		return Color{
 			space: space.Srgb,
-			c1:    0.4,
-			c2:    0.803921568627451,
-			c3:    0.6666666666666666,
+			c1:    102 / maxU8F,
+			c2:    205 / maxU8F,
+			c3:    170 / maxU8F,
 			alpha: 1,
 		}, true
 	case "mediumblue":
@@ -722,103 +669,103 @@ func lookupNamedColor(name string) (Color, bool) {
 			space: space.Srgb,
 			c1:    0,
 			c2:    0,
-			c3:    0.803921568627451,
+			c3:    205 / maxU8F,
 			alpha: 1,
 		}, true
 	case "mediumorchid":
 		return Color{
 			space: space.Srgb,
-			c1:    0.7294117647058823,
-			c2:    0.3333333333333333,
-			c3:    0.8274509803921568,
+			c1:    186 / maxU8F,
+			c2:    85 / maxU8F,
+			c3:    211 / maxU8F,
 			alpha: 1,
 		}, true
 	case "mediumpurple":
 		return Color{
 			space: space.Srgb,
-			c1:    0.5764705882352941,
-			c2:    0.4392156862745098,
-			c3:    0.8588235294117647,
+			c1:    147 / maxU8F,
+			c2:    112 / maxU8F,
+			c3:    219 / maxU8F,
 			alpha: 1,
 		}, true
 	case "mediumseagreen":
 		return Color{
 			space: space.Srgb,
-			c1:    0.23529411764705882,
-			c2:    0.7019607843137254,
-			c3:    0.44313725490196076,
+			c1:    60 / maxU8F,
+			c2:    179 / maxU8F,
+			c3:    113 / maxU8F,
 			alpha: 1,
 		}, true
 	case "mediumslateblue":
 		return Color{
 			space: space.Srgb,
-			c1:    0.4823529411764706,
-			c2:    0.40784313725490196,
-			c3:    0.9333333333333333,
+			c1:    123 / maxU8F,
+			c2:    104 / maxU8F,
+			c3:    238 / maxU8F,
 			alpha: 1,
 		}, true
 	case "mediumspringgreen":
 		return Color{
 			space: space.Srgb,
 			c1:    0,
-			c2:    0.9803921568627451,
-			c3:    0.6039215686274509,
+			c2:    250 / maxU8F,
+			c3:    154 / maxU8F,
 			alpha: 1,
 		}, true
 	case "mediumturquoise":
 		return Color{
 			space: space.Srgb,
-			c1:    0.2823529411764706,
-			c2:    0.8196078431372549,
-			c3:    0.8,
+			c1:    72 / maxU8F,
+			c2:    209 / maxU8F,
+			c3:    204 / maxU8F,
 			alpha: 1,
 		}, true
 	case "mediumvioletred":
 		return Color{
 			space: space.Srgb,
-			c1:    0.7803921568627451,
-			c2:    0.08235294117647059,
-			c3:    0.5215686274509804,
+			c1:    199 / maxU8F,
+			c2:    21 / maxU8F,
+			c3:    133 / maxU8F,
 			alpha: 1,
 		}, true
 	case "midnightblue":
 		return Color{
 			space: space.Srgb,
-			c1:    0.09803921568627451,
-			c2:    0.09803921568627451,
-			c3:    0.4392156862745098,
+			c1:    25 / maxU8F,
+			c2:    25 / maxU8F,
+			c3:    112 / maxU8F,
 			alpha: 1,
 		}, true
 	case "mintcream":
 		return Color{
 			space: space.Srgb,
-			c1:    0.9607843137254902,
+			c1:    245 / maxU8F,
 			c2:    1,
-			c3:    0.9803921568627451,
+			c3:    250 / maxU8F,
 			alpha: 1,
 		}, true
 	case "mistyrose":
 		return Color{
 			space: space.Srgb,
 			c1:    1,
-			c2:    0.8941176470588236,
-			c3:    0.8823529411764706,
+			c2:    228 / maxU8F,
+			c3:    225 / maxU8F,
 			alpha: 1,
 		}, true
 	case "moccasin":
 		return Color{
 			space: space.Srgb,
 			c1:    1,
-			c2:    0.8941176470588236,
-			c3:    0.7098039215686275,
+			c2:    228 / maxU8F,
+			c3:    181 / maxU8F,
 			alpha: 1,
 		}, true
 	case "navajowhite":
 		return Color{
 			space: space.Srgb,
 			c1:    1,
-			c2:    0.8705882352941177,
-			c3:    0.6784313725490196,
+			c2:    222 / maxU8F,
+			c3:    173 / maxU8F,
 			alpha: 1,
 		}, true
 	case "navy":
@@ -826,38 +773,38 @@ func lookupNamedColor(name string) (Color, bool) {
 			space: space.Srgb,
 			c1:    0,
 			c2:    0,
-			c3:    0.5019607843137255,
+			c3:    128 / maxU8F,
 			alpha: 1,
 		}, true
 	case "oldlace":
 		return Color{
 			space: space.Srgb,
-			c1:    0.9921568627450981,
-			c2:    0.9607843137254902,
-			c3:    0.9019607843137255,
+			c1:    253 / maxU8F,
+			c2:    245 / maxU8F,
+			c3:    230 / maxU8F,
 			alpha: 1,
 		}, true
 	case "olive":
 		return Color{
 			space: space.Srgb,
-			c1:    0.5019607843137255,
-			c2:    0.5019607843137255,
+			c1:    128 / maxU8F,
+			c2:    128 / maxU8F,
 			c3:    0,
 			alpha: 1,
 		}, true
 	case "olivedrab":
 		return Color{
 			space: space.Srgb,
-			c1:    0.4196078431372549,
-			c2:    0.5568627450980392,
-			c3:    0.13725490196078433,
+			c1:    107 / maxU8F,
+			c2:    142 / maxU8F,
+			c3:    35 / maxU8F,
 			alpha: 1,
 		}, true
 	case "orange":
 		return Color{
 			space: space.Srgb,
 			c1:    1,
-			c2:    0.6470588235294118,
+			c2:    165 / maxU8F,
 			c3:    0,
 			alpha: 1,
 		}, true
@@ -865,112 +812,112 @@ func lookupNamedColor(name string) (Color, bool) {
 		return Color{
 			space: space.Srgb,
 			c1:    1,
-			c2:    0.27058823529411763,
+			c2:    69 / maxU8F,
 			c3:    0,
 			alpha: 1,
 		}, true
 	case "orchid":
 		return Color{
 			space: space.Srgb,
-			c1:    0.8549019607843137,
-			c2:    0.4392156862745098,
-			c3:    0.8392156862745098,
+			c1:    218 / maxU8F,
+			c2:    112 / maxU8F,
+			c3:    214 / maxU8F,
 			alpha: 1,
 		}, true
 	case "palegoldenrod":
 		return Color{
 			space: space.Srgb,
-			c1:    0.9333333333333333,
-			c2:    0.9098039215686274,
-			c3:    0.6666666666666666,
+			c1:    238 / maxU8F,
+			c2:    232 / maxU8F,
+			c3:    170 / maxU8F,
 			alpha: 1,
 		}, true
 	case "palegreen":
 		return Color{
 			space: space.Srgb,
-			c1:    0.596078431372549,
-			c2:    0.984313725490196,
-			c3:    0.596078431372549,
+			c1:    152 / maxU8F,
+			c2:    251 / maxU8F,
+			c3:    152 / maxU8F,
 			alpha: 1,
 		}, true
 	case "paleturquoise":
 		return Color{
 			space: space.Srgb,
-			c1:    0.6862745098039216,
-			c2:    0.9333333333333333,
-			c3:    0.9333333333333333,
+			c1:    175 / maxU8F,
+			c2:    238 / maxU8F,
+			c3:    238 / maxU8F,
 			alpha: 1,
 		}, true
 	case "palevioletred":
 		return Color{
 			space: space.Srgb,
-			c1:    0.8588235294117647,
-			c2:    0.4392156862745098,
-			c3:    0.5764705882352941,
+			c1:    219 / maxU8F,
+			c2:    112 / maxU8F,
+			c3:    147 / maxU8F,
 			alpha: 1,
 		}, true
 	case "papayawhip":
 		return Color{
 			space: space.Srgb,
 			c1:    1,
-			c2:    0.9372549019607843,
-			c3:    0.8352941176470589,
+			c2:    239 / maxU8F,
+			c3:    213 / maxU8F,
 			alpha: 1,
 		}, true
 	case "peachpuff":
 		return Color{
 			space: space.Srgb,
 			c1:    1,
-			c2:    0.8549019607843137,
-			c3:    0.7254901960784313,
+			c2:    218 / maxU8F,
+			c3:    185 / maxU8F,
 			alpha: 1,
 		}, true
 	case "peru":
 		return Color{
 			space: space.Srgb,
-			c1:    0.803921568627451,
-			c2:    0.5215686274509804,
-			c3:    0.24705882352941178,
+			c1:    205 / maxU8F,
+			c2:    133 / maxU8F,
+			c3:    63 / maxU8F,
 			alpha: 1,
 		}, true
 	case "pink":
 		return Color{
 			space: space.Srgb,
 			c1:    1,
-			c2:    0.7529411764705882,
-			c3:    0.796078431372549,
+			c2:    192 / maxU8F,
+			c3:    203 / maxU8F,
 			alpha: 1,
 		}, true
 	case "plum":
 		return Color{
 			space: space.Srgb,
-			c1:    0.8666666666666667,
-			c2:    0.6274509803921569,
-			c3:    0.8666666666666667,
+			c1:    221 / maxU8F,
+			c2:    160 / maxU8F,
+			c3:    221 / maxU8F,
 			alpha: 1,
 		}, true
 	case "powderblue":
 		return Color{
 			space: space.Srgb,
-			c1:    0.6901960784313725,
-			c2:    0.8784313725490196,
-			c3:    0.9019607843137255,
+			c1:    176 / maxU8F,
+			c2:    224 / maxU8F,
+			c3:    230 / maxU8F,
 			alpha: 1,
 		}, true
 	case "purple":
 		return Color{
 			space: space.Srgb,
-			c1:    0.5019607843137255,
+			c1:    128 / maxU8F,
 			c2:    0,
-			c3:    0.5019607843137255,
+			c3:    128 / maxU8F,
 			alpha: 1,
 		}, true
 	case "rebeccapurple":
 		return Color{
 			space: space.Srgb,
-			c1:    0.4,
-			c2:    0.2,
-			c3:    0.6,
+			c1:    102 / maxU8F,
+			c2:    51 / maxU8F,
+			c3:    153 / maxU8F,
 			alpha: 1,
 		}, true
 	case "red":
@@ -984,113 +931,105 @@ func lookupNamedColor(name string) (Color, bool) {
 	case "rosybrown":
 		return Color{
 			space: space.Srgb,
-			c1:    0.7372549019607844,
-			c2:    0.5607843137254902,
-			c3:    0.5607843137254902,
+			c1:    188 / maxU8F,
+			c2:    143 / maxU8F,
+			c3:    143 / maxU8F,
 			alpha: 1,
 		}, true
 	case "royalblue":
 		return Color{
 			space: space.Srgb,
-			c1:    0.2549019607843137,
-			c2:    0.4117647058823529,
-			c3:    0.8823529411764706,
+			c1:    65 / maxU8F,
+			c2:    105 / maxU8F,
+			c3:    225 / maxU8F,
 			alpha: 1,
 		}, true
 	case "saddlebrown":
 		return Color{
 			space: space.Srgb,
-			c1:    0.5450980392156862,
-			c2:    0.27058823529411763,
-			c3:    0.07450980392156863,
+			c1:    139 / maxU8F,
+			c2:    69 / maxU8F,
+			c3:    19 / maxU8F,
 			alpha: 1,
 		}, true
 	case "salmon":
 		return Color{
 			space: space.Srgb,
-			c1:    0.9803921568627451,
-			c2:    0.5019607843137255,
-			c3:    0.4470588235294118,
+			c1:    250 / maxU8F,
+			c2:    128 / maxU8F,
+			c3:    114 / maxU8F,
 			alpha: 1,
 		}, true
 	case "sandybrown":
 		return Color{
 			space: space.Srgb,
-			c1:    0.9568627450980393,
-			c2:    0.6431372549019608,
-			c3:    0.3764705882352941,
+			c1:    244 / maxU8F,
+			c2:    164 / maxU8F,
+			c3:    96 / maxU8F,
 			alpha: 1,
 		}, true
 	case "seagreen":
 		return Color{
 			space: space.Srgb,
-			c1:    0.1803921568627451,
-			c2:    0.5450980392156862,
-			c3:    0.3411764705882353,
+			c1:    46 / maxU8F,
+			c2:    139 / maxU8F,
+			c3:    87 / maxU8F,
 			alpha: 1,
 		}, true
 	case "seashell":
 		return Color{
 			space: space.Srgb,
 			c1:    1,
-			c2:    0.9607843137254902,
-			c3:    0.9333333333333333,
+			c2:    245 / maxU8F,
+			c3:    238 / maxU8F,
 			alpha: 1,
 		}, true
 	case "sienna":
 		return Color{
 			space: space.Srgb,
-			c1:    0.6274509803921569,
-			c2:    0.3215686274509804,
-			c3:    0.17647058823529413,
+			c1:    160 / maxU8F,
+			c2:    82 / maxU8F,
+			c3:    45 / maxU8F,
 			alpha: 1,
 		}, true
 	case "silver":
 		return Color{
 			space: space.Srgb,
-			c1:    0.7529411764705882,
-			c2:    0.7529411764705882,
-			c3:    0.7529411764705882,
+			c1:    192 / maxU8F,
+			c2:    192 / maxU8F,
+			c3:    192 / maxU8F,
 			alpha: 1,
 		}, true
 	case "skyblue":
 		return Color{
 			space: space.Srgb,
-			c1:    0.5294117647058824,
-			c2:    0.807843137254902,
-			c3:    0.9215686274509803,
+			c1:    135 / maxU8F,
+			c2:    206 / maxU8F,
+			c3:    235 / maxU8F,
 			alpha: 1,
 		}, true
 	case "slateblue":
 		return Color{
 			space: space.Srgb,
-			c1:    0.41568627450980394,
-			c2:    0.35294117647058826,
-			c3:    0.803921568627451,
+			c1:    106 / maxU8F,
+			c2:    90 / maxU8F,
+			c3:    205 / maxU8F,
 			alpha: 1,
 		}, true
-	case "slategray":
+	case "slategray", "slategrey":
 		return Color{
 			space: space.Srgb,
-			c1:    0.4392156862745098,
-			c2:    0.5019607843137255,
-			c3:    0.5647058823529412,
-			alpha: 1,
-		}, true
-	case "slategrey":
-		return Color{
-			space: space.Srgb,
-			c1:    0.4392156862745098,
-			c2:    0.5019607843137255,
-			c3:    0.5647058823529412,
+			c1:    112 / maxU8F,
+			c2:    128 / maxU8F,
+			c3:    144 / maxU8F,
 			alpha: 1,
 		}, true
 	case "snow":
 		return Color{
 			space: space.Srgb,
 			c1:    1,
-			c2:    0.9803921568627451,
-			c3:    0.9803921568627451,
+			c2:    250 / maxU8F,
+			c3:    250 / maxU8F,
 			alpha: 1,
 		}, true
 	case "springgreen":
@@ -1098,47 +1037,47 @@ func lookupNamedColor(name string) (Color, bool) {
 			space: space.Srgb,
 			c1:    0,
 			c2:    1,
-			c3:    0.4980392156862745,
+			c3:    127 / maxU8F,
 			alpha: 1,
 		}, true
 	case "steelblue":
 		return Color{
 			space: space.Srgb,
-			c1:    0.27450980392156865,
-			c2:    0.5098039215686274,
-			c3:    0.7058823529411765,
+			c1:    70 / maxU8F,
+			c2:    130 / maxU8F,
+			c3:    180 / maxU8F,
 			alpha: 1,
 		}, true
 	case "tan":
 		return Color{
 			space: space.Srgb,
-			c1:    0.8235294117647058,
-			c2:    0.7058823529411765,
-			c3:    0.5490196078431373,
+			c1:    210 / maxU8F,
+			c2:    180 / maxU8F,
+			c3:    140 / maxU8F,
 			alpha: 1,
 		}, true
 	case "teal":
 		return Color{
 			space: space.Srgb,
 			c1:    0,
-			c2:    0.5019607843137255,
-			c3:    0.5019607843137255,
+			c2:    128 / maxU8F,
+			c3:    128 / maxU8F,
 			alpha: 1,
 		}, true
 	case "thistle":
 		return Color{
 			space: space.Srgb,
-			c1:    0.8470588235294118,
-			c2:    0.7490196078431373,
-			c3:    0.8470588235294118,
+			c1:    216 / maxU8F,
+			c2:    191 / maxU8F,
+			c3:    216 / maxU8F,
 			alpha: 1,
 		}, true
 	case "tomato":
 		return Color{
 			space: space.Srgb,
 			c1:    1,
-			c2:    0.38823529411764707,
-			c3:    0.2784313725490196,
+			c2:    99 / maxU8F,
+			c3:    71 / maxU8F,
 			alpha: 1,
 		}, true
 	case "transparent":
@@ -1152,25 +1091,25 @@ func lookupNamedColor(name string) (Color, bool) {
 	case "turquoise":
 		return Color{
 			space: space.Srgb,
-			c1:    0.25098039215686274,
-			c2:    0.8784313725490196,
-			c3:    0.8156862745098039,
+			c1:    64 / maxU8F,
+			c2:    224 / maxU8F,
+			c3:    208 / maxU8F,
 			alpha: 1,
 		}, true
 	case "violet":
 		return Color{
 			space: space.Srgb,
-			c1:    0.9333333333333333,
-			c2:    0.5098039215686274,
-			c3:    0.9333333333333333,
+			c1:    238 / maxU8F,
+			c2:    130 / maxU8F,
+			c3:    238 / maxU8F,
 			alpha: 1,
 		}, true
 	case "wheat":
 		return Color{
 			space: space.Srgb,
-			c1:    0.9607843137254902,
-			c2:    0.8705882352941177,
-			c3:    0.7019607843137254,
+			c1:    245 / maxU8F,
+			c2:    222 / maxU8F,
+			c3:    179 / maxU8F,
 			alpha: 1,
 		}, true
 	case "white":
@@ -1184,9 +1123,9 @@ func lookupNamedColor(name string) (Color, bool) {
 	case "whitesmoke":
 		return Color{
 			space: space.Srgb,
-			c1:    0.9607843137254902,
-			c2:    0.9607843137254902,
-			c3:    0.9607843137254902,
+			c1:    245 / maxU8F,
+			c2:    245 / maxU8F,
+			c3:    245 / maxU8F,
 			alpha: 1,
 		}, true
 	case "yellow":
@@ -1200,9 +1139,9 @@ func lookupNamedColor(name string) (Color, bool) {
 	case "yellowgreen":
 		return Color{
 			space: space.Srgb,
-			c1:    0.6039215686274509,
-			c2:    0.803921568627451,
-			c3:    0.19607843137254902,
+			c1:    154 / maxU8F,
+			c2:    205 / maxU8F,
+			c3:    50 / maxU8F,
 			alpha: 1,
 		}, true
 	default:
