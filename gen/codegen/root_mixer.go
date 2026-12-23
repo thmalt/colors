@@ -31,10 +31,10 @@ func genRootPkgMixerMethod(ctx *Context, w *writer.GoWriter) {
 	w.FuncBody()
 
 	w.If("c1.space != m.space")
-	w.LineWriteln("c1.mutTo(m.space)")
+	w.LineWriteln("c1.toPtr(m.space)")
 	w.End()
 	w.If("c2.space != m.space")
-	w.LineWriteln("c2.mutTo(m.space)")
+	w.LineWriteln("c2.toPtr(m.space)")
 	w.End()
 
 	w.Separate()

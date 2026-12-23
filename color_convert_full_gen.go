@@ -9,13 +9,7 @@ import (
 	"colors.thma.dev/space"
 )
 
-// Srgb returns the color components in the [space.Srgb] color space.
-func (c Color) Srgb() (r, g, b float64) {
-	return c.srgb()
-}
-
-// srgb returns the color components in the [space.Srgb] color space.
-func (c *Color) srgb() (r, g, b float64) {
+func (c *Color) srgbPtr() (r, g, b float64) {
 	switch c.space {
 	case space.Srgb:
 		return c.c1, c.c2, c.c3
@@ -84,13 +78,76 @@ func (c *Color) srgb() (r, g, b float64) {
 	}
 }
 
-// LinearSrgb returns the color components in the [space.LinearSrgb] color space.
-func (c Color) LinearSrgb() (r, g, b float64) {
-	return c.linearSrgb()
+func (c Color) srgbValue() (r, g, b float64) {
+	switch c.space {
+	case space.Srgb:
+		return c.c1, c.c2, c.c3
+	case space.LinearSrgb:
+		return convert.LinearSrgbToSrgb(c.c1, c.c2, c.c3)
+	case space.DisplayP3:
+		return convert.DisplayP3ToSrgb(c.c1, c.c2, c.c3)
+	case space.LinearDisplayP3:
+		return convert.LinearDisplayP3ToSrgb(c.c1, c.c2, c.c3)
+	case space.A98:
+		return convert.A98ToSrgb(c.c1, c.c2, c.c3)
+	case space.LinearA98:
+		return convert.LinearA98ToSrgb(c.c1, c.c2, c.c3)
+	case space.ProPhoto:
+		return convert.ProPhotoToSrgb(c.c1, c.c2, c.c3)
+	case space.LinearProPhoto:
+		return convert.LinearProPhotoToSrgb(c.c1, c.c2, c.c3)
+	case space.Rec2020:
+		return convert.Rec2020ToSrgb(c.c1, c.c2, c.c3)
+	case space.Rec2020OETF:
+		return convert.Rec2020OETFToSrgb(c.c1, c.c2, c.c3)
+	case space.LinearRec2020, space.LinearRec2100:
+		return convert.LinearRec2020ToSrgb(c.c1, c.c2, c.c3)
+	case space.Rec2100PQ:
+		return convert.Rec2100PQToSrgb(c.c1, c.c2, c.c3)
+	case space.Rec2100HLG:
+		return convert.Rec2100HLGToSrgb(c.c1, c.c2, c.c3)
+	case space.XyzD50:
+		return convert.XyzD50ToSrgb(c.c1, c.c2, c.c3)
+	case space.XyzD65:
+		return convert.XyzD65ToSrgb(c.c1, c.c2, c.c3)
+	case space.XyzAbsD65:
+		return convert.XyzAbsD65ToSrgb(c.c1, c.c2, c.c3)
+	case space.XyYD50:
+		return convert.XyYD50ToSrgb(c.c1, c.c2, c.c3)
+	case space.XyYD65:
+		return convert.XyYD65ToSrgb(c.c1, c.c2, c.c3)
+	case space.LabD50:
+		return convert.LabD50ToSrgb(c.c1, c.c2, c.c3)
+	case space.LchD50:
+		return convert.LchD50ToSrgb(c.c1, c.c2, c.c3)
+	case space.LabD65:
+		return convert.LabD65ToSrgb(c.c1, c.c2, c.c3)
+	case space.LchD65:
+		return convert.LchD65ToSrgb(c.c1, c.c2, c.c3)
+	case space.LuvD50:
+		return convert.LuvD50ToSrgb(c.c1, c.c2, c.c3)
+	case space.LchuvD50:
+		return convert.LchuvD50ToSrgb(c.c1, c.c2, c.c3)
+	case space.LuvD65:
+		return convert.LuvD65ToSrgb(c.c1, c.c2, c.c3)
+	case space.LchuvD65:
+		return convert.LchuvD65ToSrgb(c.c1, c.c2, c.c3)
+	case space.Oklab:
+		return convert.OklabToSrgb(c.c1, c.c2, c.c3)
+	case space.Oklch:
+		return convert.OklchToSrgb(c.c1, c.c2, c.c3)
+	case space.Hsl:
+		return convert.HslToSrgb(c.c1, c.c2, c.c3)
+	case space.Hsv:
+		return convert.HsvToSrgb(c.c1, c.c2, c.c3)
+	case space.Hwb:
+		return convert.HwbToSrgb(c.c1, c.c2, c.c3)
+	default:
+		return
+	}
 }
 
-// linearSrgb returns the color components in the [space.LinearSrgb] color space.
-func (c *Color) linearSrgb() (r, g, b float64) {
+func (c *Color) linearSrgbPtr() (r, g, b float64) {
 	switch c.space {
 	case space.Srgb:
 		return convert.SrgbToLinearSrgb(c.c1, c.c2, c.c3)
@@ -159,13 +216,76 @@ func (c *Color) linearSrgb() (r, g, b float64) {
 	}
 }
 
-// DisplayP3 returns the color components in the [space.DisplayP3] color space.
-func (c Color) DisplayP3() (r, g, b float64) {
-	return c.displayP3()
+func (c Color) linearSrgbValue() (r, g, b float64) {
+	switch c.space {
+	case space.Srgb:
+		return convert.SrgbToLinearSrgb(c.c1, c.c2, c.c3)
+	case space.LinearSrgb:
+		return c.c1, c.c2, c.c3
+	case space.DisplayP3:
+		return convert.DisplayP3ToLinearSrgb(c.c1, c.c2, c.c3)
+	case space.LinearDisplayP3:
+		return convert.LinearDisplayP3ToLinearSrgb(c.c1, c.c2, c.c3)
+	case space.A98:
+		return convert.A98ToLinearSrgb(c.c1, c.c2, c.c3)
+	case space.LinearA98:
+		return convert.LinearA98ToLinearSrgb(c.c1, c.c2, c.c3)
+	case space.ProPhoto:
+		return convert.ProPhotoToLinearSrgb(c.c1, c.c2, c.c3)
+	case space.LinearProPhoto:
+		return convert.LinearProPhotoToLinearSrgb(c.c1, c.c2, c.c3)
+	case space.Rec2020:
+		return convert.Rec2020ToLinearSrgb(c.c1, c.c2, c.c3)
+	case space.Rec2020OETF:
+		return convert.Rec2020OETFToLinearSrgb(c.c1, c.c2, c.c3)
+	case space.LinearRec2020, space.LinearRec2100:
+		return convert.LinearRec2020ToLinearSrgb(c.c1, c.c2, c.c3)
+	case space.Rec2100PQ:
+		return convert.Rec2100PQToLinearSrgb(c.c1, c.c2, c.c3)
+	case space.Rec2100HLG:
+		return convert.Rec2100HLGToLinearSrgb(c.c1, c.c2, c.c3)
+	case space.XyzD50:
+		return convert.XyzD50ToLinearSrgb(c.c1, c.c2, c.c3)
+	case space.XyzD65:
+		return convert.XyzD65ToLinearSrgb(c.c1, c.c2, c.c3)
+	case space.XyzAbsD65:
+		return convert.XyzAbsD65ToLinearSrgb(c.c1, c.c2, c.c3)
+	case space.XyYD50:
+		return convert.XyYD50ToLinearSrgb(c.c1, c.c2, c.c3)
+	case space.XyYD65:
+		return convert.XyYD65ToLinearSrgb(c.c1, c.c2, c.c3)
+	case space.LabD50:
+		return convert.LabD50ToLinearSrgb(c.c1, c.c2, c.c3)
+	case space.LchD50:
+		return convert.LchD50ToLinearSrgb(c.c1, c.c2, c.c3)
+	case space.LabD65:
+		return convert.LabD65ToLinearSrgb(c.c1, c.c2, c.c3)
+	case space.LchD65:
+		return convert.LchD65ToLinearSrgb(c.c1, c.c2, c.c3)
+	case space.LuvD50:
+		return convert.LuvD50ToLinearSrgb(c.c1, c.c2, c.c3)
+	case space.LchuvD50:
+		return convert.LchuvD50ToLinearSrgb(c.c1, c.c2, c.c3)
+	case space.LuvD65:
+		return convert.LuvD65ToLinearSrgb(c.c1, c.c2, c.c3)
+	case space.LchuvD65:
+		return convert.LchuvD65ToLinearSrgb(c.c1, c.c2, c.c3)
+	case space.Oklab:
+		return convert.OklabToLinearSrgb(c.c1, c.c2, c.c3)
+	case space.Oklch:
+		return convert.OklchToLinearSrgb(c.c1, c.c2, c.c3)
+	case space.Hsl:
+		return convert.HslToLinearSrgb(c.c1, c.c2, c.c3)
+	case space.Hsv:
+		return convert.HsvToLinearSrgb(c.c1, c.c2, c.c3)
+	case space.Hwb:
+		return convert.HwbToLinearSrgb(c.c1, c.c2, c.c3)
+	default:
+		return
+	}
 }
 
-// displayP3 returns the color components in the [space.DisplayP3] color space.
-func (c *Color) displayP3() (r, g, b float64) {
+func (c *Color) displayP3Ptr() (r, g, b float64) {
 	switch c.space {
 	case space.Srgb:
 		return convert.SrgbToDisplayP3(c.c1, c.c2, c.c3)
@@ -234,13 +354,76 @@ func (c *Color) displayP3() (r, g, b float64) {
 	}
 }
 
-// LinearDisplayP3 returns the color components in the [space.LinearDisplayP3] color space.
-func (c Color) LinearDisplayP3() (r, g, b float64) {
-	return c.linearDisplayP3()
+func (c Color) displayP3Value() (r, g, b float64) {
+	switch c.space {
+	case space.Srgb:
+		return convert.SrgbToDisplayP3(c.c1, c.c2, c.c3)
+	case space.LinearSrgb:
+		return convert.LinearSrgbToDisplayP3(c.c1, c.c2, c.c3)
+	case space.DisplayP3:
+		return c.c1, c.c2, c.c3
+	case space.LinearDisplayP3:
+		return convert.LinearDisplayP3ToDisplayP3(c.c1, c.c2, c.c3)
+	case space.A98:
+		return convert.A98ToDisplayP3(c.c1, c.c2, c.c3)
+	case space.LinearA98:
+		return convert.LinearA98ToDisplayP3(c.c1, c.c2, c.c3)
+	case space.ProPhoto:
+		return convert.ProPhotoToDisplayP3(c.c1, c.c2, c.c3)
+	case space.LinearProPhoto:
+		return convert.LinearProPhotoToDisplayP3(c.c1, c.c2, c.c3)
+	case space.Rec2020:
+		return convert.Rec2020ToDisplayP3(c.c1, c.c2, c.c3)
+	case space.Rec2020OETF:
+		return convert.Rec2020OETFToDisplayP3(c.c1, c.c2, c.c3)
+	case space.LinearRec2020, space.LinearRec2100:
+		return convert.LinearRec2020ToDisplayP3(c.c1, c.c2, c.c3)
+	case space.Rec2100PQ:
+		return convert.Rec2100PQToDisplayP3(c.c1, c.c2, c.c3)
+	case space.Rec2100HLG:
+		return convert.Rec2100HLGToDisplayP3(c.c1, c.c2, c.c3)
+	case space.XyzD50:
+		return convert.XyzD50ToDisplayP3(c.c1, c.c2, c.c3)
+	case space.XyzD65:
+		return convert.XyzD65ToDisplayP3(c.c1, c.c2, c.c3)
+	case space.XyzAbsD65:
+		return convert.XyzAbsD65ToDisplayP3(c.c1, c.c2, c.c3)
+	case space.XyYD50:
+		return convert.XyYD50ToDisplayP3(c.c1, c.c2, c.c3)
+	case space.XyYD65:
+		return convert.XyYD65ToDisplayP3(c.c1, c.c2, c.c3)
+	case space.LabD50:
+		return convert.LabD50ToDisplayP3(c.c1, c.c2, c.c3)
+	case space.LchD50:
+		return convert.LchD50ToDisplayP3(c.c1, c.c2, c.c3)
+	case space.LabD65:
+		return convert.LabD65ToDisplayP3(c.c1, c.c2, c.c3)
+	case space.LchD65:
+		return convert.LchD65ToDisplayP3(c.c1, c.c2, c.c3)
+	case space.LuvD50:
+		return convert.LuvD50ToDisplayP3(c.c1, c.c2, c.c3)
+	case space.LchuvD50:
+		return convert.LchuvD50ToDisplayP3(c.c1, c.c2, c.c3)
+	case space.LuvD65:
+		return convert.LuvD65ToDisplayP3(c.c1, c.c2, c.c3)
+	case space.LchuvD65:
+		return convert.LchuvD65ToDisplayP3(c.c1, c.c2, c.c3)
+	case space.Oklab:
+		return convert.OklabToDisplayP3(c.c1, c.c2, c.c3)
+	case space.Oklch:
+		return convert.OklchToDisplayP3(c.c1, c.c2, c.c3)
+	case space.Hsl:
+		return convert.HslToDisplayP3(c.c1, c.c2, c.c3)
+	case space.Hsv:
+		return convert.HsvToDisplayP3(c.c1, c.c2, c.c3)
+	case space.Hwb:
+		return convert.HwbToDisplayP3(c.c1, c.c2, c.c3)
+	default:
+		return
+	}
 }
 
-// linearDisplayP3 returns the color components in the [space.LinearDisplayP3] color space.
-func (c *Color) linearDisplayP3() (r, g, b float64) {
+func (c *Color) linearDisplayP3Ptr() (r, g, b float64) {
 	switch c.space {
 	case space.Srgb:
 		return convert.SrgbToLinearDisplayP3(c.c1, c.c2, c.c3)
@@ -309,13 +492,76 @@ func (c *Color) linearDisplayP3() (r, g, b float64) {
 	}
 }
 
-// A98 returns the color components in the [space.A98] color space.
-func (c Color) A98() (r, g, b float64) {
-	return c.a98()
+func (c Color) linearDisplayP3Value() (r, g, b float64) {
+	switch c.space {
+	case space.Srgb:
+		return convert.SrgbToLinearDisplayP3(c.c1, c.c2, c.c3)
+	case space.LinearSrgb:
+		return convert.LinearSrgbToLinearDisplayP3(c.c1, c.c2, c.c3)
+	case space.DisplayP3:
+		return convert.DisplayP3ToLinearDisplayP3(c.c1, c.c2, c.c3)
+	case space.LinearDisplayP3:
+		return c.c1, c.c2, c.c3
+	case space.A98:
+		return convert.A98ToLinearDisplayP3(c.c1, c.c2, c.c3)
+	case space.LinearA98:
+		return convert.LinearA98ToLinearDisplayP3(c.c1, c.c2, c.c3)
+	case space.ProPhoto:
+		return convert.ProPhotoToLinearDisplayP3(c.c1, c.c2, c.c3)
+	case space.LinearProPhoto:
+		return convert.LinearProPhotoToLinearDisplayP3(c.c1, c.c2, c.c3)
+	case space.Rec2020:
+		return convert.Rec2020ToLinearDisplayP3(c.c1, c.c2, c.c3)
+	case space.Rec2020OETF:
+		return convert.Rec2020OETFToLinearDisplayP3(c.c1, c.c2, c.c3)
+	case space.LinearRec2020, space.LinearRec2100:
+		return convert.LinearRec2020ToLinearDisplayP3(c.c1, c.c2, c.c3)
+	case space.Rec2100PQ:
+		return convert.Rec2100PQToLinearDisplayP3(c.c1, c.c2, c.c3)
+	case space.Rec2100HLG:
+		return convert.Rec2100HLGToLinearDisplayP3(c.c1, c.c2, c.c3)
+	case space.XyzD50:
+		return convert.XyzD50ToLinearDisplayP3(c.c1, c.c2, c.c3)
+	case space.XyzD65:
+		return convert.XyzD65ToLinearDisplayP3(c.c1, c.c2, c.c3)
+	case space.XyzAbsD65:
+		return convert.XyzAbsD65ToLinearDisplayP3(c.c1, c.c2, c.c3)
+	case space.XyYD50:
+		return convert.XyYD50ToLinearDisplayP3(c.c1, c.c2, c.c3)
+	case space.XyYD65:
+		return convert.XyYD65ToLinearDisplayP3(c.c1, c.c2, c.c3)
+	case space.LabD50:
+		return convert.LabD50ToLinearDisplayP3(c.c1, c.c2, c.c3)
+	case space.LchD50:
+		return convert.LchD50ToLinearDisplayP3(c.c1, c.c2, c.c3)
+	case space.LabD65:
+		return convert.LabD65ToLinearDisplayP3(c.c1, c.c2, c.c3)
+	case space.LchD65:
+		return convert.LchD65ToLinearDisplayP3(c.c1, c.c2, c.c3)
+	case space.LuvD50:
+		return convert.LuvD50ToLinearDisplayP3(c.c1, c.c2, c.c3)
+	case space.LchuvD50:
+		return convert.LchuvD50ToLinearDisplayP3(c.c1, c.c2, c.c3)
+	case space.LuvD65:
+		return convert.LuvD65ToLinearDisplayP3(c.c1, c.c2, c.c3)
+	case space.LchuvD65:
+		return convert.LchuvD65ToLinearDisplayP3(c.c1, c.c2, c.c3)
+	case space.Oklab:
+		return convert.OklabToLinearDisplayP3(c.c1, c.c2, c.c3)
+	case space.Oklch:
+		return convert.OklchToLinearDisplayP3(c.c1, c.c2, c.c3)
+	case space.Hsl:
+		return convert.HslToLinearDisplayP3(c.c1, c.c2, c.c3)
+	case space.Hsv:
+		return convert.HsvToLinearDisplayP3(c.c1, c.c2, c.c3)
+	case space.Hwb:
+		return convert.HwbToLinearDisplayP3(c.c1, c.c2, c.c3)
+	default:
+		return
+	}
 }
 
-// a98 returns the color components in the [space.A98] color space.
-func (c *Color) a98() (r, g, b float64) {
+func (c *Color) a98Ptr() (r, g, b float64) {
 	switch c.space {
 	case space.Srgb:
 		return convert.SrgbToA98(c.c1, c.c2, c.c3)
@@ -384,13 +630,76 @@ func (c *Color) a98() (r, g, b float64) {
 	}
 }
 
-// LinearA98 returns the color components in the [space.LinearA98] color space.
-func (c Color) LinearA98() (r, g, b float64) {
-	return c.linearA98()
+func (c Color) a98Value() (r, g, b float64) {
+	switch c.space {
+	case space.Srgb:
+		return convert.SrgbToA98(c.c1, c.c2, c.c3)
+	case space.LinearSrgb:
+		return convert.LinearSrgbToA98(c.c1, c.c2, c.c3)
+	case space.DisplayP3:
+		return convert.DisplayP3ToA98(c.c1, c.c2, c.c3)
+	case space.LinearDisplayP3:
+		return convert.LinearDisplayP3ToA98(c.c1, c.c2, c.c3)
+	case space.A98:
+		return c.c1, c.c2, c.c3
+	case space.LinearA98:
+		return convert.LinearA98ToA98(c.c1, c.c2, c.c3)
+	case space.ProPhoto:
+		return convert.ProPhotoToA98(c.c1, c.c2, c.c3)
+	case space.LinearProPhoto:
+		return convert.LinearProPhotoToA98(c.c1, c.c2, c.c3)
+	case space.Rec2020:
+		return convert.Rec2020ToA98(c.c1, c.c2, c.c3)
+	case space.Rec2020OETF:
+		return convert.Rec2020OETFToA98(c.c1, c.c2, c.c3)
+	case space.LinearRec2020, space.LinearRec2100:
+		return convert.LinearRec2020ToA98(c.c1, c.c2, c.c3)
+	case space.Rec2100PQ:
+		return convert.Rec2100PQToA98(c.c1, c.c2, c.c3)
+	case space.Rec2100HLG:
+		return convert.Rec2100HLGToA98(c.c1, c.c2, c.c3)
+	case space.XyzD50:
+		return convert.XyzD50ToA98(c.c1, c.c2, c.c3)
+	case space.XyzD65:
+		return convert.XyzD65ToA98(c.c1, c.c2, c.c3)
+	case space.XyzAbsD65:
+		return convert.XyzAbsD65ToA98(c.c1, c.c2, c.c3)
+	case space.XyYD50:
+		return convert.XyYD50ToA98(c.c1, c.c2, c.c3)
+	case space.XyYD65:
+		return convert.XyYD65ToA98(c.c1, c.c2, c.c3)
+	case space.LabD50:
+		return convert.LabD50ToA98(c.c1, c.c2, c.c3)
+	case space.LchD50:
+		return convert.LchD50ToA98(c.c1, c.c2, c.c3)
+	case space.LabD65:
+		return convert.LabD65ToA98(c.c1, c.c2, c.c3)
+	case space.LchD65:
+		return convert.LchD65ToA98(c.c1, c.c2, c.c3)
+	case space.LuvD50:
+		return convert.LuvD50ToA98(c.c1, c.c2, c.c3)
+	case space.LchuvD50:
+		return convert.LchuvD50ToA98(c.c1, c.c2, c.c3)
+	case space.LuvD65:
+		return convert.LuvD65ToA98(c.c1, c.c2, c.c3)
+	case space.LchuvD65:
+		return convert.LchuvD65ToA98(c.c1, c.c2, c.c3)
+	case space.Oklab:
+		return convert.OklabToA98(c.c1, c.c2, c.c3)
+	case space.Oklch:
+		return convert.OklchToA98(c.c1, c.c2, c.c3)
+	case space.Hsl:
+		return convert.HslToA98(c.c1, c.c2, c.c3)
+	case space.Hsv:
+		return convert.HsvToA98(c.c1, c.c2, c.c3)
+	case space.Hwb:
+		return convert.HwbToA98(c.c1, c.c2, c.c3)
+	default:
+		return
+	}
 }
 
-// linearA98 returns the color components in the [space.LinearA98] color space.
-func (c *Color) linearA98() (r, g, b float64) {
+func (c *Color) linearA98Ptr() (r, g, b float64) {
 	switch c.space {
 	case space.Srgb:
 		return convert.SrgbToLinearA98(c.c1, c.c2, c.c3)
@@ -459,13 +768,76 @@ func (c *Color) linearA98() (r, g, b float64) {
 	}
 }
 
-// ProPhoto returns the color components in the [space.ProPhoto] color space.
-func (c Color) ProPhoto() (r, g, b float64) {
-	return c.proPhoto()
+func (c Color) linearA98Value() (r, g, b float64) {
+	switch c.space {
+	case space.Srgb:
+		return convert.SrgbToLinearA98(c.c1, c.c2, c.c3)
+	case space.LinearSrgb:
+		return convert.LinearSrgbToLinearA98(c.c1, c.c2, c.c3)
+	case space.DisplayP3:
+		return convert.DisplayP3ToLinearA98(c.c1, c.c2, c.c3)
+	case space.LinearDisplayP3:
+		return convert.LinearDisplayP3ToLinearA98(c.c1, c.c2, c.c3)
+	case space.A98:
+		return convert.A98ToLinearA98(c.c1, c.c2, c.c3)
+	case space.LinearA98:
+		return c.c1, c.c2, c.c3
+	case space.ProPhoto:
+		return convert.ProPhotoToLinearA98(c.c1, c.c2, c.c3)
+	case space.LinearProPhoto:
+		return convert.LinearProPhotoToLinearA98(c.c1, c.c2, c.c3)
+	case space.Rec2020:
+		return convert.Rec2020ToLinearA98(c.c1, c.c2, c.c3)
+	case space.Rec2020OETF:
+		return convert.Rec2020OETFToLinearA98(c.c1, c.c2, c.c3)
+	case space.LinearRec2020, space.LinearRec2100:
+		return convert.LinearRec2020ToLinearA98(c.c1, c.c2, c.c3)
+	case space.Rec2100PQ:
+		return convert.Rec2100PQToLinearA98(c.c1, c.c2, c.c3)
+	case space.Rec2100HLG:
+		return convert.Rec2100HLGToLinearA98(c.c1, c.c2, c.c3)
+	case space.XyzD50:
+		return convert.XyzD50ToLinearA98(c.c1, c.c2, c.c3)
+	case space.XyzD65:
+		return convert.XyzD65ToLinearA98(c.c1, c.c2, c.c3)
+	case space.XyzAbsD65:
+		return convert.XyzAbsD65ToLinearA98(c.c1, c.c2, c.c3)
+	case space.XyYD50:
+		return convert.XyYD50ToLinearA98(c.c1, c.c2, c.c3)
+	case space.XyYD65:
+		return convert.XyYD65ToLinearA98(c.c1, c.c2, c.c3)
+	case space.LabD50:
+		return convert.LabD50ToLinearA98(c.c1, c.c2, c.c3)
+	case space.LchD50:
+		return convert.LchD50ToLinearA98(c.c1, c.c2, c.c3)
+	case space.LabD65:
+		return convert.LabD65ToLinearA98(c.c1, c.c2, c.c3)
+	case space.LchD65:
+		return convert.LchD65ToLinearA98(c.c1, c.c2, c.c3)
+	case space.LuvD50:
+		return convert.LuvD50ToLinearA98(c.c1, c.c2, c.c3)
+	case space.LchuvD50:
+		return convert.LchuvD50ToLinearA98(c.c1, c.c2, c.c3)
+	case space.LuvD65:
+		return convert.LuvD65ToLinearA98(c.c1, c.c2, c.c3)
+	case space.LchuvD65:
+		return convert.LchuvD65ToLinearA98(c.c1, c.c2, c.c3)
+	case space.Oklab:
+		return convert.OklabToLinearA98(c.c1, c.c2, c.c3)
+	case space.Oklch:
+		return convert.OklchToLinearA98(c.c1, c.c2, c.c3)
+	case space.Hsl:
+		return convert.HslToLinearA98(c.c1, c.c2, c.c3)
+	case space.Hsv:
+		return convert.HsvToLinearA98(c.c1, c.c2, c.c3)
+	case space.Hwb:
+		return convert.HwbToLinearA98(c.c1, c.c2, c.c3)
+	default:
+		return
+	}
 }
 
-// proPhoto returns the color components in the [space.ProPhoto] color space.
-func (c *Color) proPhoto() (r, g, b float64) {
+func (c *Color) proPhotoPtr() (r, g, b float64) {
 	switch c.space {
 	case space.Srgb:
 		return convert.SrgbToProPhoto(c.c1, c.c2, c.c3)
@@ -534,13 +906,76 @@ func (c *Color) proPhoto() (r, g, b float64) {
 	}
 }
 
-// LinearProPhoto returns the color components in the [space.LinearProPhoto] color space.
-func (c Color) LinearProPhoto() (r, g, b float64) {
-	return c.linearProPhoto()
+func (c Color) proPhotoValue() (r, g, b float64) {
+	switch c.space {
+	case space.Srgb:
+		return convert.SrgbToProPhoto(c.c1, c.c2, c.c3)
+	case space.LinearSrgb:
+		return convert.LinearSrgbToProPhoto(c.c1, c.c2, c.c3)
+	case space.DisplayP3:
+		return convert.DisplayP3ToProPhoto(c.c1, c.c2, c.c3)
+	case space.LinearDisplayP3:
+		return convert.LinearDisplayP3ToProPhoto(c.c1, c.c2, c.c3)
+	case space.A98:
+		return convert.A98ToProPhoto(c.c1, c.c2, c.c3)
+	case space.LinearA98:
+		return convert.LinearA98ToProPhoto(c.c1, c.c2, c.c3)
+	case space.ProPhoto:
+		return c.c1, c.c2, c.c3
+	case space.LinearProPhoto:
+		return convert.LinearProPhotoToProPhoto(c.c1, c.c2, c.c3)
+	case space.Rec2020:
+		return convert.Rec2020ToProPhoto(c.c1, c.c2, c.c3)
+	case space.Rec2020OETF:
+		return convert.Rec2020OETFToProPhoto(c.c1, c.c2, c.c3)
+	case space.LinearRec2020, space.LinearRec2100:
+		return convert.LinearRec2020ToProPhoto(c.c1, c.c2, c.c3)
+	case space.Rec2100PQ:
+		return convert.Rec2100PQToProPhoto(c.c1, c.c2, c.c3)
+	case space.Rec2100HLG:
+		return convert.Rec2100HLGToProPhoto(c.c1, c.c2, c.c3)
+	case space.XyzD50:
+		return convert.XyzD50ToProPhoto(c.c1, c.c2, c.c3)
+	case space.XyzD65:
+		return convert.XyzD65ToProPhoto(c.c1, c.c2, c.c3)
+	case space.XyzAbsD65:
+		return convert.XyzAbsD65ToProPhoto(c.c1, c.c2, c.c3)
+	case space.XyYD50:
+		return convert.XyYD50ToProPhoto(c.c1, c.c2, c.c3)
+	case space.XyYD65:
+		return convert.XyYD65ToProPhoto(c.c1, c.c2, c.c3)
+	case space.LabD50:
+		return convert.LabD50ToProPhoto(c.c1, c.c2, c.c3)
+	case space.LchD50:
+		return convert.LchD50ToProPhoto(c.c1, c.c2, c.c3)
+	case space.LabD65:
+		return convert.LabD65ToProPhoto(c.c1, c.c2, c.c3)
+	case space.LchD65:
+		return convert.LchD65ToProPhoto(c.c1, c.c2, c.c3)
+	case space.LuvD50:
+		return convert.LuvD50ToProPhoto(c.c1, c.c2, c.c3)
+	case space.LchuvD50:
+		return convert.LchuvD50ToProPhoto(c.c1, c.c2, c.c3)
+	case space.LuvD65:
+		return convert.LuvD65ToProPhoto(c.c1, c.c2, c.c3)
+	case space.LchuvD65:
+		return convert.LchuvD65ToProPhoto(c.c1, c.c2, c.c3)
+	case space.Oklab:
+		return convert.OklabToProPhoto(c.c1, c.c2, c.c3)
+	case space.Oklch:
+		return convert.OklchToProPhoto(c.c1, c.c2, c.c3)
+	case space.Hsl:
+		return convert.HslToProPhoto(c.c1, c.c2, c.c3)
+	case space.Hsv:
+		return convert.HsvToProPhoto(c.c1, c.c2, c.c3)
+	case space.Hwb:
+		return convert.HwbToProPhoto(c.c1, c.c2, c.c3)
+	default:
+		return
+	}
 }
 
-// linearProPhoto returns the color components in the [space.LinearProPhoto] color space.
-func (c *Color) linearProPhoto() (r, g, b float64) {
+func (c *Color) linearProPhotoPtr() (r, g, b float64) {
 	switch c.space {
 	case space.Srgb:
 		return convert.SrgbToLinearProPhoto(c.c1, c.c2, c.c3)
@@ -609,13 +1044,76 @@ func (c *Color) linearProPhoto() (r, g, b float64) {
 	}
 }
 
-// Rec2020 returns the color components in the [space.Rec2020] color space.
-func (c Color) Rec2020() (r, g, b float64) {
-	return c.rec2020()
+func (c Color) linearProPhotoValue() (r, g, b float64) {
+	switch c.space {
+	case space.Srgb:
+		return convert.SrgbToLinearProPhoto(c.c1, c.c2, c.c3)
+	case space.LinearSrgb:
+		return convert.LinearSrgbToLinearProPhoto(c.c1, c.c2, c.c3)
+	case space.DisplayP3:
+		return convert.DisplayP3ToLinearProPhoto(c.c1, c.c2, c.c3)
+	case space.LinearDisplayP3:
+		return convert.LinearDisplayP3ToLinearProPhoto(c.c1, c.c2, c.c3)
+	case space.A98:
+		return convert.A98ToLinearProPhoto(c.c1, c.c2, c.c3)
+	case space.LinearA98:
+		return convert.LinearA98ToLinearProPhoto(c.c1, c.c2, c.c3)
+	case space.ProPhoto:
+		return convert.ProPhotoToLinearProPhoto(c.c1, c.c2, c.c3)
+	case space.LinearProPhoto:
+		return c.c1, c.c2, c.c3
+	case space.Rec2020:
+		return convert.Rec2020ToLinearProPhoto(c.c1, c.c2, c.c3)
+	case space.Rec2020OETF:
+		return convert.Rec2020OETFToLinearProPhoto(c.c1, c.c2, c.c3)
+	case space.LinearRec2020, space.LinearRec2100:
+		return convert.LinearRec2020ToLinearProPhoto(c.c1, c.c2, c.c3)
+	case space.Rec2100PQ:
+		return convert.Rec2100PQToLinearProPhoto(c.c1, c.c2, c.c3)
+	case space.Rec2100HLG:
+		return convert.Rec2100HLGToLinearProPhoto(c.c1, c.c2, c.c3)
+	case space.XyzD50:
+		return convert.XyzD50ToLinearProPhoto(c.c1, c.c2, c.c3)
+	case space.XyzD65:
+		return convert.XyzD65ToLinearProPhoto(c.c1, c.c2, c.c3)
+	case space.XyzAbsD65:
+		return convert.XyzAbsD65ToLinearProPhoto(c.c1, c.c2, c.c3)
+	case space.XyYD50:
+		return convert.XyYD50ToLinearProPhoto(c.c1, c.c2, c.c3)
+	case space.XyYD65:
+		return convert.XyYD65ToLinearProPhoto(c.c1, c.c2, c.c3)
+	case space.LabD50:
+		return convert.LabD50ToLinearProPhoto(c.c1, c.c2, c.c3)
+	case space.LchD50:
+		return convert.LchD50ToLinearProPhoto(c.c1, c.c2, c.c3)
+	case space.LabD65:
+		return convert.LabD65ToLinearProPhoto(c.c1, c.c2, c.c3)
+	case space.LchD65:
+		return convert.LchD65ToLinearProPhoto(c.c1, c.c2, c.c3)
+	case space.LuvD50:
+		return convert.LuvD50ToLinearProPhoto(c.c1, c.c2, c.c3)
+	case space.LchuvD50:
+		return convert.LchuvD50ToLinearProPhoto(c.c1, c.c2, c.c3)
+	case space.LuvD65:
+		return convert.LuvD65ToLinearProPhoto(c.c1, c.c2, c.c3)
+	case space.LchuvD65:
+		return convert.LchuvD65ToLinearProPhoto(c.c1, c.c2, c.c3)
+	case space.Oklab:
+		return convert.OklabToLinearProPhoto(c.c1, c.c2, c.c3)
+	case space.Oklch:
+		return convert.OklchToLinearProPhoto(c.c1, c.c2, c.c3)
+	case space.Hsl:
+		return convert.HslToLinearProPhoto(c.c1, c.c2, c.c3)
+	case space.Hsv:
+		return convert.HsvToLinearProPhoto(c.c1, c.c2, c.c3)
+	case space.Hwb:
+		return convert.HwbToLinearProPhoto(c.c1, c.c2, c.c3)
+	default:
+		return
+	}
 }
 
-// rec2020 returns the color components in the [space.Rec2020] color space.
-func (c *Color) rec2020() (r, g, b float64) {
+func (c *Color) rec2020Ptr() (r, g, b float64) {
 	switch c.space {
 	case space.Srgb:
 		return convert.SrgbToRec2020(c.c1, c.c2, c.c3)
@@ -684,13 +1182,76 @@ func (c *Color) rec2020() (r, g, b float64) {
 	}
 }
 
-// Rec2020OETF returns the color components in the [space.Rec2020OETF] color space.
-func (c Color) Rec2020OETF() (r, g, b float64) {
-	return c.rec2020OETF()
+func (c Color) rec2020Value() (r, g, b float64) {
+	switch c.space {
+	case space.Srgb:
+		return convert.SrgbToRec2020(c.c1, c.c2, c.c3)
+	case space.LinearSrgb:
+		return convert.LinearSrgbToRec2020(c.c1, c.c2, c.c3)
+	case space.DisplayP3:
+		return convert.DisplayP3ToRec2020(c.c1, c.c2, c.c3)
+	case space.LinearDisplayP3:
+		return convert.LinearDisplayP3ToRec2020(c.c1, c.c2, c.c3)
+	case space.A98:
+		return convert.A98ToRec2020(c.c1, c.c2, c.c3)
+	case space.LinearA98:
+		return convert.LinearA98ToRec2020(c.c1, c.c2, c.c3)
+	case space.ProPhoto:
+		return convert.ProPhotoToRec2020(c.c1, c.c2, c.c3)
+	case space.LinearProPhoto:
+		return convert.LinearProPhotoToRec2020(c.c1, c.c2, c.c3)
+	case space.Rec2020:
+		return c.c1, c.c2, c.c3
+	case space.Rec2020OETF:
+		return convert.Rec2020OETFToRec2020(c.c1, c.c2, c.c3)
+	case space.LinearRec2020, space.LinearRec2100:
+		return convert.LinearRec2020ToRec2020(c.c1, c.c2, c.c3)
+	case space.Rec2100PQ:
+		return convert.Rec2100PQToRec2020(c.c1, c.c2, c.c3)
+	case space.Rec2100HLG:
+		return convert.Rec2100HLGToRec2020(c.c1, c.c2, c.c3)
+	case space.XyzD50:
+		return convert.XyzD50ToRec2020(c.c1, c.c2, c.c3)
+	case space.XyzD65:
+		return convert.XyzD65ToRec2020(c.c1, c.c2, c.c3)
+	case space.XyzAbsD65:
+		return convert.XyzAbsD65ToRec2020(c.c1, c.c2, c.c3)
+	case space.XyYD50:
+		return convert.XyYD50ToRec2020(c.c1, c.c2, c.c3)
+	case space.XyYD65:
+		return convert.XyYD65ToRec2020(c.c1, c.c2, c.c3)
+	case space.LabD50:
+		return convert.LabD50ToRec2020(c.c1, c.c2, c.c3)
+	case space.LchD50:
+		return convert.LchD50ToRec2020(c.c1, c.c2, c.c3)
+	case space.LabD65:
+		return convert.LabD65ToRec2020(c.c1, c.c2, c.c3)
+	case space.LchD65:
+		return convert.LchD65ToRec2020(c.c1, c.c2, c.c3)
+	case space.LuvD50:
+		return convert.LuvD50ToRec2020(c.c1, c.c2, c.c3)
+	case space.LchuvD50:
+		return convert.LchuvD50ToRec2020(c.c1, c.c2, c.c3)
+	case space.LuvD65:
+		return convert.LuvD65ToRec2020(c.c1, c.c2, c.c3)
+	case space.LchuvD65:
+		return convert.LchuvD65ToRec2020(c.c1, c.c2, c.c3)
+	case space.Oklab:
+		return convert.OklabToRec2020(c.c1, c.c2, c.c3)
+	case space.Oklch:
+		return convert.OklchToRec2020(c.c1, c.c2, c.c3)
+	case space.Hsl:
+		return convert.HslToRec2020(c.c1, c.c2, c.c3)
+	case space.Hsv:
+		return convert.HsvToRec2020(c.c1, c.c2, c.c3)
+	case space.Hwb:
+		return convert.HwbToRec2020(c.c1, c.c2, c.c3)
+	default:
+		return
+	}
 }
 
-// rec2020OETF returns the color components in the [space.Rec2020OETF] color space.
-func (c *Color) rec2020OETF() (r, g, b float64) {
+func (c *Color) rec2020OETFPtr() (r, g, b float64) {
 	switch c.space {
 	case space.Srgb:
 		return convert.SrgbToRec2020OETF(c.c1, c.c2, c.c3)
@@ -759,13 +1320,76 @@ func (c *Color) rec2020OETF() (r, g, b float64) {
 	}
 }
 
-// LinearRec2020 returns the color components in the [space.LinearRec2020] color space.
-func (c Color) LinearRec2020() (r, g, b float64) {
-	return c.linearRec2020()
+func (c Color) rec2020OETFValue() (r, g, b float64) {
+	switch c.space {
+	case space.Srgb:
+		return convert.SrgbToRec2020OETF(c.c1, c.c2, c.c3)
+	case space.LinearSrgb:
+		return convert.LinearSrgbToRec2020OETF(c.c1, c.c2, c.c3)
+	case space.DisplayP3:
+		return convert.DisplayP3ToRec2020OETF(c.c1, c.c2, c.c3)
+	case space.LinearDisplayP3:
+		return convert.LinearDisplayP3ToRec2020OETF(c.c1, c.c2, c.c3)
+	case space.A98:
+		return convert.A98ToRec2020OETF(c.c1, c.c2, c.c3)
+	case space.LinearA98:
+		return convert.LinearA98ToRec2020OETF(c.c1, c.c2, c.c3)
+	case space.ProPhoto:
+		return convert.ProPhotoToRec2020OETF(c.c1, c.c2, c.c3)
+	case space.LinearProPhoto:
+		return convert.LinearProPhotoToRec2020OETF(c.c1, c.c2, c.c3)
+	case space.Rec2020:
+		return convert.Rec2020ToRec2020OETF(c.c1, c.c2, c.c3)
+	case space.Rec2020OETF:
+		return c.c1, c.c2, c.c3
+	case space.LinearRec2020, space.LinearRec2100:
+		return convert.LinearRec2020ToRec2020OETF(c.c1, c.c2, c.c3)
+	case space.Rec2100PQ:
+		return convert.Rec2100PQToRec2020OETF(c.c1, c.c2, c.c3)
+	case space.Rec2100HLG:
+		return convert.Rec2100HLGToRec2020OETF(c.c1, c.c2, c.c3)
+	case space.XyzD50:
+		return convert.XyzD50ToRec2020OETF(c.c1, c.c2, c.c3)
+	case space.XyzD65:
+		return convert.XyzD65ToRec2020OETF(c.c1, c.c2, c.c3)
+	case space.XyzAbsD65:
+		return convert.XyzAbsD65ToRec2020OETF(c.c1, c.c2, c.c3)
+	case space.XyYD50:
+		return convert.XyYD50ToRec2020OETF(c.c1, c.c2, c.c3)
+	case space.XyYD65:
+		return convert.XyYD65ToRec2020OETF(c.c1, c.c2, c.c3)
+	case space.LabD50:
+		return convert.LabD50ToRec2020OETF(c.c1, c.c2, c.c3)
+	case space.LchD50:
+		return convert.LchD50ToRec2020OETF(c.c1, c.c2, c.c3)
+	case space.LabD65:
+		return convert.LabD65ToRec2020OETF(c.c1, c.c2, c.c3)
+	case space.LchD65:
+		return convert.LchD65ToRec2020OETF(c.c1, c.c2, c.c3)
+	case space.LuvD50:
+		return convert.LuvD50ToRec2020OETF(c.c1, c.c2, c.c3)
+	case space.LchuvD50:
+		return convert.LchuvD50ToRec2020OETF(c.c1, c.c2, c.c3)
+	case space.LuvD65:
+		return convert.LuvD65ToRec2020OETF(c.c1, c.c2, c.c3)
+	case space.LchuvD65:
+		return convert.LchuvD65ToRec2020OETF(c.c1, c.c2, c.c3)
+	case space.Oklab:
+		return convert.OklabToRec2020OETF(c.c1, c.c2, c.c3)
+	case space.Oklch:
+		return convert.OklchToRec2020OETF(c.c1, c.c2, c.c3)
+	case space.Hsl:
+		return convert.HslToRec2020OETF(c.c1, c.c2, c.c3)
+	case space.Hsv:
+		return convert.HsvToRec2020OETF(c.c1, c.c2, c.c3)
+	case space.Hwb:
+		return convert.HwbToRec2020OETF(c.c1, c.c2, c.c3)
+	default:
+		return
+	}
 }
 
-// linearRec2020 returns the color components in the [space.LinearRec2020] color space.
-func (c *Color) linearRec2020() (r, g, b float64) {
+func (c *Color) linearRec2020Ptr() (r, g, b float64) {
 	switch c.space {
 	case space.Srgb:
 		return convert.SrgbToLinearRec2020(c.c1, c.c2, c.c3)
@@ -834,23 +1458,84 @@ func (c *Color) linearRec2020() (r, g, b float64) {
 	}
 }
 
-// LinearRec2100 returns the color components in the [space.LinearRec2100] color space.
-func (c Color) LinearRec2100() (r, g, b float64) {
-	return c.linearRec2020()
+func (c Color) linearRec2020Value() (r, g, b float64) {
+	switch c.space {
+	case space.Srgb:
+		return convert.SrgbToLinearRec2020(c.c1, c.c2, c.c3)
+	case space.LinearSrgb:
+		return convert.LinearSrgbToLinearRec2020(c.c1, c.c2, c.c3)
+	case space.DisplayP3:
+		return convert.DisplayP3ToLinearRec2020(c.c1, c.c2, c.c3)
+	case space.LinearDisplayP3:
+		return convert.LinearDisplayP3ToLinearRec2020(c.c1, c.c2, c.c3)
+	case space.A98:
+		return convert.A98ToLinearRec2020(c.c1, c.c2, c.c3)
+	case space.LinearA98:
+		return convert.LinearA98ToLinearRec2020(c.c1, c.c2, c.c3)
+	case space.ProPhoto:
+		return convert.ProPhotoToLinearRec2020(c.c1, c.c2, c.c3)
+	case space.LinearProPhoto:
+		return convert.LinearProPhotoToLinearRec2020(c.c1, c.c2, c.c3)
+	case space.Rec2020:
+		return convert.Rec2020ToLinearRec2020(c.c1, c.c2, c.c3)
+	case space.Rec2020OETF:
+		return convert.Rec2020OETFToLinearRec2020(c.c1, c.c2, c.c3)
+	case space.LinearRec2020, space.LinearRec2100:
+		return c.c1, c.c2, c.c3
+	case space.Rec2100PQ:
+		return convert.Rec2100PQToLinearRec2020(c.c1, c.c2, c.c3)
+	case space.Rec2100HLG:
+		return convert.Rec2100HLGToLinearRec2020(c.c1, c.c2, c.c3)
+	case space.XyzD50:
+		return convert.XyzD50ToLinearRec2020(c.c1, c.c2, c.c3)
+	case space.XyzD65:
+		return convert.XyzD65ToLinearRec2020(c.c1, c.c2, c.c3)
+	case space.XyzAbsD65:
+		return convert.XyzAbsD65ToLinearRec2020(c.c1, c.c2, c.c3)
+	case space.XyYD50:
+		return convert.XyYD50ToLinearRec2020(c.c1, c.c2, c.c3)
+	case space.XyYD65:
+		return convert.XyYD65ToLinearRec2020(c.c1, c.c2, c.c3)
+	case space.LabD50:
+		return convert.LabD50ToLinearRec2020(c.c1, c.c2, c.c3)
+	case space.LchD50:
+		return convert.LchD50ToLinearRec2020(c.c1, c.c2, c.c3)
+	case space.LabD65:
+		return convert.LabD65ToLinearRec2020(c.c1, c.c2, c.c3)
+	case space.LchD65:
+		return convert.LchD65ToLinearRec2020(c.c1, c.c2, c.c3)
+	case space.LuvD50:
+		return convert.LuvD50ToLinearRec2020(c.c1, c.c2, c.c3)
+	case space.LchuvD50:
+		return convert.LchuvD50ToLinearRec2020(c.c1, c.c2, c.c3)
+	case space.LuvD65:
+		return convert.LuvD65ToLinearRec2020(c.c1, c.c2, c.c3)
+	case space.LchuvD65:
+		return convert.LchuvD65ToLinearRec2020(c.c1, c.c2, c.c3)
+	case space.Oklab:
+		return convert.OklabToLinearRec2020(c.c1, c.c2, c.c3)
+	case space.Oklch:
+		return convert.OklchToLinearRec2020(c.c1, c.c2, c.c3)
+	case space.Hsl:
+		return convert.HslToLinearRec2020(c.c1, c.c2, c.c3)
+	case space.Hsv:
+		return convert.HsvToLinearRec2020(c.c1, c.c2, c.c3)
+	case space.Hwb:
+		return convert.HwbToLinearRec2020(c.c1, c.c2, c.c3)
+	default:
+		return
+	}
 }
 
-// linearRec2100 returns the color components in the [space.LinearRec2100] color space.
-func (c *Color) linearRec2100() (r, g, b float64) {
-	return c.linearRec2020()
+func (c *Color) linearRec2100Ptr() (r, g, b float64) {
+	return c.linearRec2020Ptr()
 }
 
-// Rec2100PQ returns the color components in the [space.Rec2100PQ] color space.
-func (c Color) Rec2100PQ() (r, g, b float64) {
-	return c.rec2100PQ()
+func (c Color) linearRec2100Value() (r, g, b float64) {
+	return c.linearRec2020Value()
 }
 
-// rec2100PQ returns the color components in the [space.Rec2100PQ] color space.
-func (c *Color) rec2100PQ() (r, g, b float64) {
+func (c *Color) rec2100PQPtr() (r, g, b float64) {
 	switch c.space {
 	case space.Srgb:
 		return convert.SrgbToRec2100PQ(c.c1, c.c2, c.c3)
@@ -919,13 +1604,76 @@ func (c *Color) rec2100PQ() (r, g, b float64) {
 	}
 }
 
-// Rec2100HLG returns the color components in the [space.Rec2100HLG] color space.
-func (c Color) Rec2100HLG() (r, g, b float64) {
-	return c.rec2100HLG()
+func (c Color) rec2100PQValue() (r, g, b float64) {
+	switch c.space {
+	case space.Srgb:
+		return convert.SrgbToRec2100PQ(c.c1, c.c2, c.c3)
+	case space.LinearSrgb:
+		return convert.LinearSrgbToRec2100PQ(c.c1, c.c2, c.c3)
+	case space.DisplayP3:
+		return convert.DisplayP3ToRec2100PQ(c.c1, c.c2, c.c3)
+	case space.LinearDisplayP3:
+		return convert.LinearDisplayP3ToRec2100PQ(c.c1, c.c2, c.c3)
+	case space.A98:
+		return convert.A98ToRec2100PQ(c.c1, c.c2, c.c3)
+	case space.LinearA98:
+		return convert.LinearA98ToRec2100PQ(c.c1, c.c2, c.c3)
+	case space.ProPhoto:
+		return convert.ProPhotoToRec2100PQ(c.c1, c.c2, c.c3)
+	case space.LinearProPhoto:
+		return convert.LinearProPhotoToRec2100PQ(c.c1, c.c2, c.c3)
+	case space.Rec2020:
+		return convert.Rec2020ToRec2100PQ(c.c1, c.c2, c.c3)
+	case space.Rec2020OETF:
+		return convert.Rec2020OETFToRec2100PQ(c.c1, c.c2, c.c3)
+	case space.LinearRec2020, space.LinearRec2100:
+		return convert.LinearRec2020ToRec2100PQ(c.c1, c.c2, c.c3)
+	case space.Rec2100PQ:
+		return c.c1, c.c2, c.c3
+	case space.Rec2100HLG:
+		return convert.Rec2100HLGToRec2100PQ(c.c1, c.c2, c.c3)
+	case space.XyzD50:
+		return convert.XyzD50ToRec2100PQ(c.c1, c.c2, c.c3)
+	case space.XyzD65:
+		return convert.XyzD65ToRec2100PQ(c.c1, c.c2, c.c3)
+	case space.XyzAbsD65:
+		return convert.XyzAbsD65ToRec2100PQ(c.c1, c.c2, c.c3)
+	case space.XyYD50:
+		return convert.XyYD50ToRec2100PQ(c.c1, c.c2, c.c3)
+	case space.XyYD65:
+		return convert.XyYD65ToRec2100PQ(c.c1, c.c2, c.c3)
+	case space.LabD50:
+		return convert.LabD50ToRec2100PQ(c.c1, c.c2, c.c3)
+	case space.LchD50:
+		return convert.LchD50ToRec2100PQ(c.c1, c.c2, c.c3)
+	case space.LabD65:
+		return convert.LabD65ToRec2100PQ(c.c1, c.c2, c.c3)
+	case space.LchD65:
+		return convert.LchD65ToRec2100PQ(c.c1, c.c2, c.c3)
+	case space.LuvD50:
+		return convert.LuvD50ToRec2100PQ(c.c1, c.c2, c.c3)
+	case space.LchuvD50:
+		return convert.LchuvD50ToRec2100PQ(c.c1, c.c2, c.c3)
+	case space.LuvD65:
+		return convert.LuvD65ToRec2100PQ(c.c1, c.c2, c.c3)
+	case space.LchuvD65:
+		return convert.LchuvD65ToRec2100PQ(c.c1, c.c2, c.c3)
+	case space.Oklab:
+		return convert.OklabToRec2100PQ(c.c1, c.c2, c.c3)
+	case space.Oklch:
+		return convert.OklchToRec2100PQ(c.c1, c.c2, c.c3)
+	case space.Hsl:
+		return convert.HslToRec2100PQ(c.c1, c.c2, c.c3)
+	case space.Hsv:
+		return convert.HsvToRec2100PQ(c.c1, c.c2, c.c3)
+	case space.Hwb:
+		return convert.HwbToRec2100PQ(c.c1, c.c2, c.c3)
+	default:
+		return
+	}
 }
 
-// rec2100HLG returns the color components in the [space.Rec2100HLG] color space.
-func (c *Color) rec2100HLG() (r, g, b float64) {
+func (c *Color) rec2100HLGPtr() (r, g, b float64) {
 	switch c.space {
 	case space.Srgb:
 		return convert.SrgbToRec2100HLG(c.c1, c.c2, c.c3)
@@ -994,13 +1742,76 @@ func (c *Color) rec2100HLG() (r, g, b float64) {
 	}
 }
 
-// XyzD50 returns the color components in the [space.XyzD50] color space.
-func (c Color) XyzD50() (x, y, z float64) {
-	return c.xyzD50()
+func (c Color) rec2100HLGValue() (r, g, b float64) {
+	switch c.space {
+	case space.Srgb:
+		return convert.SrgbToRec2100HLG(c.c1, c.c2, c.c3)
+	case space.LinearSrgb:
+		return convert.LinearSrgbToRec2100HLG(c.c1, c.c2, c.c3)
+	case space.DisplayP3:
+		return convert.DisplayP3ToRec2100HLG(c.c1, c.c2, c.c3)
+	case space.LinearDisplayP3:
+		return convert.LinearDisplayP3ToRec2100HLG(c.c1, c.c2, c.c3)
+	case space.A98:
+		return convert.A98ToRec2100HLG(c.c1, c.c2, c.c3)
+	case space.LinearA98:
+		return convert.LinearA98ToRec2100HLG(c.c1, c.c2, c.c3)
+	case space.ProPhoto:
+		return convert.ProPhotoToRec2100HLG(c.c1, c.c2, c.c3)
+	case space.LinearProPhoto:
+		return convert.LinearProPhotoToRec2100HLG(c.c1, c.c2, c.c3)
+	case space.Rec2020:
+		return convert.Rec2020ToRec2100HLG(c.c1, c.c2, c.c3)
+	case space.Rec2020OETF:
+		return convert.Rec2020OETFToRec2100HLG(c.c1, c.c2, c.c3)
+	case space.LinearRec2020, space.LinearRec2100:
+		return convert.LinearRec2020ToRec2100HLG(c.c1, c.c2, c.c3)
+	case space.Rec2100PQ:
+		return convert.Rec2100PQToRec2100HLG(c.c1, c.c2, c.c3)
+	case space.Rec2100HLG:
+		return c.c1, c.c2, c.c3
+	case space.XyzD50:
+		return convert.XyzD50ToRec2100HLG(c.c1, c.c2, c.c3)
+	case space.XyzD65:
+		return convert.XyzD65ToRec2100HLG(c.c1, c.c2, c.c3)
+	case space.XyzAbsD65:
+		return convert.XyzAbsD65ToRec2100HLG(c.c1, c.c2, c.c3)
+	case space.XyYD50:
+		return convert.XyYD50ToRec2100HLG(c.c1, c.c2, c.c3)
+	case space.XyYD65:
+		return convert.XyYD65ToRec2100HLG(c.c1, c.c2, c.c3)
+	case space.LabD50:
+		return convert.LabD50ToRec2100HLG(c.c1, c.c2, c.c3)
+	case space.LchD50:
+		return convert.LchD50ToRec2100HLG(c.c1, c.c2, c.c3)
+	case space.LabD65:
+		return convert.LabD65ToRec2100HLG(c.c1, c.c2, c.c3)
+	case space.LchD65:
+		return convert.LchD65ToRec2100HLG(c.c1, c.c2, c.c3)
+	case space.LuvD50:
+		return convert.LuvD50ToRec2100HLG(c.c1, c.c2, c.c3)
+	case space.LchuvD50:
+		return convert.LchuvD50ToRec2100HLG(c.c1, c.c2, c.c3)
+	case space.LuvD65:
+		return convert.LuvD65ToRec2100HLG(c.c1, c.c2, c.c3)
+	case space.LchuvD65:
+		return convert.LchuvD65ToRec2100HLG(c.c1, c.c2, c.c3)
+	case space.Oklab:
+		return convert.OklabToRec2100HLG(c.c1, c.c2, c.c3)
+	case space.Oklch:
+		return convert.OklchToRec2100HLG(c.c1, c.c2, c.c3)
+	case space.Hsl:
+		return convert.HslToRec2100HLG(c.c1, c.c2, c.c3)
+	case space.Hsv:
+		return convert.HsvToRec2100HLG(c.c1, c.c2, c.c3)
+	case space.Hwb:
+		return convert.HwbToRec2100HLG(c.c1, c.c2, c.c3)
+	default:
+		return
+	}
 }
 
-// xyzD50 returns the color components in the [space.XyzD50] color space.
-func (c *Color) xyzD50() (x, y, z float64) {
+func (c *Color) xyzD50Ptr() (x, y, z float64) {
 	switch c.space {
 	case space.Srgb:
 		return convert.SrgbToXyzD50(c.c1, c.c2, c.c3)
@@ -1069,18 +1880,76 @@ func (c *Color) xyzD50() (x, y, z float64) {
 	}
 }
 
-// XyzD65 returns the color components in the [space.XyzD65] color space.
-func (c Color) XyzD65() (x, y, z float64) {
-	return c.xyzD65()
+func (c Color) xyzD50Value() (x, y, z float64) {
+	switch c.space {
+	case space.Srgb:
+		return convert.SrgbToXyzD50(c.c1, c.c2, c.c3)
+	case space.LinearSrgb:
+		return convert.LinearSrgbToXyzD50(c.c1, c.c2, c.c3)
+	case space.DisplayP3:
+		return convert.DisplayP3ToXyzD50(c.c1, c.c2, c.c3)
+	case space.LinearDisplayP3:
+		return convert.LinearDisplayP3ToXyzD50(c.c1, c.c2, c.c3)
+	case space.A98:
+		return convert.A98ToXyzD50(c.c1, c.c2, c.c3)
+	case space.LinearA98:
+		return convert.LinearA98ToXyzD50(c.c1, c.c2, c.c3)
+	case space.ProPhoto:
+		return convert.ProPhotoToXyzD50(c.c1, c.c2, c.c3)
+	case space.LinearProPhoto:
+		return convert.LinearProPhotoToXyzD50(c.c1, c.c2, c.c3)
+	case space.Rec2020:
+		return convert.Rec2020ToXyzD50(c.c1, c.c2, c.c3)
+	case space.Rec2020OETF:
+		return convert.Rec2020OETFToXyzD50(c.c1, c.c2, c.c3)
+	case space.LinearRec2020, space.LinearRec2100:
+		return convert.LinearRec2020ToXyzD50(c.c1, c.c2, c.c3)
+	case space.Rec2100PQ:
+		return convert.Rec2100PQToXyzD50(c.c1, c.c2, c.c3)
+	case space.Rec2100HLG:
+		return convert.Rec2100HLGToXyzD50(c.c1, c.c2, c.c3)
+	case space.XyzD50:
+		return c.c1, c.c2, c.c3
+	case space.XyzD65:
+		return convert.XyzD65ToXyzD50(c.c1, c.c2, c.c3)
+	case space.XyzAbsD65:
+		return convert.XyzAbsD65ToXyzD50(c.c1, c.c2, c.c3)
+	case space.XyYD50:
+		return convert.XyYD50ToXyzD50(c.c1, c.c2, c.c3)
+	case space.XyYD65:
+		return convert.XyYD65ToXyzD50(c.c1, c.c2, c.c3)
+	case space.LabD50:
+		return convert.LabD50ToXyzD50(c.c1, c.c2, c.c3)
+	case space.LchD50:
+		return convert.LchD50ToXyzD50(c.c1, c.c2, c.c3)
+	case space.LabD65:
+		return convert.LabD65ToXyzD50(c.c1, c.c2, c.c3)
+	case space.LchD65:
+		return convert.LchD65ToXyzD50(c.c1, c.c2, c.c3)
+	case space.LuvD50:
+		return convert.LuvD50ToXyzD50(c.c1, c.c2, c.c3)
+	case space.LchuvD50:
+		return convert.LchuvD50ToXyzD50(c.c1, c.c2, c.c3)
+	case space.LuvD65:
+		return convert.LuvD65ToXyzD50(c.c1, c.c2, c.c3)
+	case space.LchuvD65:
+		return convert.LchuvD65ToXyzD50(c.c1, c.c2, c.c3)
+	case space.Oklab:
+		return convert.OklabToXyzD50(c.c1, c.c2, c.c3)
+	case space.Oklch:
+		return convert.OklchToXyzD50(c.c1, c.c2, c.c3)
+	case space.Hsl:
+		return convert.HslToXyzD50(c.c1, c.c2, c.c3)
+	case space.Hsv:
+		return convert.HsvToXyzD50(c.c1, c.c2, c.c3)
+	case space.Hwb:
+		return convert.HwbToXyzD50(c.c1, c.c2, c.c3)
+	default:
+		return
+	}
 }
 
-// Xyz is an alias for [Color.XyzD65].
-func (c Color) Xyz() (x, y, z float64) {
-	return c.xyzD65()
-}
-
-// xyzD65 returns the color components in the [space.XyzD65] color space.
-func (c *Color) xyzD65() (x, y, z float64) {
+func (c *Color) xyzD65Ptr() (x, y, z float64) {
 	switch c.space {
 	case space.Srgb:
 		return convert.SrgbToXyzD65(c.c1, c.c2, c.c3)
@@ -1149,13 +2018,76 @@ func (c *Color) xyzD65() (x, y, z float64) {
 	}
 }
 
-// XyzAbsD65 returns the color components in the [space.XyzAbsD65] color space.
-func (c Color) XyzAbsD65() (x, y, z float64) {
-	return c.xyzAbsD65()
+func (c Color) xyzD65Value() (x, y, z float64) {
+	switch c.space {
+	case space.Srgb:
+		return convert.SrgbToXyzD65(c.c1, c.c2, c.c3)
+	case space.LinearSrgb:
+		return convert.LinearSrgbToXyzD65(c.c1, c.c2, c.c3)
+	case space.DisplayP3:
+		return convert.DisplayP3ToXyzD65(c.c1, c.c2, c.c3)
+	case space.LinearDisplayP3:
+		return convert.LinearDisplayP3ToXyzD65(c.c1, c.c2, c.c3)
+	case space.A98:
+		return convert.A98ToXyzD65(c.c1, c.c2, c.c3)
+	case space.LinearA98:
+		return convert.LinearA98ToXyzD65(c.c1, c.c2, c.c3)
+	case space.ProPhoto:
+		return convert.ProPhotoToXyzD65(c.c1, c.c2, c.c3)
+	case space.LinearProPhoto:
+		return convert.LinearProPhotoToXyzD65(c.c1, c.c2, c.c3)
+	case space.Rec2020:
+		return convert.Rec2020ToXyzD65(c.c1, c.c2, c.c3)
+	case space.Rec2020OETF:
+		return convert.Rec2020OETFToXyzD65(c.c1, c.c2, c.c3)
+	case space.LinearRec2020, space.LinearRec2100:
+		return convert.LinearRec2020ToXyzD65(c.c1, c.c2, c.c3)
+	case space.Rec2100PQ:
+		return convert.Rec2100PQToXyzD65(c.c1, c.c2, c.c3)
+	case space.Rec2100HLG:
+		return convert.Rec2100HLGToXyzD65(c.c1, c.c2, c.c3)
+	case space.XyzD50:
+		return convert.XyzD50ToXyzD65(c.c1, c.c2, c.c3)
+	case space.XyzD65:
+		return c.c1, c.c2, c.c3
+	case space.XyzAbsD65:
+		return convert.XyzAbsD65ToXyzD65(c.c1, c.c2, c.c3)
+	case space.XyYD50:
+		return convert.XyYD50ToXyzD65(c.c1, c.c2, c.c3)
+	case space.XyYD65:
+		return convert.XyYD65ToXyzD65(c.c1, c.c2, c.c3)
+	case space.LabD50:
+		return convert.LabD50ToXyzD65(c.c1, c.c2, c.c3)
+	case space.LchD50:
+		return convert.LchD50ToXyzD65(c.c1, c.c2, c.c3)
+	case space.LabD65:
+		return convert.LabD65ToXyzD65(c.c1, c.c2, c.c3)
+	case space.LchD65:
+		return convert.LchD65ToXyzD65(c.c1, c.c2, c.c3)
+	case space.LuvD50:
+		return convert.LuvD50ToXyzD65(c.c1, c.c2, c.c3)
+	case space.LchuvD50:
+		return convert.LchuvD50ToXyzD65(c.c1, c.c2, c.c3)
+	case space.LuvD65:
+		return convert.LuvD65ToXyzD65(c.c1, c.c2, c.c3)
+	case space.LchuvD65:
+		return convert.LchuvD65ToXyzD65(c.c1, c.c2, c.c3)
+	case space.Oklab:
+		return convert.OklabToXyzD65(c.c1, c.c2, c.c3)
+	case space.Oklch:
+		return convert.OklchToXyzD65(c.c1, c.c2, c.c3)
+	case space.Hsl:
+		return convert.HslToXyzD65(c.c1, c.c2, c.c3)
+	case space.Hsv:
+		return convert.HsvToXyzD65(c.c1, c.c2, c.c3)
+	case space.Hwb:
+		return convert.HwbToXyzD65(c.c1, c.c2, c.c3)
+	default:
+		return
+	}
 }
 
-// xyzAbsD65 returns the color components in the [space.XyzAbsD65] color space.
-func (c *Color) xyzAbsD65() (x, y, z float64) {
+func (c *Color) xyzAbsD65Ptr() (x, y, z float64) {
 	switch c.space {
 	case space.Srgb:
 		return convert.SrgbToXyzAbsD65(c.c1, c.c2, c.c3)
@@ -1224,13 +2156,76 @@ func (c *Color) xyzAbsD65() (x, y, z float64) {
 	}
 }
 
-// XyYD50 returns the color components in the [space.XyYD50] color space.
-func (c Color) XyYD50() (x, y, luminance float64) {
-	return c.xyYD50()
+func (c Color) xyzAbsD65Value() (x, y, z float64) {
+	switch c.space {
+	case space.Srgb:
+		return convert.SrgbToXyzAbsD65(c.c1, c.c2, c.c3)
+	case space.LinearSrgb:
+		return convert.LinearSrgbToXyzAbsD65(c.c1, c.c2, c.c3)
+	case space.DisplayP3:
+		return convert.DisplayP3ToXyzAbsD65(c.c1, c.c2, c.c3)
+	case space.LinearDisplayP3:
+		return convert.LinearDisplayP3ToXyzAbsD65(c.c1, c.c2, c.c3)
+	case space.A98:
+		return convert.A98ToXyzAbsD65(c.c1, c.c2, c.c3)
+	case space.LinearA98:
+		return convert.LinearA98ToXyzAbsD65(c.c1, c.c2, c.c3)
+	case space.ProPhoto:
+		return convert.ProPhotoToXyzAbsD65(c.c1, c.c2, c.c3)
+	case space.LinearProPhoto:
+		return convert.LinearProPhotoToXyzAbsD65(c.c1, c.c2, c.c3)
+	case space.Rec2020:
+		return convert.Rec2020ToXyzAbsD65(c.c1, c.c2, c.c3)
+	case space.Rec2020OETF:
+		return convert.Rec2020OETFToXyzAbsD65(c.c1, c.c2, c.c3)
+	case space.LinearRec2020, space.LinearRec2100:
+		return convert.LinearRec2020ToXyzAbsD65(c.c1, c.c2, c.c3)
+	case space.Rec2100PQ:
+		return convert.Rec2100PQToXyzAbsD65(c.c1, c.c2, c.c3)
+	case space.Rec2100HLG:
+		return convert.Rec2100HLGToXyzAbsD65(c.c1, c.c2, c.c3)
+	case space.XyzD50:
+		return convert.XyzD50ToXyzAbsD65(c.c1, c.c2, c.c3)
+	case space.XyzD65:
+		return convert.XyzD65ToXyzAbsD65(c.c1, c.c2, c.c3)
+	case space.XyzAbsD65:
+		return c.c1, c.c2, c.c3
+	case space.XyYD50:
+		return convert.XyYD50ToXyzAbsD65(c.c1, c.c2, c.c3)
+	case space.XyYD65:
+		return convert.XyYD65ToXyzAbsD65(c.c1, c.c2, c.c3)
+	case space.LabD50:
+		return convert.LabD50ToXyzAbsD65(c.c1, c.c2, c.c3)
+	case space.LchD50:
+		return convert.LchD50ToXyzAbsD65(c.c1, c.c2, c.c3)
+	case space.LabD65:
+		return convert.LabD65ToXyzAbsD65(c.c1, c.c2, c.c3)
+	case space.LchD65:
+		return convert.LchD65ToXyzAbsD65(c.c1, c.c2, c.c3)
+	case space.LuvD50:
+		return convert.LuvD50ToXyzAbsD65(c.c1, c.c2, c.c3)
+	case space.LchuvD50:
+		return convert.LchuvD50ToXyzAbsD65(c.c1, c.c2, c.c3)
+	case space.LuvD65:
+		return convert.LuvD65ToXyzAbsD65(c.c1, c.c2, c.c3)
+	case space.LchuvD65:
+		return convert.LchuvD65ToXyzAbsD65(c.c1, c.c2, c.c3)
+	case space.Oklab:
+		return convert.OklabToXyzAbsD65(c.c1, c.c2, c.c3)
+	case space.Oklch:
+		return convert.OklchToXyzAbsD65(c.c1, c.c2, c.c3)
+	case space.Hsl:
+		return convert.HslToXyzAbsD65(c.c1, c.c2, c.c3)
+	case space.Hsv:
+		return convert.HsvToXyzAbsD65(c.c1, c.c2, c.c3)
+	case space.Hwb:
+		return convert.HwbToXyzAbsD65(c.c1, c.c2, c.c3)
+	default:
+		return
+	}
 }
 
-// xyYD50 returns the color components in the [space.XyYD50] color space.
-func (c *Color) xyYD50() (x, y, luminance float64) {
+func (c *Color) xyYD50Ptr() (x, y, luminance float64) {
 	switch c.space {
 	case space.Srgb:
 		return convert.SrgbToXyYD50(c.c1, c.c2, c.c3)
@@ -1299,18 +2294,76 @@ func (c *Color) xyYD50() (x, y, luminance float64) {
 	}
 }
 
-// XyYD65 returns the color components in the [space.XyYD65] color space.
-func (c Color) XyYD65() (x, y, luminance float64) {
-	return c.xyYD65()
+func (c Color) xyYD50Value() (x, y, luminance float64) {
+	switch c.space {
+	case space.Srgb:
+		return convert.SrgbToXyYD50(c.c1, c.c2, c.c3)
+	case space.LinearSrgb:
+		return convert.LinearSrgbToXyYD50(c.c1, c.c2, c.c3)
+	case space.DisplayP3:
+		return convert.DisplayP3ToXyYD50(c.c1, c.c2, c.c3)
+	case space.LinearDisplayP3:
+		return convert.LinearDisplayP3ToXyYD50(c.c1, c.c2, c.c3)
+	case space.A98:
+		return convert.A98ToXyYD50(c.c1, c.c2, c.c3)
+	case space.LinearA98:
+		return convert.LinearA98ToXyYD50(c.c1, c.c2, c.c3)
+	case space.ProPhoto:
+		return convert.ProPhotoToXyYD50(c.c1, c.c2, c.c3)
+	case space.LinearProPhoto:
+		return convert.LinearProPhotoToXyYD50(c.c1, c.c2, c.c3)
+	case space.Rec2020:
+		return convert.Rec2020ToXyYD50(c.c1, c.c2, c.c3)
+	case space.Rec2020OETF:
+		return convert.Rec2020OETFToXyYD50(c.c1, c.c2, c.c3)
+	case space.LinearRec2020, space.LinearRec2100:
+		return convert.LinearRec2020ToXyYD50(c.c1, c.c2, c.c3)
+	case space.Rec2100PQ:
+		return convert.Rec2100PQToXyYD50(c.c1, c.c2, c.c3)
+	case space.Rec2100HLG:
+		return convert.Rec2100HLGToXyYD50(c.c1, c.c2, c.c3)
+	case space.XyzD50:
+		return convert.XyzD50ToXyYD50(c.c1, c.c2, c.c3)
+	case space.XyzD65:
+		return convert.XyzD65ToXyYD50(c.c1, c.c2, c.c3)
+	case space.XyzAbsD65:
+		return convert.XyzAbsD65ToXyYD50(c.c1, c.c2, c.c3)
+	case space.XyYD50:
+		return c.c1, c.c2, c.c3
+	case space.XyYD65:
+		return convert.XyYD65ToXyYD50(c.c1, c.c2, c.c3)
+	case space.LabD50:
+		return convert.LabD50ToXyYD50(c.c1, c.c2, c.c3)
+	case space.LchD50:
+		return convert.LchD50ToXyYD50(c.c1, c.c2, c.c3)
+	case space.LabD65:
+		return convert.LabD65ToXyYD50(c.c1, c.c2, c.c3)
+	case space.LchD65:
+		return convert.LchD65ToXyYD50(c.c1, c.c2, c.c3)
+	case space.LuvD50:
+		return convert.LuvD50ToXyYD50(c.c1, c.c2, c.c3)
+	case space.LchuvD50:
+		return convert.LchuvD50ToXyYD50(c.c1, c.c2, c.c3)
+	case space.LuvD65:
+		return convert.LuvD65ToXyYD50(c.c1, c.c2, c.c3)
+	case space.LchuvD65:
+		return convert.LchuvD65ToXyYD50(c.c1, c.c2, c.c3)
+	case space.Oklab:
+		return convert.OklabToXyYD50(c.c1, c.c2, c.c3)
+	case space.Oklch:
+		return convert.OklchToXyYD50(c.c1, c.c2, c.c3)
+	case space.Hsl:
+		return convert.HslToXyYD50(c.c1, c.c2, c.c3)
+	case space.Hsv:
+		return convert.HsvToXyYD50(c.c1, c.c2, c.c3)
+	case space.Hwb:
+		return convert.HwbToXyYD50(c.c1, c.c2, c.c3)
+	default:
+		return
+	}
 }
 
-// XyY is an alias for [Color.XyYD65].
-func (c Color) XyY() (x, y, luminance float64) {
-	return c.xyYD65()
-}
-
-// xyYD65 returns the color components in the [space.XyYD65] color space.
-func (c *Color) xyYD65() (x, y, luminance float64) {
+func (c *Color) xyYD65Ptr() (x, y, luminance float64) {
 	switch c.space {
 	case space.Srgb:
 		return convert.SrgbToXyYD65(c.c1, c.c2, c.c3)
@@ -1379,18 +2432,76 @@ func (c *Color) xyYD65() (x, y, luminance float64) {
 	}
 }
 
-// LabD50 returns the color components in the [space.LabD50] color space.
-func (c Color) LabD50() (l, a, b float64) {
-	return c.labD50()
+func (c Color) xyYD65Value() (x, y, luminance float64) {
+	switch c.space {
+	case space.Srgb:
+		return convert.SrgbToXyYD65(c.c1, c.c2, c.c3)
+	case space.LinearSrgb:
+		return convert.LinearSrgbToXyYD65(c.c1, c.c2, c.c3)
+	case space.DisplayP3:
+		return convert.DisplayP3ToXyYD65(c.c1, c.c2, c.c3)
+	case space.LinearDisplayP3:
+		return convert.LinearDisplayP3ToXyYD65(c.c1, c.c2, c.c3)
+	case space.A98:
+		return convert.A98ToXyYD65(c.c1, c.c2, c.c3)
+	case space.LinearA98:
+		return convert.LinearA98ToXyYD65(c.c1, c.c2, c.c3)
+	case space.ProPhoto:
+		return convert.ProPhotoToXyYD65(c.c1, c.c2, c.c3)
+	case space.LinearProPhoto:
+		return convert.LinearProPhotoToXyYD65(c.c1, c.c2, c.c3)
+	case space.Rec2020:
+		return convert.Rec2020ToXyYD65(c.c1, c.c2, c.c3)
+	case space.Rec2020OETF:
+		return convert.Rec2020OETFToXyYD65(c.c1, c.c2, c.c3)
+	case space.LinearRec2020, space.LinearRec2100:
+		return convert.LinearRec2020ToXyYD65(c.c1, c.c2, c.c3)
+	case space.Rec2100PQ:
+		return convert.Rec2100PQToXyYD65(c.c1, c.c2, c.c3)
+	case space.Rec2100HLG:
+		return convert.Rec2100HLGToXyYD65(c.c1, c.c2, c.c3)
+	case space.XyzD50:
+		return convert.XyzD50ToXyYD65(c.c1, c.c2, c.c3)
+	case space.XyzD65:
+		return convert.XyzD65ToXyYD65(c.c1, c.c2, c.c3)
+	case space.XyzAbsD65:
+		return convert.XyzAbsD65ToXyYD65(c.c1, c.c2, c.c3)
+	case space.XyYD50:
+		return convert.XyYD50ToXyYD65(c.c1, c.c2, c.c3)
+	case space.XyYD65:
+		return c.c1, c.c2, c.c3
+	case space.LabD50:
+		return convert.LabD50ToXyYD65(c.c1, c.c2, c.c3)
+	case space.LchD50:
+		return convert.LchD50ToXyYD65(c.c1, c.c2, c.c3)
+	case space.LabD65:
+		return convert.LabD65ToXyYD65(c.c1, c.c2, c.c3)
+	case space.LchD65:
+		return convert.LchD65ToXyYD65(c.c1, c.c2, c.c3)
+	case space.LuvD50:
+		return convert.LuvD50ToXyYD65(c.c1, c.c2, c.c3)
+	case space.LchuvD50:
+		return convert.LchuvD50ToXyYD65(c.c1, c.c2, c.c3)
+	case space.LuvD65:
+		return convert.LuvD65ToXyYD65(c.c1, c.c2, c.c3)
+	case space.LchuvD65:
+		return convert.LchuvD65ToXyYD65(c.c1, c.c2, c.c3)
+	case space.Oklab:
+		return convert.OklabToXyYD65(c.c1, c.c2, c.c3)
+	case space.Oklch:
+		return convert.OklchToXyYD65(c.c1, c.c2, c.c3)
+	case space.Hsl:
+		return convert.HslToXyYD65(c.c1, c.c2, c.c3)
+	case space.Hsv:
+		return convert.HsvToXyYD65(c.c1, c.c2, c.c3)
+	case space.Hwb:
+		return convert.HwbToXyYD65(c.c1, c.c2, c.c3)
+	default:
+		return
+	}
 }
 
-// Lab is an alias for [Color.LabD50].
-func (c Color) Lab() (l, a, b float64) {
-	return c.labD50()
-}
-
-// labD50 returns the color components in the [space.LabD50] color space.
-func (c *Color) labD50() (l, a, b float64) {
+func (c *Color) labD50Ptr() (l, a, b float64) {
 	switch c.space {
 	case space.Srgb:
 		return convert.SrgbToLabD50(c.c1, c.c2, c.c3)
@@ -1459,18 +2570,76 @@ func (c *Color) labD50() (l, a, b float64) {
 	}
 }
 
-// LchD50 returns the color components in the [space.LchD50] color space.
-func (c Color) LchD50() (float64, float64, float64) {
-	return c.lchD50()
+func (c Color) labD50Value() (l, a, b float64) {
+	switch c.space {
+	case space.Srgb:
+		return convert.SrgbToLabD50(c.c1, c.c2, c.c3)
+	case space.LinearSrgb:
+		return convert.LinearSrgbToLabD50(c.c1, c.c2, c.c3)
+	case space.DisplayP3:
+		return convert.DisplayP3ToLabD50(c.c1, c.c2, c.c3)
+	case space.LinearDisplayP3:
+		return convert.LinearDisplayP3ToLabD50(c.c1, c.c2, c.c3)
+	case space.A98:
+		return convert.A98ToLabD50(c.c1, c.c2, c.c3)
+	case space.LinearA98:
+		return convert.LinearA98ToLabD50(c.c1, c.c2, c.c3)
+	case space.ProPhoto:
+		return convert.ProPhotoToLabD50(c.c1, c.c2, c.c3)
+	case space.LinearProPhoto:
+		return convert.LinearProPhotoToLabD50(c.c1, c.c2, c.c3)
+	case space.Rec2020:
+		return convert.Rec2020ToLabD50(c.c1, c.c2, c.c3)
+	case space.Rec2020OETF:
+		return convert.Rec2020OETFToLabD50(c.c1, c.c2, c.c3)
+	case space.LinearRec2020, space.LinearRec2100:
+		return convert.LinearRec2020ToLabD50(c.c1, c.c2, c.c3)
+	case space.Rec2100PQ:
+		return convert.Rec2100PQToLabD50(c.c1, c.c2, c.c3)
+	case space.Rec2100HLG:
+		return convert.Rec2100HLGToLabD50(c.c1, c.c2, c.c3)
+	case space.XyzD50:
+		return convert.XyzD50ToLabD50(c.c1, c.c2, c.c3)
+	case space.XyzD65:
+		return convert.XyzD65ToLabD50(c.c1, c.c2, c.c3)
+	case space.XyzAbsD65:
+		return convert.XyzAbsD65ToLabD50(c.c1, c.c2, c.c3)
+	case space.XyYD50:
+		return convert.XyYD50ToLabD50(c.c1, c.c2, c.c3)
+	case space.XyYD65:
+		return convert.XyYD65ToLabD50(c.c1, c.c2, c.c3)
+	case space.LabD50:
+		return c.c1, c.c2, c.c3
+	case space.LchD50:
+		return convert.LchD50ToLabD50(c.c1, c.c2, c.c3)
+	case space.LabD65:
+		return convert.LabD65ToLabD50(c.c1, c.c2, c.c3)
+	case space.LchD65:
+		return convert.LchD65ToLabD50(c.c1, c.c2, c.c3)
+	case space.LuvD50:
+		return convert.LuvD50ToLabD50(c.c1, c.c2, c.c3)
+	case space.LchuvD50:
+		return convert.LchuvD50ToLabD50(c.c1, c.c2, c.c3)
+	case space.LuvD65:
+		return convert.LuvD65ToLabD50(c.c1, c.c2, c.c3)
+	case space.LchuvD65:
+		return convert.LchuvD65ToLabD50(c.c1, c.c2, c.c3)
+	case space.Oklab:
+		return convert.OklabToLabD50(c.c1, c.c2, c.c3)
+	case space.Oklch:
+		return convert.OklchToLabD50(c.c1, c.c2, c.c3)
+	case space.Hsl:
+		return convert.HslToLabD50(c.c1, c.c2, c.c3)
+	case space.Hsv:
+		return convert.HsvToLabD50(c.c1, c.c2, c.c3)
+	case space.Hwb:
+		return convert.HwbToLabD50(c.c1, c.c2, c.c3)
+	default:
+		return
+	}
 }
 
-// Lch is an alias for [Color.LchD50].
-func (c Color) Lch() (float64, float64, float64) {
-	return c.lchD50()
-}
-
-// lchD50 returns the color components in the [space.LchD50] color space.
-func (c *Color) lchD50() (float64, float64, float64) {
+func (c *Color) lchD50Ptr() (float64, float64, float64) {
 	switch c.space {
 	case space.Srgb:
 		return convert.SrgbToLchD50(c.c1, c.c2, c.c3)
@@ -1539,13 +2708,76 @@ func (c *Color) lchD50() (float64, float64, float64) {
 	}
 }
 
-// LabD65 returns the color components in the [space.LabD65] color space.
-func (c Color) LabD65() (l, a, b float64) {
-	return c.labD65()
+func (c Color) lchD50Value() (float64, float64, float64) {
+	switch c.space {
+	case space.Srgb:
+		return convert.SrgbToLchD50(c.c1, c.c2, c.c3)
+	case space.LinearSrgb:
+		return convert.LinearSrgbToLchD50(c.c1, c.c2, c.c3)
+	case space.DisplayP3:
+		return convert.DisplayP3ToLchD50(c.c1, c.c2, c.c3)
+	case space.LinearDisplayP3:
+		return convert.LinearDisplayP3ToLchD50(c.c1, c.c2, c.c3)
+	case space.A98:
+		return convert.A98ToLchD50(c.c1, c.c2, c.c3)
+	case space.LinearA98:
+		return convert.LinearA98ToLchD50(c.c1, c.c2, c.c3)
+	case space.ProPhoto:
+		return convert.ProPhotoToLchD50(c.c1, c.c2, c.c3)
+	case space.LinearProPhoto:
+		return convert.LinearProPhotoToLchD50(c.c1, c.c2, c.c3)
+	case space.Rec2020:
+		return convert.Rec2020ToLchD50(c.c1, c.c2, c.c3)
+	case space.Rec2020OETF:
+		return convert.Rec2020OETFToLchD50(c.c1, c.c2, c.c3)
+	case space.LinearRec2020, space.LinearRec2100:
+		return convert.LinearRec2020ToLchD50(c.c1, c.c2, c.c3)
+	case space.Rec2100PQ:
+		return convert.Rec2100PQToLchD50(c.c1, c.c2, c.c3)
+	case space.Rec2100HLG:
+		return convert.Rec2100HLGToLchD50(c.c1, c.c2, c.c3)
+	case space.XyzD50:
+		return convert.XyzD50ToLchD50(c.c1, c.c2, c.c3)
+	case space.XyzD65:
+		return convert.XyzD65ToLchD50(c.c1, c.c2, c.c3)
+	case space.XyzAbsD65:
+		return convert.XyzAbsD65ToLchD50(c.c1, c.c2, c.c3)
+	case space.XyYD50:
+		return convert.XyYD50ToLchD50(c.c1, c.c2, c.c3)
+	case space.XyYD65:
+		return convert.XyYD65ToLchD50(c.c1, c.c2, c.c3)
+	case space.LabD50:
+		return convert.LabD50ToLchD50(c.c1, c.c2, c.c3)
+	case space.LchD50:
+		return c.c1, c.c2, c.c3
+	case space.LabD65:
+		return convert.LabD65ToLchD50(c.c1, c.c2, c.c3)
+	case space.LchD65:
+		return convert.LchD65ToLchD50(c.c1, c.c2, c.c3)
+	case space.LuvD50:
+		return convert.LuvD50ToLchD50(c.c1, c.c2, c.c3)
+	case space.LchuvD50:
+		return convert.LchuvD50ToLchD50(c.c1, c.c2, c.c3)
+	case space.LuvD65:
+		return convert.LuvD65ToLchD50(c.c1, c.c2, c.c3)
+	case space.LchuvD65:
+		return convert.LchuvD65ToLchD50(c.c1, c.c2, c.c3)
+	case space.Oklab:
+		return convert.OklabToLchD50(c.c1, c.c2, c.c3)
+	case space.Oklch:
+		return convert.OklchToLchD50(c.c1, c.c2, c.c3)
+	case space.Hsl:
+		return convert.HslToLchD50(c.c1, c.c2, c.c3)
+	case space.Hsv:
+		return convert.HsvToLchD50(c.c1, c.c2, c.c3)
+	case space.Hwb:
+		return convert.HwbToLchD50(c.c1, c.c2, c.c3)
+	default:
+		return 0, 0, 0
+	}
 }
 
-// labD65 returns the color components in the [space.LabD65] color space.
-func (c *Color) labD65() (l, a, b float64) {
+func (c *Color) labD65Ptr() (l, a, b float64) {
 	switch c.space {
 	case space.Srgb:
 		return convert.SrgbToLabD65(c.c1, c.c2, c.c3)
@@ -1614,13 +2846,76 @@ func (c *Color) labD65() (l, a, b float64) {
 	}
 }
 
-// LchD65 returns the color components in the [space.LchD65] color space.
-func (c Color) LchD65() (float64, float64, float64) {
-	return c.lchD65()
+func (c Color) labD65Value() (l, a, b float64) {
+	switch c.space {
+	case space.Srgb:
+		return convert.SrgbToLabD65(c.c1, c.c2, c.c3)
+	case space.LinearSrgb:
+		return convert.LinearSrgbToLabD65(c.c1, c.c2, c.c3)
+	case space.DisplayP3:
+		return convert.DisplayP3ToLabD65(c.c1, c.c2, c.c3)
+	case space.LinearDisplayP3:
+		return convert.LinearDisplayP3ToLabD65(c.c1, c.c2, c.c3)
+	case space.A98:
+		return convert.A98ToLabD65(c.c1, c.c2, c.c3)
+	case space.LinearA98:
+		return convert.LinearA98ToLabD65(c.c1, c.c2, c.c3)
+	case space.ProPhoto:
+		return convert.ProPhotoToLabD65(c.c1, c.c2, c.c3)
+	case space.LinearProPhoto:
+		return convert.LinearProPhotoToLabD65(c.c1, c.c2, c.c3)
+	case space.Rec2020:
+		return convert.Rec2020ToLabD65(c.c1, c.c2, c.c3)
+	case space.Rec2020OETF:
+		return convert.Rec2020OETFToLabD65(c.c1, c.c2, c.c3)
+	case space.LinearRec2020, space.LinearRec2100:
+		return convert.LinearRec2020ToLabD65(c.c1, c.c2, c.c3)
+	case space.Rec2100PQ:
+		return convert.Rec2100PQToLabD65(c.c1, c.c2, c.c3)
+	case space.Rec2100HLG:
+		return convert.Rec2100HLGToLabD65(c.c1, c.c2, c.c3)
+	case space.XyzD50:
+		return convert.XyzD50ToLabD65(c.c1, c.c2, c.c3)
+	case space.XyzD65:
+		return convert.XyzD65ToLabD65(c.c1, c.c2, c.c3)
+	case space.XyzAbsD65:
+		return convert.XyzAbsD65ToLabD65(c.c1, c.c2, c.c3)
+	case space.XyYD50:
+		return convert.XyYD50ToLabD65(c.c1, c.c2, c.c3)
+	case space.XyYD65:
+		return convert.XyYD65ToLabD65(c.c1, c.c2, c.c3)
+	case space.LabD50:
+		return convert.LabD50ToLabD65(c.c1, c.c2, c.c3)
+	case space.LchD50:
+		return convert.LchD50ToLabD65(c.c1, c.c2, c.c3)
+	case space.LabD65:
+		return c.c1, c.c2, c.c3
+	case space.LchD65:
+		return convert.LchD65ToLabD65(c.c1, c.c2, c.c3)
+	case space.LuvD50:
+		return convert.LuvD50ToLabD65(c.c1, c.c2, c.c3)
+	case space.LchuvD50:
+		return convert.LchuvD50ToLabD65(c.c1, c.c2, c.c3)
+	case space.LuvD65:
+		return convert.LuvD65ToLabD65(c.c1, c.c2, c.c3)
+	case space.LchuvD65:
+		return convert.LchuvD65ToLabD65(c.c1, c.c2, c.c3)
+	case space.Oklab:
+		return convert.OklabToLabD65(c.c1, c.c2, c.c3)
+	case space.Oklch:
+		return convert.OklchToLabD65(c.c1, c.c2, c.c3)
+	case space.Hsl:
+		return convert.HslToLabD65(c.c1, c.c2, c.c3)
+	case space.Hsv:
+		return convert.HsvToLabD65(c.c1, c.c2, c.c3)
+	case space.Hwb:
+		return convert.HwbToLabD65(c.c1, c.c2, c.c3)
+	default:
+		return
+	}
 }
 
-// lchD65 returns the color components in the [space.LchD65] color space.
-func (c *Color) lchD65() (float64, float64, float64) {
+func (c *Color) lchD65Ptr() (float64, float64, float64) {
 	switch c.space {
 	case space.Srgb:
 		return convert.SrgbToLchD65(c.c1, c.c2, c.c3)
@@ -1689,18 +2984,76 @@ func (c *Color) lchD65() (float64, float64, float64) {
 	}
 }
 
-// LuvD50 returns the color components in the [space.LuvD50] color space.
-func (c Color) LuvD50() (l, u, v float64) {
-	return c.luvD50()
+func (c Color) lchD65Value() (float64, float64, float64) {
+	switch c.space {
+	case space.Srgb:
+		return convert.SrgbToLchD65(c.c1, c.c2, c.c3)
+	case space.LinearSrgb:
+		return convert.LinearSrgbToLchD65(c.c1, c.c2, c.c3)
+	case space.DisplayP3:
+		return convert.DisplayP3ToLchD65(c.c1, c.c2, c.c3)
+	case space.LinearDisplayP3:
+		return convert.LinearDisplayP3ToLchD65(c.c1, c.c2, c.c3)
+	case space.A98:
+		return convert.A98ToLchD65(c.c1, c.c2, c.c3)
+	case space.LinearA98:
+		return convert.LinearA98ToLchD65(c.c1, c.c2, c.c3)
+	case space.ProPhoto:
+		return convert.ProPhotoToLchD65(c.c1, c.c2, c.c3)
+	case space.LinearProPhoto:
+		return convert.LinearProPhotoToLchD65(c.c1, c.c2, c.c3)
+	case space.Rec2020:
+		return convert.Rec2020ToLchD65(c.c1, c.c2, c.c3)
+	case space.Rec2020OETF:
+		return convert.Rec2020OETFToLchD65(c.c1, c.c2, c.c3)
+	case space.LinearRec2020, space.LinearRec2100:
+		return convert.LinearRec2020ToLchD65(c.c1, c.c2, c.c3)
+	case space.Rec2100PQ:
+		return convert.Rec2100PQToLchD65(c.c1, c.c2, c.c3)
+	case space.Rec2100HLG:
+		return convert.Rec2100HLGToLchD65(c.c1, c.c2, c.c3)
+	case space.XyzD50:
+		return convert.XyzD50ToLchD65(c.c1, c.c2, c.c3)
+	case space.XyzD65:
+		return convert.XyzD65ToLchD65(c.c1, c.c2, c.c3)
+	case space.XyzAbsD65:
+		return convert.XyzAbsD65ToLchD65(c.c1, c.c2, c.c3)
+	case space.XyYD50:
+		return convert.XyYD50ToLchD65(c.c1, c.c2, c.c3)
+	case space.XyYD65:
+		return convert.XyYD65ToLchD65(c.c1, c.c2, c.c3)
+	case space.LabD50:
+		return convert.LabD50ToLchD65(c.c1, c.c2, c.c3)
+	case space.LchD50:
+		return convert.LchD50ToLchD65(c.c1, c.c2, c.c3)
+	case space.LabD65:
+		return convert.LabD65ToLchD65(c.c1, c.c2, c.c3)
+	case space.LchD65:
+		return c.c1, c.c2, c.c3
+	case space.LuvD50:
+		return convert.LuvD50ToLchD65(c.c1, c.c2, c.c3)
+	case space.LchuvD50:
+		return convert.LchuvD50ToLchD65(c.c1, c.c2, c.c3)
+	case space.LuvD65:
+		return convert.LuvD65ToLchD65(c.c1, c.c2, c.c3)
+	case space.LchuvD65:
+		return convert.LchuvD65ToLchD65(c.c1, c.c2, c.c3)
+	case space.Oklab:
+		return convert.OklabToLchD65(c.c1, c.c2, c.c3)
+	case space.Oklch:
+		return convert.OklchToLchD65(c.c1, c.c2, c.c3)
+	case space.Hsl:
+		return convert.HslToLchD65(c.c1, c.c2, c.c3)
+	case space.Hsv:
+		return convert.HsvToLchD65(c.c1, c.c2, c.c3)
+	case space.Hwb:
+		return convert.HwbToLchD65(c.c1, c.c2, c.c3)
+	default:
+		return 0, 0, 0
+	}
 }
 
-// Luv is an alias for [Color.LuvD50].
-func (c Color) Luv() (l, u, v float64) {
-	return c.luvD50()
-}
-
-// luvD50 returns the color components in the [space.LuvD50] color space.
-func (c *Color) luvD50() (l, u, v float64) {
+func (c *Color) luvD50Ptr() (l, u, v float64) {
 	switch c.space {
 	case space.Srgb:
 		return convert.SrgbToLuvD50(c.c1, c.c2, c.c3)
@@ -1769,18 +3122,76 @@ func (c *Color) luvD50() (l, u, v float64) {
 	}
 }
 
-// LchuvD50 returns the color components in the [space.LchuvD50] color space.
-func (c Color) LchuvD50() (float64, float64, float64) {
-	return c.lchuvD50()
+func (c Color) luvD50Value() (l, u, v float64) {
+	switch c.space {
+	case space.Srgb:
+		return convert.SrgbToLuvD50(c.c1, c.c2, c.c3)
+	case space.LinearSrgb:
+		return convert.LinearSrgbToLuvD50(c.c1, c.c2, c.c3)
+	case space.DisplayP3:
+		return convert.DisplayP3ToLuvD50(c.c1, c.c2, c.c3)
+	case space.LinearDisplayP3:
+		return convert.LinearDisplayP3ToLuvD50(c.c1, c.c2, c.c3)
+	case space.A98:
+		return convert.A98ToLuvD50(c.c1, c.c2, c.c3)
+	case space.LinearA98:
+		return convert.LinearA98ToLuvD50(c.c1, c.c2, c.c3)
+	case space.ProPhoto:
+		return convert.ProPhotoToLuvD50(c.c1, c.c2, c.c3)
+	case space.LinearProPhoto:
+		return convert.LinearProPhotoToLuvD50(c.c1, c.c2, c.c3)
+	case space.Rec2020:
+		return convert.Rec2020ToLuvD50(c.c1, c.c2, c.c3)
+	case space.Rec2020OETF:
+		return convert.Rec2020OETFToLuvD50(c.c1, c.c2, c.c3)
+	case space.LinearRec2020, space.LinearRec2100:
+		return convert.LinearRec2020ToLuvD50(c.c1, c.c2, c.c3)
+	case space.Rec2100PQ:
+		return convert.Rec2100PQToLuvD50(c.c1, c.c2, c.c3)
+	case space.Rec2100HLG:
+		return convert.Rec2100HLGToLuvD50(c.c1, c.c2, c.c3)
+	case space.XyzD50:
+		return convert.XyzD50ToLuvD50(c.c1, c.c2, c.c3)
+	case space.XyzD65:
+		return convert.XyzD65ToLuvD50(c.c1, c.c2, c.c3)
+	case space.XyzAbsD65:
+		return convert.XyzAbsD65ToLuvD50(c.c1, c.c2, c.c3)
+	case space.XyYD50:
+		return convert.XyYD50ToLuvD50(c.c1, c.c2, c.c3)
+	case space.XyYD65:
+		return convert.XyYD65ToLuvD50(c.c1, c.c2, c.c3)
+	case space.LabD50:
+		return convert.LabD50ToLuvD50(c.c1, c.c2, c.c3)
+	case space.LchD50:
+		return convert.LchD50ToLuvD50(c.c1, c.c2, c.c3)
+	case space.LabD65:
+		return convert.LabD65ToLuvD50(c.c1, c.c2, c.c3)
+	case space.LchD65:
+		return convert.LchD65ToLuvD50(c.c1, c.c2, c.c3)
+	case space.LuvD50:
+		return c.c1, c.c2, c.c3
+	case space.LchuvD50:
+		return convert.LchuvD50ToLuvD50(c.c1, c.c2, c.c3)
+	case space.LuvD65:
+		return convert.LuvD65ToLuvD50(c.c1, c.c2, c.c3)
+	case space.LchuvD65:
+		return convert.LchuvD65ToLuvD50(c.c1, c.c2, c.c3)
+	case space.Oklab:
+		return convert.OklabToLuvD50(c.c1, c.c2, c.c3)
+	case space.Oklch:
+		return convert.OklchToLuvD50(c.c1, c.c2, c.c3)
+	case space.Hsl:
+		return convert.HslToLuvD50(c.c1, c.c2, c.c3)
+	case space.Hsv:
+		return convert.HsvToLuvD50(c.c1, c.c2, c.c3)
+	case space.Hwb:
+		return convert.HwbToLuvD50(c.c1, c.c2, c.c3)
+	default:
+		return
+	}
 }
 
-// Lchuv is an alias for [Color.LchuvD50].
-func (c Color) Lchuv() (float64, float64, float64) {
-	return c.lchuvD50()
-}
-
-// lchuvD50 returns the color components in the [space.LchuvD50] color space.
-func (c *Color) lchuvD50() (float64, float64, float64) {
+func (c *Color) lchuvD50Ptr() (float64, float64, float64) {
 	switch c.space {
 	case space.Srgb:
 		return convert.SrgbToLchuvD50(c.c1, c.c2, c.c3)
@@ -1849,13 +3260,76 @@ func (c *Color) lchuvD50() (float64, float64, float64) {
 	}
 }
 
-// LuvD65 returns the color components in the [space.LuvD65] color space.
-func (c Color) LuvD65() (l, u, v float64) {
-	return c.luvD65()
+func (c Color) lchuvD50Value() (float64, float64, float64) {
+	switch c.space {
+	case space.Srgb:
+		return convert.SrgbToLchuvD50(c.c1, c.c2, c.c3)
+	case space.LinearSrgb:
+		return convert.LinearSrgbToLchuvD50(c.c1, c.c2, c.c3)
+	case space.DisplayP3:
+		return convert.DisplayP3ToLchuvD50(c.c1, c.c2, c.c3)
+	case space.LinearDisplayP3:
+		return convert.LinearDisplayP3ToLchuvD50(c.c1, c.c2, c.c3)
+	case space.A98:
+		return convert.A98ToLchuvD50(c.c1, c.c2, c.c3)
+	case space.LinearA98:
+		return convert.LinearA98ToLchuvD50(c.c1, c.c2, c.c3)
+	case space.ProPhoto:
+		return convert.ProPhotoToLchuvD50(c.c1, c.c2, c.c3)
+	case space.LinearProPhoto:
+		return convert.LinearProPhotoToLchuvD50(c.c1, c.c2, c.c3)
+	case space.Rec2020:
+		return convert.Rec2020ToLchuvD50(c.c1, c.c2, c.c3)
+	case space.Rec2020OETF:
+		return convert.Rec2020OETFToLchuvD50(c.c1, c.c2, c.c3)
+	case space.LinearRec2020, space.LinearRec2100:
+		return convert.LinearRec2020ToLchuvD50(c.c1, c.c2, c.c3)
+	case space.Rec2100PQ:
+		return convert.Rec2100PQToLchuvD50(c.c1, c.c2, c.c3)
+	case space.Rec2100HLG:
+		return convert.Rec2100HLGToLchuvD50(c.c1, c.c2, c.c3)
+	case space.XyzD50:
+		return convert.XyzD50ToLchuvD50(c.c1, c.c2, c.c3)
+	case space.XyzD65:
+		return convert.XyzD65ToLchuvD50(c.c1, c.c2, c.c3)
+	case space.XyzAbsD65:
+		return convert.XyzAbsD65ToLchuvD50(c.c1, c.c2, c.c3)
+	case space.XyYD50:
+		return convert.XyYD50ToLchuvD50(c.c1, c.c2, c.c3)
+	case space.XyYD65:
+		return convert.XyYD65ToLchuvD50(c.c1, c.c2, c.c3)
+	case space.LabD50:
+		return convert.LabD50ToLchuvD50(c.c1, c.c2, c.c3)
+	case space.LchD50:
+		return convert.LchD50ToLchuvD50(c.c1, c.c2, c.c3)
+	case space.LabD65:
+		return convert.LabD65ToLchuvD50(c.c1, c.c2, c.c3)
+	case space.LchD65:
+		return convert.LchD65ToLchuvD50(c.c1, c.c2, c.c3)
+	case space.LuvD50:
+		return convert.LuvD50ToLchuvD50(c.c1, c.c2, c.c3)
+	case space.LchuvD50:
+		return c.c1, c.c2, c.c3
+	case space.LuvD65:
+		return convert.LuvD65ToLchuvD50(c.c1, c.c2, c.c3)
+	case space.LchuvD65:
+		return convert.LchuvD65ToLchuvD50(c.c1, c.c2, c.c3)
+	case space.Oklab:
+		return convert.OklabToLchuvD50(c.c1, c.c2, c.c3)
+	case space.Oklch:
+		return convert.OklchToLchuvD50(c.c1, c.c2, c.c3)
+	case space.Hsl:
+		return convert.HslToLchuvD50(c.c1, c.c2, c.c3)
+	case space.Hsv:
+		return convert.HsvToLchuvD50(c.c1, c.c2, c.c3)
+	case space.Hwb:
+		return convert.HwbToLchuvD50(c.c1, c.c2, c.c3)
+	default:
+		return 0, 0, 0
+	}
 }
 
-// luvD65 returns the color components in the [space.LuvD65] color space.
-func (c *Color) luvD65() (l, u, v float64) {
+func (c *Color) luvD65Ptr() (l, u, v float64) {
 	switch c.space {
 	case space.Srgb:
 		return convert.SrgbToLuvD65(c.c1, c.c2, c.c3)
@@ -1924,13 +3398,76 @@ func (c *Color) luvD65() (l, u, v float64) {
 	}
 }
 
-// LchuvD65 returns the color components in the [space.LchuvD65] color space.
-func (c Color) LchuvD65() (float64, float64, float64) {
-	return c.lchuvD65()
+func (c Color) luvD65Value() (l, u, v float64) {
+	switch c.space {
+	case space.Srgb:
+		return convert.SrgbToLuvD65(c.c1, c.c2, c.c3)
+	case space.LinearSrgb:
+		return convert.LinearSrgbToLuvD65(c.c1, c.c2, c.c3)
+	case space.DisplayP3:
+		return convert.DisplayP3ToLuvD65(c.c1, c.c2, c.c3)
+	case space.LinearDisplayP3:
+		return convert.LinearDisplayP3ToLuvD65(c.c1, c.c2, c.c3)
+	case space.A98:
+		return convert.A98ToLuvD65(c.c1, c.c2, c.c3)
+	case space.LinearA98:
+		return convert.LinearA98ToLuvD65(c.c1, c.c2, c.c3)
+	case space.ProPhoto:
+		return convert.ProPhotoToLuvD65(c.c1, c.c2, c.c3)
+	case space.LinearProPhoto:
+		return convert.LinearProPhotoToLuvD65(c.c1, c.c2, c.c3)
+	case space.Rec2020:
+		return convert.Rec2020ToLuvD65(c.c1, c.c2, c.c3)
+	case space.Rec2020OETF:
+		return convert.Rec2020OETFToLuvD65(c.c1, c.c2, c.c3)
+	case space.LinearRec2020, space.LinearRec2100:
+		return convert.LinearRec2020ToLuvD65(c.c1, c.c2, c.c3)
+	case space.Rec2100PQ:
+		return convert.Rec2100PQToLuvD65(c.c1, c.c2, c.c3)
+	case space.Rec2100HLG:
+		return convert.Rec2100HLGToLuvD65(c.c1, c.c2, c.c3)
+	case space.XyzD50:
+		return convert.XyzD50ToLuvD65(c.c1, c.c2, c.c3)
+	case space.XyzD65:
+		return convert.XyzD65ToLuvD65(c.c1, c.c2, c.c3)
+	case space.XyzAbsD65:
+		return convert.XyzAbsD65ToLuvD65(c.c1, c.c2, c.c3)
+	case space.XyYD50:
+		return convert.XyYD50ToLuvD65(c.c1, c.c2, c.c3)
+	case space.XyYD65:
+		return convert.XyYD65ToLuvD65(c.c1, c.c2, c.c3)
+	case space.LabD50:
+		return convert.LabD50ToLuvD65(c.c1, c.c2, c.c3)
+	case space.LchD50:
+		return convert.LchD50ToLuvD65(c.c1, c.c2, c.c3)
+	case space.LabD65:
+		return convert.LabD65ToLuvD65(c.c1, c.c2, c.c3)
+	case space.LchD65:
+		return convert.LchD65ToLuvD65(c.c1, c.c2, c.c3)
+	case space.LuvD50:
+		return convert.LuvD50ToLuvD65(c.c1, c.c2, c.c3)
+	case space.LchuvD50:
+		return convert.LchuvD50ToLuvD65(c.c1, c.c2, c.c3)
+	case space.LuvD65:
+		return c.c1, c.c2, c.c3
+	case space.LchuvD65:
+		return convert.LchuvD65ToLuvD65(c.c1, c.c2, c.c3)
+	case space.Oklab:
+		return convert.OklabToLuvD65(c.c1, c.c2, c.c3)
+	case space.Oklch:
+		return convert.OklchToLuvD65(c.c1, c.c2, c.c3)
+	case space.Hsl:
+		return convert.HslToLuvD65(c.c1, c.c2, c.c3)
+	case space.Hsv:
+		return convert.HsvToLuvD65(c.c1, c.c2, c.c3)
+	case space.Hwb:
+		return convert.HwbToLuvD65(c.c1, c.c2, c.c3)
+	default:
+		return
+	}
 }
 
-// lchuvD65 returns the color components in the [space.LchuvD65] color space.
-func (c *Color) lchuvD65() (float64, float64, float64) {
+func (c *Color) lchuvD65Ptr() (float64, float64, float64) {
 	switch c.space {
 	case space.Srgb:
 		return convert.SrgbToLchuvD65(c.c1, c.c2, c.c3)
@@ -1999,13 +3536,76 @@ func (c *Color) lchuvD65() (float64, float64, float64) {
 	}
 }
 
-// Oklab returns the color components in the [space.Oklab] color space.
-func (c Color) Oklab() (l, a, b float64) {
-	return c.oklab()
+func (c Color) lchuvD65Value() (float64, float64, float64) {
+	switch c.space {
+	case space.Srgb:
+		return convert.SrgbToLchuvD65(c.c1, c.c2, c.c3)
+	case space.LinearSrgb:
+		return convert.LinearSrgbToLchuvD65(c.c1, c.c2, c.c3)
+	case space.DisplayP3:
+		return convert.DisplayP3ToLchuvD65(c.c1, c.c2, c.c3)
+	case space.LinearDisplayP3:
+		return convert.LinearDisplayP3ToLchuvD65(c.c1, c.c2, c.c3)
+	case space.A98:
+		return convert.A98ToLchuvD65(c.c1, c.c2, c.c3)
+	case space.LinearA98:
+		return convert.LinearA98ToLchuvD65(c.c1, c.c2, c.c3)
+	case space.ProPhoto:
+		return convert.ProPhotoToLchuvD65(c.c1, c.c2, c.c3)
+	case space.LinearProPhoto:
+		return convert.LinearProPhotoToLchuvD65(c.c1, c.c2, c.c3)
+	case space.Rec2020:
+		return convert.Rec2020ToLchuvD65(c.c1, c.c2, c.c3)
+	case space.Rec2020OETF:
+		return convert.Rec2020OETFToLchuvD65(c.c1, c.c2, c.c3)
+	case space.LinearRec2020, space.LinearRec2100:
+		return convert.LinearRec2020ToLchuvD65(c.c1, c.c2, c.c3)
+	case space.Rec2100PQ:
+		return convert.Rec2100PQToLchuvD65(c.c1, c.c2, c.c3)
+	case space.Rec2100HLG:
+		return convert.Rec2100HLGToLchuvD65(c.c1, c.c2, c.c3)
+	case space.XyzD50:
+		return convert.XyzD50ToLchuvD65(c.c1, c.c2, c.c3)
+	case space.XyzD65:
+		return convert.XyzD65ToLchuvD65(c.c1, c.c2, c.c3)
+	case space.XyzAbsD65:
+		return convert.XyzAbsD65ToLchuvD65(c.c1, c.c2, c.c3)
+	case space.XyYD50:
+		return convert.XyYD50ToLchuvD65(c.c1, c.c2, c.c3)
+	case space.XyYD65:
+		return convert.XyYD65ToLchuvD65(c.c1, c.c2, c.c3)
+	case space.LabD50:
+		return convert.LabD50ToLchuvD65(c.c1, c.c2, c.c3)
+	case space.LchD50:
+		return convert.LchD50ToLchuvD65(c.c1, c.c2, c.c3)
+	case space.LabD65:
+		return convert.LabD65ToLchuvD65(c.c1, c.c2, c.c3)
+	case space.LchD65:
+		return convert.LchD65ToLchuvD65(c.c1, c.c2, c.c3)
+	case space.LuvD50:
+		return convert.LuvD50ToLchuvD65(c.c1, c.c2, c.c3)
+	case space.LchuvD50:
+		return convert.LchuvD50ToLchuvD65(c.c1, c.c2, c.c3)
+	case space.LuvD65:
+		return convert.LuvD65ToLchuvD65(c.c1, c.c2, c.c3)
+	case space.LchuvD65:
+		return c.c1, c.c2, c.c3
+	case space.Oklab:
+		return convert.OklabToLchuvD65(c.c1, c.c2, c.c3)
+	case space.Oklch:
+		return convert.OklchToLchuvD65(c.c1, c.c2, c.c3)
+	case space.Hsl:
+		return convert.HslToLchuvD65(c.c1, c.c2, c.c3)
+	case space.Hsv:
+		return convert.HsvToLchuvD65(c.c1, c.c2, c.c3)
+	case space.Hwb:
+		return convert.HwbToLchuvD65(c.c1, c.c2, c.c3)
+	default:
+		return 0, 0, 0
+	}
 }
 
-// oklab returns the color components in the [space.Oklab] color space.
-func (c *Color) oklab() (l, a, b float64) {
+func (c *Color) oklabPtr() (l, a, b float64) {
 	switch c.space {
 	case space.Srgb:
 		return convert.SrgbToOklab(c.c1, c.c2, c.c3)
@@ -2074,13 +3674,76 @@ func (c *Color) oklab() (l, a, b float64) {
 	}
 }
 
-// Oklch returns the color components in the [space.Oklch] color space.
-func (c Color) Oklch() (float64, float64, float64) {
-	return c.oklch()
+func (c Color) oklabValue() (l, a, b float64) {
+	switch c.space {
+	case space.Srgb:
+		return convert.SrgbToOklab(c.c1, c.c2, c.c3)
+	case space.LinearSrgb:
+		return convert.LinearSrgbToOklab(c.c1, c.c2, c.c3)
+	case space.DisplayP3:
+		return convert.DisplayP3ToOklab(c.c1, c.c2, c.c3)
+	case space.LinearDisplayP3:
+		return convert.LinearDisplayP3ToOklab(c.c1, c.c2, c.c3)
+	case space.A98:
+		return convert.A98ToOklab(c.c1, c.c2, c.c3)
+	case space.LinearA98:
+		return convert.LinearA98ToOklab(c.c1, c.c2, c.c3)
+	case space.ProPhoto:
+		return convert.ProPhotoToOklab(c.c1, c.c2, c.c3)
+	case space.LinearProPhoto:
+		return convert.LinearProPhotoToOklab(c.c1, c.c2, c.c3)
+	case space.Rec2020:
+		return convert.Rec2020ToOklab(c.c1, c.c2, c.c3)
+	case space.Rec2020OETF:
+		return convert.Rec2020OETFToOklab(c.c1, c.c2, c.c3)
+	case space.LinearRec2020, space.LinearRec2100:
+		return convert.LinearRec2020ToOklab(c.c1, c.c2, c.c3)
+	case space.Rec2100PQ:
+		return convert.Rec2100PQToOklab(c.c1, c.c2, c.c3)
+	case space.Rec2100HLG:
+		return convert.Rec2100HLGToOklab(c.c1, c.c2, c.c3)
+	case space.XyzD50:
+		return convert.XyzD50ToOklab(c.c1, c.c2, c.c3)
+	case space.XyzD65:
+		return convert.XyzD65ToOklab(c.c1, c.c2, c.c3)
+	case space.XyzAbsD65:
+		return convert.XyzAbsD65ToOklab(c.c1, c.c2, c.c3)
+	case space.XyYD50:
+		return convert.XyYD50ToOklab(c.c1, c.c2, c.c3)
+	case space.XyYD65:
+		return convert.XyYD65ToOklab(c.c1, c.c2, c.c3)
+	case space.LabD50:
+		return convert.LabD50ToOklab(c.c1, c.c2, c.c3)
+	case space.LchD50:
+		return convert.LchD50ToOklab(c.c1, c.c2, c.c3)
+	case space.LabD65:
+		return convert.LabD65ToOklab(c.c1, c.c2, c.c3)
+	case space.LchD65:
+		return convert.LchD65ToOklab(c.c1, c.c2, c.c3)
+	case space.LuvD50:
+		return convert.LuvD50ToOklab(c.c1, c.c2, c.c3)
+	case space.LchuvD50:
+		return convert.LchuvD50ToOklab(c.c1, c.c2, c.c3)
+	case space.LuvD65:
+		return convert.LuvD65ToOklab(c.c1, c.c2, c.c3)
+	case space.LchuvD65:
+		return convert.LchuvD65ToOklab(c.c1, c.c2, c.c3)
+	case space.Oklab:
+		return c.c1, c.c2, c.c3
+	case space.Oklch:
+		return convert.OklchToOklab(c.c1, c.c2, c.c3)
+	case space.Hsl:
+		return convert.HslToOklab(c.c1, c.c2, c.c3)
+	case space.Hsv:
+		return convert.HsvToOklab(c.c1, c.c2, c.c3)
+	case space.Hwb:
+		return convert.HwbToOklab(c.c1, c.c2, c.c3)
+	default:
+		return
+	}
 }
 
-// oklch returns the color components in the [space.Oklch] color space.
-func (c *Color) oklch() (float64, float64, float64) {
+func (c *Color) oklchPtr() (float64, float64, float64) {
 	switch c.space {
 	case space.Srgb:
 		return convert.SrgbToOklch(c.c1, c.c2, c.c3)
@@ -2149,13 +3812,76 @@ func (c *Color) oklch() (float64, float64, float64) {
 	}
 }
 
-// Hsl returns the color components in the [space.Hsl] color space.
-func (c Color) Hsl() (h, s, l float64) {
-	return c.hsl()
+func (c Color) oklchValue() (float64, float64, float64) {
+	switch c.space {
+	case space.Srgb:
+		return convert.SrgbToOklch(c.c1, c.c2, c.c3)
+	case space.LinearSrgb:
+		return convert.LinearSrgbToOklch(c.c1, c.c2, c.c3)
+	case space.DisplayP3:
+		return convert.DisplayP3ToOklch(c.c1, c.c2, c.c3)
+	case space.LinearDisplayP3:
+		return convert.LinearDisplayP3ToOklch(c.c1, c.c2, c.c3)
+	case space.A98:
+		return convert.A98ToOklch(c.c1, c.c2, c.c3)
+	case space.LinearA98:
+		return convert.LinearA98ToOklch(c.c1, c.c2, c.c3)
+	case space.ProPhoto:
+		return convert.ProPhotoToOklch(c.c1, c.c2, c.c3)
+	case space.LinearProPhoto:
+		return convert.LinearProPhotoToOklch(c.c1, c.c2, c.c3)
+	case space.Rec2020:
+		return convert.Rec2020ToOklch(c.c1, c.c2, c.c3)
+	case space.Rec2020OETF:
+		return convert.Rec2020OETFToOklch(c.c1, c.c2, c.c3)
+	case space.LinearRec2020, space.LinearRec2100:
+		return convert.LinearRec2020ToOklch(c.c1, c.c2, c.c3)
+	case space.Rec2100PQ:
+		return convert.Rec2100PQToOklch(c.c1, c.c2, c.c3)
+	case space.Rec2100HLG:
+		return convert.Rec2100HLGToOklch(c.c1, c.c2, c.c3)
+	case space.XyzD50:
+		return convert.XyzD50ToOklch(c.c1, c.c2, c.c3)
+	case space.XyzD65:
+		return convert.XyzD65ToOklch(c.c1, c.c2, c.c3)
+	case space.XyzAbsD65:
+		return convert.XyzAbsD65ToOklch(c.c1, c.c2, c.c3)
+	case space.XyYD50:
+		return convert.XyYD50ToOklch(c.c1, c.c2, c.c3)
+	case space.XyYD65:
+		return convert.XyYD65ToOklch(c.c1, c.c2, c.c3)
+	case space.LabD50:
+		return convert.LabD50ToOklch(c.c1, c.c2, c.c3)
+	case space.LchD50:
+		return convert.LchD50ToOklch(c.c1, c.c2, c.c3)
+	case space.LabD65:
+		return convert.LabD65ToOklch(c.c1, c.c2, c.c3)
+	case space.LchD65:
+		return convert.LchD65ToOklch(c.c1, c.c2, c.c3)
+	case space.LuvD50:
+		return convert.LuvD50ToOklch(c.c1, c.c2, c.c3)
+	case space.LchuvD50:
+		return convert.LchuvD50ToOklch(c.c1, c.c2, c.c3)
+	case space.LuvD65:
+		return convert.LuvD65ToOklch(c.c1, c.c2, c.c3)
+	case space.LchuvD65:
+		return convert.LchuvD65ToOklch(c.c1, c.c2, c.c3)
+	case space.Oklab:
+		return convert.OklabToOklch(c.c1, c.c2, c.c3)
+	case space.Oklch:
+		return c.c1, c.c2, c.c3
+	case space.Hsl:
+		return convert.HslToOklch(c.c1, c.c2, c.c3)
+	case space.Hsv:
+		return convert.HsvToOklch(c.c1, c.c2, c.c3)
+	case space.Hwb:
+		return convert.HwbToOklch(c.c1, c.c2, c.c3)
+	default:
+		return 0, 0, 0
+	}
 }
 
-// hsl returns the color components in the [space.Hsl] color space.
-func (c *Color) hsl() (h, s, l float64) {
+func (c *Color) hslPtr() (h, s, l float64) {
 	switch c.space {
 	case space.Srgb:
 		return convert.SrgbToHsl(c.c1, c.c2, c.c3)
@@ -2224,13 +3950,76 @@ func (c *Color) hsl() (h, s, l float64) {
 	}
 }
 
-// Hsv returns the color components in the [space.Hsv] color space.
-func (c Color) Hsv() (h, s, v float64) {
-	return c.hsv()
+func (c Color) hslValue() (h, s, l float64) {
+	switch c.space {
+	case space.Srgb:
+		return convert.SrgbToHsl(c.c1, c.c2, c.c3)
+	case space.LinearSrgb:
+		return convert.LinearSrgbToHsl(c.c1, c.c2, c.c3)
+	case space.DisplayP3:
+		return convert.DisplayP3ToHsl(c.c1, c.c2, c.c3)
+	case space.LinearDisplayP3:
+		return convert.LinearDisplayP3ToHsl(c.c1, c.c2, c.c3)
+	case space.A98:
+		return convert.A98ToHsl(c.c1, c.c2, c.c3)
+	case space.LinearA98:
+		return convert.LinearA98ToHsl(c.c1, c.c2, c.c3)
+	case space.ProPhoto:
+		return convert.ProPhotoToHsl(c.c1, c.c2, c.c3)
+	case space.LinearProPhoto:
+		return convert.LinearProPhotoToHsl(c.c1, c.c2, c.c3)
+	case space.Rec2020:
+		return convert.Rec2020ToHsl(c.c1, c.c2, c.c3)
+	case space.Rec2020OETF:
+		return convert.Rec2020OETFToHsl(c.c1, c.c2, c.c3)
+	case space.LinearRec2020, space.LinearRec2100:
+		return convert.LinearRec2020ToHsl(c.c1, c.c2, c.c3)
+	case space.Rec2100PQ:
+		return convert.Rec2100PQToHsl(c.c1, c.c2, c.c3)
+	case space.Rec2100HLG:
+		return convert.Rec2100HLGToHsl(c.c1, c.c2, c.c3)
+	case space.XyzD50:
+		return convert.XyzD50ToHsl(c.c1, c.c2, c.c3)
+	case space.XyzD65:
+		return convert.XyzD65ToHsl(c.c1, c.c2, c.c3)
+	case space.XyzAbsD65:
+		return convert.XyzAbsD65ToHsl(c.c1, c.c2, c.c3)
+	case space.XyYD50:
+		return convert.XyYD50ToHsl(c.c1, c.c2, c.c3)
+	case space.XyYD65:
+		return convert.XyYD65ToHsl(c.c1, c.c2, c.c3)
+	case space.LabD50:
+		return convert.LabD50ToHsl(c.c1, c.c2, c.c3)
+	case space.LchD50:
+		return convert.LchD50ToHsl(c.c1, c.c2, c.c3)
+	case space.LabD65:
+		return convert.LabD65ToHsl(c.c1, c.c2, c.c3)
+	case space.LchD65:
+		return convert.LchD65ToHsl(c.c1, c.c2, c.c3)
+	case space.LuvD50:
+		return convert.LuvD50ToHsl(c.c1, c.c2, c.c3)
+	case space.LchuvD50:
+		return convert.LchuvD50ToHsl(c.c1, c.c2, c.c3)
+	case space.LuvD65:
+		return convert.LuvD65ToHsl(c.c1, c.c2, c.c3)
+	case space.LchuvD65:
+		return convert.LchuvD65ToHsl(c.c1, c.c2, c.c3)
+	case space.Oklab:
+		return convert.OklabToHsl(c.c1, c.c2, c.c3)
+	case space.Oklch:
+		return convert.OklchToHsl(c.c1, c.c2, c.c3)
+	case space.Hsl:
+		return c.c1, c.c2, c.c3
+	case space.Hsv:
+		return convert.HsvToHsl(c.c1, c.c2, c.c3)
+	case space.Hwb:
+		return convert.HwbToHsl(c.c1, c.c2, c.c3)
+	default:
+		return
+	}
 }
 
-// hsv returns the color components in the [space.Hsv] color space.
-func (c *Color) hsv() (h, s, v float64) {
+func (c *Color) hsvPtr() (h, s, v float64) {
 	switch c.space {
 	case space.Srgb:
 		return convert.SrgbToHsv(c.c1, c.c2, c.c3)
@@ -2299,13 +4088,145 @@ func (c *Color) hsv() (h, s, v float64) {
 	}
 }
 
-// Hwb returns the color components in the [space.Hwb] color space.
-func (c Color) Hwb() (h, w, b float64) {
-	return c.hwb()
+func (c Color) hsvValue() (h, s, v float64) {
+	switch c.space {
+	case space.Srgb:
+		return convert.SrgbToHsv(c.c1, c.c2, c.c3)
+	case space.LinearSrgb:
+		return convert.LinearSrgbToHsv(c.c1, c.c2, c.c3)
+	case space.DisplayP3:
+		return convert.DisplayP3ToHsv(c.c1, c.c2, c.c3)
+	case space.LinearDisplayP3:
+		return convert.LinearDisplayP3ToHsv(c.c1, c.c2, c.c3)
+	case space.A98:
+		return convert.A98ToHsv(c.c1, c.c2, c.c3)
+	case space.LinearA98:
+		return convert.LinearA98ToHsv(c.c1, c.c2, c.c3)
+	case space.ProPhoto:
+		return convert.ProPhotoToHsv(c.c1, c.c2, c.c3)
+	case space.LinearProPhoto:
+		return convert.LinearProPhotoToHsv(c.c1, c.c2, c.c3)
+	case space.Rec2020:
+		return convert.Rec2020ToHsv(c.c1, c.c2, c.c3)
+	case space.Rec2020OETF:
+		return convert.Rec2020OETFToHsv(c.c1, c.c2, c.c3)
+	case space.LinearRec2020, space.LinearRec2100:
+		return convert.LinearRec2020ToHsv(c.c1, c.c2, c.c3)
+	case space.Rec2100PQ:
+		return convert.Rec2100PQToHsv(c.c1, c.c2, c.c3)
+	case space.Rec2100HLG:
+		return convert.Rec2100HLGToHsv(c.c1, c.c2, c.c3)
+	case space.XyzD50:
+		return convert.XyzD50ToHsv(c.c1, c.c2, c.c3)
+	case space.XyzD65:
+		return convert.XyzD65ToHsv(c.c1, c.c2, c.c3)
+	case space.XyzAbsD65:
+		return convert.XyzAbsD65ToHsv(c.c1, c.c2, c.c3)
+	case space.XyYD50:
+		return convert.XyYD50ToHsv(c.c1, c.c2, c.c3)
+	case space.XyYD65:
+		return convert.XyYD65ToHsv(c.c1, c.c2, c.c3)
+	case space.LabD50:
+		return convert.LabD50ToHsv(c.c1, c.c2, c.c3)
+	case space.LchD50:
+		return convert.LchD50ToHsv(c.c1, c.c2, c.c3)
+	case space.LabD65:
+		return convert.LabD65ToHsv(c.c1, c.c2, c.c3)
+	case space.LchD65:
+		return convert.LchD65ToHsv(c.c1, c.c2, c.c3)
+	case space.LuvD50:
+		return convert.LuvD50ToHsv(c.c1, c.c2, c.c3)
+	case space.LchuvD50:
+		return convert.LchuvD50ToHsv(c.c1, c.c2, c.c3)
+	case space.LuvD65:
+		return convert.LuvD65ToHsv(c.c1, c.c2, c.c3)
+	case space.LchuvD65:
+		return convert.LchuvD65ToHsv(c.c1, c.c2, c.c3)
+	case space.Oklab:
+		return convert.OklabToHsv(c.c1, c.c2, c.c3)
+	case space.Oklch:
+		return convert.OklchToHsv(c.c1, c.c2, c.c3)
+	case space.Hsl:
+		return convert.HslToHsv(c.c1, c.c2, c.c3)
+	case space.Hsv:
+		return c.c1, c.c2, c.c3
+	case space.Hwb:
+		return convert.HwbToHsv(c.c1, c.c2, c.c3)
+	default:
+		return
+	}
 }
 
-// hwb returns the color components in the [space.Hwb] color space.
-func (c *Color) hwb() (h, w, b float64) {
+func (c *Color) hwbPtr() (h, w, b float64) {
+	switch c.space {
+	case space.Srgb:
+		return convert.SrgbToHwb(c.c1, c.c2, c.c3)
+	case space.LinearSrgb:
+		return convert.LinearSrgbToHwb(c.c1, c.c2, c.c3)
+	case space.DisplayP3:
+		return convert.DisplayP3ToHwb(c.c1, c.c2, c.c3)
+	case space.LinearDisplayP3:
+		return convert.LinearDisplayP3ToHwb(c.c1, c.c2, c.c3)
+	case space.A98:
+		return convert.A98ToHwb(c.c1, c.c2, c.c3)
+	case space.LinearA98:
+		return convert.LinearA98ToHwb(c.c1, c.c2, c.c3)
+	case space.ProPhoto:
+		return convert.ProPhotoToHwb(c.c1, c.c2, c.c3)
+	case space.LinearProPhoto:
+		return convert.LinearProPhotoToHwb(c.c1, c.c2, c.c3)
+	case space.Rec2020:
+		return convert.Rec2020ToHwb(c.c1, c.c2, c.c3)
+	case space.Rec2020OETF:
+		return convert.Rec2020OETFToHwb(c.c1, c.c2, c.c3)
+	case space.LinearRec2020, space.LinearRec2100:
+		return convert.LinearRec2020ToHwb(c.c1, c.c2, c.c3)
+	case space.Rec2100PQ:
+		return convert.Rec2100PQToHwb(c.c1, c.c2, c.c3)
+	case space.Rec2100HLG:
+		return convert.Rec2100HLGToHwb(c.c1, c.c2, c.c3)
+	case space.XyzD50:
+		return convert.XyzD50ToHwb(c.c1, c.c2, c.c3)
+	case space.XyzD65:
+		return convert.XyzD65ToHwb(c.c1, c.c2, c.c3)
+	case space.XyzAbsD65:
+		return convert.XyzAbsD65ToHwb(c.c1, c.c2, c.c3)
+	case space.XyYD50:
+		return convert.XyYD50ToHwb(c.c1, c.c2, c.c3)
+	case space.XyYD65:
+		return convert.XyYD65ToHwb(c.c1, c.c2, c.c3)
+	case space.LabD50:
+		return convert.LabD50ToHwb(c.c1, c.c2, c.c3)
+	case space.LchD50:
+		return convert.LchD50ToHwb(c.c1, c.c2, c.c3)
+	case space.LabD65:
+		return convert.LabD65ToHwb(c.c1, c.c2, c.c3)
+	case space.LchD65:
+		return convert.LchD65ToHwb(c.c1, c.c2, c.c3)
+	case space.LuvD50:
+		return convert.LuvD50ToHwb(c.c1, c.c2, c.c3)
+	case space.LchuvD50:
+		return convert.LchuvD50ToHwb(c.c1, c.c2, c.c3)
+	case space.LuvD65:
+		return convert.LuvD65ToHwb(c.c1, c.c2, c.c3)
+	case space.LchuvD65:
+		return convert.LchuvD65ToHwb(c.c1, c.c2, c.c3)
+	case space.Oklab:
+		return convert.OklabToHwb(c.c1, c.c2, c.c3)
+	case space.Oklch:
+		return convert.OklchToHwb(c.c1, c.c2, c.c3)
+	case space.Hsl:
+		return convert.HslToHwb(c.c1, c.c2, c.c3)
+	case space.Hsv:
+		return convert.HsvToHwb(c.c1, c.c2, c.c3)
+	case space.Hwb:
+		return c.c1, c.c2, c.c3
+	default:
+		return
+	}
+}
+
+func (c Color) hwbValue() (h, w, b float64) {
 	switch c.space {
 	case space.Srgb:
 		return convert.SrgbToHwb(c.c1, c.c2, c.c3)

@@ -29,6 +29,10 @@ func GenerateSpacePkg(ctx *Context) {
 		genSpacePkgTables(ctx, w)
 	})
 
+	emitGoFile(ctx, w, pkg.Name+"_methods", func(w *writer.GoWriter) {
+		genSpacePkgMethods(ctx, w)
+	})
+
 	emitGoFile(ctx, w, "channel", func(w *writer.GoWriter) {
 		w.Import(
 			"strconv",

@@ -6,19 +6,6 @@ import (
 	"colors.thma.dev/space"
 )
 
-// To converts the color to the destination color space.
-func (c Color) To(dst space.Space) Color {
-	c.mutTo(dst)
-	return c
-}
-
-// TryTo converts the color to destination color space
-// and reports whether the conversion succeeded.
-func (c Color) TryTo(dst space.Space) (Color, bool) {
-	ok := c.mutTo(dst)
-	return c, ok
-}
-
 // Mix is shorthand for [Mix](c, other, t).
 func (c Color) Mix(other Color, t float64) Color {
 	return Mix(c, other, t)
@@ -39,13 +26,13 @@ func (c Color) Dither(x, y int) Color {
 	case space.Srgb:
 		r, g, b = c.c1, c.c2, c.c3
 	case space.Hsl, space.Hsv, space.Hwb:
-		r, g, b = c.srgb()
+		r, g, b = c.srgbPtr()
 	case space.LinearSrgb:
 		r = convert.SrgbEncodeExp(c.c1)
 		g = convert.SrgbEncodeExp(c.c2)
 		b = convert.SrgbEncodeExp(c.c3)
 	default:
-		r, g, b = c.linearSrgb()
+		r, g, b = c.linearSrgbPtr()
 		r = convert.SrgbEncodeExp(r)
 		g = convert.SrgbEncodeExp(g)
 		b = convert.SrgbEncodeExp(b)

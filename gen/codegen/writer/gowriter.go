@@ -21,14 +21,13 @@ type GoWriter struct {
 	temp bytes.Buffer
 
 	buildTags []string
-	imports   []string
+	imports   map[string]struct{}
 
 	generatorPath string
 	module        string
 	rootMPkg      string
 
-	pkg      Pkg
-	selfPath string
+	pkg Pkg
 
 	indent    int
 	minIndent int
@@ -49,28 +48,32 @@ func (p Pkg) IsValid() bool {
 	return p.Name != "" && p.Path != ""
 }
 
+func (p Pkg) Qual(ident string) string {
+	return p.Name + "." + ident
+}
+
 func NewPkg(name, path string) Pkg {
 	return Pkg{Name: name, Path: path}
 }
 
 func NewGoWriter() *GoWriter {
-	return &GoWriter{}
+	return &GoWriter{
+		imports: make(map[string]struct{}),
+	}
 }
 
 // Qual returns ident qualified by p's package name, or ident alone when p is
 // the package being generated. It also records p as an import.
 func (w *GoWriter) Qual(p Pkg, ident string) string {
-	path := w.resolve(p.Path)
-	if path == w.selfPath {
+	if w.pkg.Path == p.Path {
 		return ident
 	}
-	w.Import(path)
-	return p.Name + "." + ident
+	w.Import(p.Path)
+	return p.Qual(ident)
 }
 
 func (w *GoWriter) SetPkg(p Pkg) {
 	w.pkg = p
-	w.selfPath = w.resolve(w.pkg.Path)
 }
 
 func (w *GoWriter) Pkg() Pkg { return w.pkg }
@@ -78,6 +81,7 @@ func (w *GoWriter) Pkg() Pkg { return w.pkg }
 // SubWriter creates a new [GoWriter] whose contents can be written to w using [GoWriter.Drain].
 func (w *GoWriter) SubWriter() *GoWriter {
 	return &GoWriter{
+		imports:   make(map[string]struct{}),
 		indent:    w.indent,
 		minIndent: w.indent,
 		pkg:       w.pkg,
@@ -85,21 +89,24 @@ func (w *GoWriter) SubWriter() *GoWriter {
 }
 
 func (w *GoWriter) Drain(sub *GoWriter) {
+	w.MergeImports(sub)
 	w.Write(sub.Bytes())
 
-	for _, pkg := range sub.imports {
+	sub.Reset()
+}
+
+func (w *GoWriter) MergeImports(sub *GoWriter) {
+	for pkg := range sub.imports {
 		w.Import(pkg)
 	}
-
-	sub.Reset()
 }
 
 // Reset resets buffer, buildTags, imports and indent
 func (w *GoWriter) Reset() {
 	w.buf.Reset()
 
+	clear(w.imports)
 	w.buildTags = w.buildTags[:0]
-	w.imports = w.imports[:0]
 	w.indent = w.minIndent
 }
 
@@ -219,7 +226,7 @@ func (w *GoWriter) buildGo() ([]byte, error) {
 		}
 	}
 
-	stdlib, others := splitImports(w.imports)
+	stdlib, others := w.splitImports()
 
 	if len(stdlib) > 0 || len(others) > 0 {
 		buf.WriteString("import (")
@@ -246,7 +253,6 @@ func (w *GoWriter) SetGeneratedBy(module, generatorPath string) {
 	w.module = module
 	w.generatorPath = generatorPath
 	w.rootMPkg = filepath.Base(w.module)
-	w.selfPath = w.resolve(w.pkg.Path)
 }
 
 func (w *GoWriter) SetGeneratedFromType(a any) {
@@ -268,7 +274,6 @@ func (w *GoWriter) SetGeneratedFromType(a any) {
 
 	w.rootMPkg = filepath.Base(w.module)
 	w.generatorPath = "." + strings.TrimPrefix(pkgPath, w.module)
-	w.selfPath = w.resolve(w.pkg.Path)
 }
 
 func (w *GoWriter) FormatSource() bool {
@@ -459,10 +464,7 @@ func (w *GoWriter) popBracket() rune {
 
 func (w *GoWriter) Import(paths ...string) {
 	for _, path := range paths {
-		path = w.resolve(path)
-		if !slices.Contains(w.imports, path) {
-			w.imports = append(w.imports, path)
-		}
+		w.imports[path] = struct{}{}
 	}
 }
 
@@ -794,4 +796,25 @@ func (w *GoWriter) TrailingBlankLines() int {
 
 func (w *GoWriter) TrailingBlankLinesN(n int) int {
 	return trailingBlankLinesN(w.Bytes(), n)
+}
+
+func (w *GoWriter) splitImports() (stdlib []string, others []string) {
+	for path := range w.imports {
+		path = strings.TrimSpace(path)
+		if path == "" {
+			continue
+		}
+
+		path = w.resolve(path)
+		if isStdlib(path) {
+			stdlib = append(stdlib, path)
+		} else {
+			others = append(others, path)
+		}
+	}
+
+	slices.Sort(stdlib)
+	slices.Sort(others)
+
+	return
 }

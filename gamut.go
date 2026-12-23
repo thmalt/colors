@@ -2,21 +2,6 @@ package colors
 
 import "colors.thma.dev/space"
 
-// Clamp clamps the color channels to the valid range of the color space.
-func (c Color) Clamp() Color {
-	return Clamp(c)
-}
-
-// InGamut reports whether the color is within the gamut of its color space.
-func (c Color) InGamut() bool {
-	return InGamut(c)
-}
-
-// InGamutSpace reports whether the color is within the gamut of the specified color space.
-func (c Color) InGamutSpace(dst space.Space) bool {
-	return InGamutSpace(c, dst)
-}
-
 // MapToGamut maps the color to the gamut of the specified color space.
 // It returns the original color if mapping fails.
 func MapToGamut(c Color, dst space.Space) Color {
@@ -45,22 +30,23 @@ func (c Color) TryMapToGamut(dst space.Space) (Color, bool) {
 func tryMapToGamutOklch(c Color, dst space.Space) (Color, bool) {
 	needConvert := c.space != dst
 
-	if !needConvert && InGamut(c) {
+	if !needConvert && c.InGamut(dst) {
 		return c, true
-	} else if d, ok := c.TryTo(dst); ok && InGamut(d) {
+	} else if d, ok := c.TryTo(dst); ok && d.InGamut(dst) {
 		return d, true
 	}
 
-	lightness, chroma, hue := c.oklch()
+	lightness, chroma, hue := c.oklchPtr()
 
 	color := OklchAlpha(lightness, 0, hue, c.alpha)
 
-	if needConvert && !color.mutTo(dst) {
+	if needConvert && !color.toPtr(dst) {
 		return c, false
 	}
 
-	if !InGamut(color) {
-		return Clamp(color), true
+	if !color.InGamut(dst) {
+		color.clampPtr()
+		return color, true
 	}
 
 	low, high := 0.0, chroma
@@ -71,11 +57,11 @@ func tryMapToGamutOklch(c Color, dst space.Space) (Color, bool) {
 		color.space = space.Oklch
 		color.c1, color.c2, color.c3 = lightness, mid, hue
 
-		if needConvert && !color.mutTo(dst) {
+		if needConvert && !color.toPtr(dst) {
 			return c, false
 		}
 
-		if InGamut(color) {
+		if color.InGamut(dst) {
 			low = mid
 		} else {
 			high = mid
@@ -85,9 +71,10 @@ func tryMapToGamutOklch(c Color, dst space.Space) (Color, bool) {
 	color.space = space.Oklch
 	color.c1, color.c2, color.c3 = lightness, low, hue
 
-	if needConvert && !color.mutTo(dst) {
+	if needConvert && !color.toPtr(dst) {
 		return c, false
 	}
 
-	return Clamp(color), true
+	color.clampPtr()
+	return color, true
 }

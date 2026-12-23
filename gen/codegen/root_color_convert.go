@@ -25,20 +25,64 @@ func newConversionStats() conversionStats {
 func (s *conversionStats) DirectCounts() int { return len(s.directFuncs) }
 func (s *conversionStats) HubCounts() int    { return len(s.hubFuncs) }
 
-func genRootPkgColorConvertMethods(ctx *Context, w *writer.GoWriter, directConversion bool) conversionStats {
+func colorConvertPrivatePtrMethodName(name string) string {
+	return toLowerCaseFirstWord(name) + "Ptr"
+}
+
+func colorConvertPrivateValueMethodName(name string) string {
+	return toLowerCaseFirstWord(name) + "Value"
+}
+
+func genRootPkgColorConvertPublicMethods(ctx *Context, w *writer.GoWriter) {
+	for _, space := range ctx.BuiltSpaces {
+		privateName := colorConvertPrivateValueMethodName(space.Name)
+
+		var retList string
+		if names := space.ChannelIdent(); !slices.Contains(names, "c") {
+			retList = joinIdentsWithType(FloatType, names...)
+		} else {
+			retList = joinRepeatN(FloatType, len(names))
+		}
+
+		w.Separate()
+		w.Comment(space.Name, " returns the color components in the [", ctx.SpacePkg.Qual(space.Name), "] color space.")
+		w.Method("c Color", space.Name)
+		w.FuncResults(retList)
+		w.FuncBody()
+		if eq := ctx.SpaceByName(space.Equivalent); eq != nil {
+			w.Return("c.", colorConvertPrivateValueMethodName(eq.Name), "()")
+		} else {
+			w.Return("c.", privateName, "()")
+		}
+		w.End()
+
+		for _, alias := range space.Aliases {
+			w.Separate()
+			w.Comment(alias, " is an alias for [Color.", space.Name, "].")
+			w.Method("c Color", alias)
+			w.FuncResults(retList)
+			w.FuncBody()
+			if eq := ctx.SpaceByName(space.Equivalent); eq != nil {
+				w.Return("c.", colorConvertPrivateValueMethodName(eq.Name), "()")
+			} else {
+				w.Return("c.", privateName, "()")
+			}
+			w.End()
+		}
+	}
+}
+
+func genRootPkgColorConvertPrivateMethods(ctx *Context, w *writer.GoWriter, directConversion bool) conversionStats {
 	stats := newConversionStats()
 	for _, space := range ctx.BuiltSpaces {
-		genRootPkgColorConvertMethod(ctx, w, space, stats, directConversion)
+		genRootPkgColorConvertPrivateMethod(ctx, w, space, stats, directConversion)
 	}
 	return stats
 }
 
-func genRootPkgColorConvertMethod(ctx *Context, w *writer.GoWriter, dst *model.Space, stats conversionStats, directConversion bool) {
+func genRootPkgColorConvertPrivateMethod(ctx *Context, w *writer.GoWriter, dst *model.Space, stats conversionStats, directConversion bool) {
 	names := dst.ChannelIdent()
 	hasNamedReturn := slices.Contains(names, "c")
-
-	lowerFnName := toLowerCaseFirstWord(dst.Name)
-	dstIdent := w.Qual(ctx.SpacePkg, dst.Name)
 
 	var retList string
 	if !hasNamedReturn {
@@ -47,51 +91,13 @@ func genRootPkgColorConvertMethod(ctx *Context, w *writer.GoWriter, dst *model.S
 		retList = joinRepeatN(FloatType, len(names))
 	}
 
-	w.Separate()
-	w.Comment(dst.Name, " returns the color components in the [", dstIdent, "] color space.")
-	w.Method("c Color", dst.Name)
-	w.FuncResults(retList)
-	w.FuncBody()
-	if eq := ctx.SpaceByName(dst.Equivalent); eq != nil {
-		w.Return("c.", toLowerCaseFirstWord(eq.Name), "()")
-	} else {
-		w.Return("c.", lowerFnName, "()")
-	}
-	w.End()
-
-	for _, alias := range dst.Aliases {
-		w.Separate()
-		w.Comment(alias, " is an alias for [Color.", dst.Name, "].")
-		w.Method("c Color", alias)
-		w.FuncResults(retList)
-		w.FuncBody()
-		if eq := ctx.SpaceByName(dst.Equivalent); eq != nil {
-			w.Return("c.", toLowerCaseFirstWord(eq.Name), "()")
-		} else {
-			w.Return("c.", lowerFnName, "()")
-		}
-		w.End()
-	}
-
-	w.Separate()
-	w.Comment(lowerFnName, " returns the color components in the [", dstIdent, "] color space.")
-	w.Method("c *Color", lowerFnName)
-	w.FuncResults(retList)
-	w.FuncBody()
-
-	if eq := ctx.SpaceByName(dst.Equivalent); eq != nil {
-		w.Return("c.", toLowerCaseFirstWord(eq.Name), "()")
-		w.End()
-		return
-	}
-
 	var args = make([]string, len(names))
 	for i := range args {
 		args[i] = "c.c" + strconv.FormatInt(int64(i+1), 10)
 	}
 
 	sub := w.SubWriter()
-
+	sub.In()
 	sub.Switch("c.space")
 
 	var cases []string
@@ -188,15 +194,41 @@ func genRootPkgColorConvertMethod(ctx *Context, w *writer.GoWriter, dst *model.S
 	}
 	sub.End()
 
-	if foundPath {
-		w.Drain(sub)
+	w.Separate()
+	w.Method("c *Color", colorConvertPrivatePtrMethodName(dst.Name))
+	w.FuncResults(retList)
+	w.FuncBody()
+	if eq := ctx.SpaceByName(dst.Equivalent); eq != nil {
+		w.Return("c.", colorConvertPrivatePtrMethodName(eq.Name), "()")
 	} else {
-		if !hasNamedReturn {
-			w.Return()
+		if foundPath {
+			w.Write(sub.Bytes())
 		} else {
-			w.Return(joinRepeatN("0", len(names)))
+			if !hasNamedReturn {
+				w.Return()
+			} else {
+				w.Return(joinRepeatN("0", len(names)))
+			}
 		}
 	}
+	w.End()
 
+	w.Separate()
+	w.Method("c Color", colorConvertPrivateValueMethodName(dst.Name))
+	w.FuncResults(retList)
+	w.FuncBody()
+	if eq := ctx.SpaceByName(dst.Equivalent); eq != nil {
+		w.Return("c.", colorConvertPrivateValueMethodName(eq.Name), "()")
+	} else {
+		if foundPath {
+			w.Write(sub.Bytes())
+		} else {
+			if !hasNamedReturn {
+				w.Return()
+			} else {
+				w.Return(joinRepeatN("0", len(names)))
+			}
+		}
+	}
 	w.End()
 }

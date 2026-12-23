@@ -19,31 +19,30 @@ func GenerateRootPkg(ctx *Context) {
 		genRootPkgColorChannel(ctx, w)
 	})
 
-	var stats conversionStats
 	emitGoFile(ctx, w, "color_convert", func(w *writer.GoWriter) {
+		genRootPkgColorConvertPublicMethods(ctx, w)
+	})
+	emitGoFile(ctx, w, "color_convert_hub", func(w *writer.GoWriter) {
 		w.AddBuildTags("!colors_full")
 
-		stats = genRootPkgColorConvertMethods(ctx, w, false)
+		stats := genRootPkgColorConvertPrivateMethods(ctx, w, false)
+		log.Printf("    unique conversions: direct=%d, hub=%d\n",
+			stats.DirectCounts(),
+			stats.HubCounts(),
+		)
 	})
-
-	log.Printf("    unique conversions: direct=%d, hub=%d\n",
-		stats.DirectCounts(),
-		stats.HubCounts(),
-	)
-
 	emitGoFile(ctx, w, "color_convert_full", func(w *writer.GoWriter) {
 		w.AddBuildTags("colors_full")
 
-		stats = genRootPkgColorConvertMethods(ctx, w, true)
+		stats := genRootPkgColorConvertPrivateMethods(ctx, w, true)
+		log.Printf("    unique conversions: direct=%d, hub=%d\n",
+			stats.DirectCounts(),
+			stats.HubCounts(),
+		)
 	})
 
-	log.Printf("    unique conversions: direct=%d, hub=%d\n",
-		stats.DirectCounts(),
-		stats.HubCounts(),
-	)
-
-	emitGoFile(ctx, w, "color_mutable", func(w *writer.GoWriter) {
-		genRootPkgColorMutTo(ctx, w)
+	emitGoFile(ctx, w, "color_to", func(w *writer.GoWriter) {
+		genRootPkgColorToPtr(ctx, w)
 	})
 
 	emitGoFile(ctx, w, "color_constructors", func(w *writer.GoWriter) {
@@ -54,13 +53,16 @@ func GenerateRootPkg(ctx *Context) {
 		genRootPkgColorStringMethod(ctx, w)
 	})
 
-	emitGoFile(ctx, w, "mixer", func(w *writer.GoWriter) {
-		genRootPkgMixerMethod(ctx, w)
+	emitGoFile(ctx, w, "color_gamut", func(w *writer.GoWriter) {
+		genRootPkgGamut(ctx, w)
 	})
 
-	emitGoFile(ctx, w, "gamut", func(w *writer.GoWriter) {
-		genRootPkgGamut(ctx, w)
+	emitGoFile(ctx, w, "color_clamp", func(w *writer.GoWriter) {
 		genRootPkgClamp(ctx, w)
+	})
+
+	emitGoFile(ctx, w, "mixer", func(w *writer.GoWriter) {
+		genRootPkgMixerMethod(ctx, w)
 	})
 
 	emitGoFile(ctx, w, "parser", func(w *writer.GoWriter) {

@@ -24,7 +24,7 @@ func (c Color) RGBA() (r, g, b, a uint32) {
 		b = uint32(clamp01(c.c3)*alpha16 + 0.5)
 		return
 	case space.Hsl, space.Hsv, space.Hwb:
-		fr, fg, fb := c.srgb()
+		fr, fg, fb := c.srgbPtr()
 		r = uint32(clamp01(fr)*alpha16 + 0.5)
 		g = uint32(clamp01(fg)*alpha16 + 0.5)
 		b = uint32(clamp01(fb)*alpha16 + 0.5)
@@ -35,7 +35,7 @@ func (c Color) RGBA() (r, g, b, a uint32) {
 		b = uint32(convert.Srgb16Encode(c.c3)) * a / maxUint16
 		return
 	default:
-		fr, fg, fb := c.linearSrgb()
+		fr, fg, fb := c.linearSrgbPtr()
 		r = uint32(convert.Srgb16Encode(fr)) * a / maxUint16
 		g = uint32(convert.Srgb16Encode(fg)) * a / maxUint16
 		b = uint32(convert.Srgb16Encode(fb)) * a / maxUint16
@@ -59,7 +59,7 @@ func (c Color) ToRGBA64() color.RGBA64 {
 		b := uint16(clamp01(c.c3)*alpha16 + 0.5)
 		return color.RGBA64{R: r, G: g, B: b, A: a}
 	case space.Hsl, space.Hsv, space.Hwb:
-		fr, fg, fb := c.srgb()
+		fr, fg, fb := c.srgbPtr()
 		r := uint16(clamp01(fr)*alpha16 + 0.5)
 		g := uint16(clamp01(fg)*alpha16 + 0.5)
 		b := uint16(clamp01(fb)*alpha16 + 0.5)
@@ -70,7 +70,7 @@ func (c Color) ToRGBA64() color.RGBA64 {
 		b := uint16(uint32(convert.Srgb16Encode(c.c3)) * uint32(a) / maxUint16)
 		return color.RGBA64{R: r, G: g, B: b, A: a}
 	default:
-		fr, fg, fb := c.linearSrgb()
+		fr, fg, fb := c.linearSrgbPtr()
 		r := uint16(uint32(convert.Srgb16Encode(fr)) * uint32(a) / maxUint16)
 		g := uint16(uint32(convert.Srgb16Encode(fg)) * uint32(a) / maxUint16)
 		b := uint16(uint32(convert.Srgb16Encode(fb)) * uint32(a) / maxUint16)
@@ -89,7 +89,7 @@ func (c Color) ToNRGBA64() color.NRGBA64 {
 		b := uint16(clamp01(c.c3)*maxUint16 + 0.5)
 		return color.NRGBA64{R: r, G: g, B: b, A: a}
 	case space.Hsl, space.Hsv, space.Hwb:
-		fr, fg, fb := c.srgb()
+		fr, fg, fb := c.srgbPtr()
 		r := uint16(clamp01(fr)*maxUint16 + 0.5)
 		g := uint16(clamp01(fg)*maxUint16 + 0.5)
 		b := uint16(clamp01(fb)*maxUint16 + 0.5)
@@ -100,7 +100,7 @@ func (c Color) ToNRGBA64() color.NRGBA64 {
 		b := convert.Srgb16Encode(c.c3)
 		return color.NRGBA64{R: r, G: g, B: b, A: a}
 	default:
-		fr, fg, fb := c.linearSrgb()
+		fr, fg, fb := c.linearSrgbPtr()
 		r := convert.Srgb16Encode(fr)
 		g := convert.Srgb16Encode(fg)
 		b := convert.Srgb16Encode(fb)
@@ -124,7 +124,7 @@ func (c Color) ToRGBA() color.RGBA {
 		b := uint8(clamp01(c.c3)*alpha8 + 0.5)
 		return color.RGBA{R: r, G: g, B: b, A: a}
 	case space.Hsl, space.Hsv, space.Hwb:
-		fr, fg, fb := c.srgb()
+		fr, fg, fb := c.srgbPtr()
 		r := uint8(clamp01(fr)*alpha8 + 0.5)
 		g := uint8(clamp01(fg)*alpha8 + 0.5)
 		b := uint8(clamp01(fb)*alpha8 + 0.5)
@@ -135,7 +135,7 @@ func (c Color) ToRGBA() color.RGBA {
 		b := uint8(uint16(convert.Srgb8Encode(c.c3)) * uint16(a) / maxUint8)
 		return color.RGBA{R: r, G: g, B: b, A: a}
 	default:
-		fr, fg, fb := c.linearSrgb()
+		fr, fg, fb := c.linearSrgbPtr()
 		r := uint8(uint16(convert.Srgb8Encode(fr)) * uint16(a) / maxUint8)
 		g := uint8(uint16(convert.Srgb8Encode(fg)) * uint16(a) / maxUint8)
 		b := uint8(uint16(convert.Srgb8Encode(fb)) * uint16(a) / maxUint8)
@@ -154,7 +154,7 @@ func (c Color) ToNRGBA() color.NRGBA {
 		b := uint8(clamp01(c.c3)*maxUint8 + 0.5)
 		return color.NRGBA{R: r, G: g, B: b, A: a}
 	case space.Hsl, space.Hsv, space.Hwb:
-		fr, fg, fb := c.srgb()
+		fr, fg, fb := c.srgbPtr()
 		r := uint8(clamp01(fr)*maxUint8 + 0.5)
 		g := uint8(clamp01(fg)*maxUint8 + 0.5)
 		b := uint8(clamp01(fb)*maxUint8 + 0.5)
@@ -165,7 +165,7 @@ func (c Color) ToNRGBA() color.NRGBA {
 		b := convert.Srgb8Encode(c.c3)
 		return color.NRGBA{R: r, G: g, B: b, A: a}
 	default:
-		fr, fg, fb := c.linearSrgb()
+		fr, fg, fb := c.linearSrgbPtr()
 		r := convert.Srgb8Encode(fr)
 		g := convert.Srgb8Encode(fg)
 		b := convert.Srgb8Encode(fb)
@@ -178,7 +178,7 @@ func (c Color) ToNRGBA() color.NRGBA {
 func FromStd[T color.Color](c T) Color {
 	switch c := any(c).(type) {
 	case Color:
-		c.mutTo(space.Srgb)
+		c.toPtr(space.Srgb)
 		return c
 	case *Color:
 		if c == nil {

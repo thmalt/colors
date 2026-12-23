@@ -61,7 +61,9 @@ func genSpacePkgSpaceInfo(ctx *Context, w *writer.GoWriter) {
 		}
 		w.End(',')
 		w.LineWritef("hueIndex: %d,\n", space.HueIndex())
-
+		if space.HasGamut {
+			w.LineWriteln("hasGamut: true,")
+		}
 		if space.UseGenericColorFunction {
 			w.LineWriteln("useColorFunction: true,")
 		}

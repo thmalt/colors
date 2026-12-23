@@ -35,6 +35,7 @@ var srgbInfo = spaceInfo{
 		},
 	},
 	hueIndex:         -1,
+	hasGamut:         true,
 	useColorFunction: true,
 }
 
@@ -71,6 +72,7 @@ var linearSrgbInfo = spaceInfo{
 		},
 	},
 	hueIndex:         -1,
+	hasGamut:         true,
 	useColorFunction: true,
 }
 
@@ -107,6 +109,7 @@ var displayP3Info = spaceInfo{
 		},
 	},
 	hueIndex:         -1,
+	hasGamut:         true,
 	useColorFunction: true,
 }
 
@@ -143,6 +146,7 @@ var linearDisplayP3Info = spaceInfo{
 		},
 	},
 	hueIndex:         -1,
+	hasGamut:         true,
 	useColorFunction: true,
 }
 
@@ -179,6 +183,7 @@ var a98Info = spaceInfo{
 		},
 	},
 	hueIndex:         -1,
+	hasGamut:         true,
 	useColorFunction: true,
 }
 
@@ -215,6 +220,7 @@ var linearA98Info = spaceInfo{
 		},
 	},
 	hueIndex:         -1,
+	hasGamut:         true,
 	useColorFunction: true,
 }
 
@@ -251,6 +257,7 @@ var proPhotoInfo = spaceInfo{
 		},
 	},
 	hueIndex:         -1,
+	hasGamut:         true,
 	useColorFunction: true,
 }
 
@@ -287,6 +294,7 @@ var linearProPhotoInfo = spaceInfo{
 		},
 	},
 	hueIndex:         -1,
+	hasGamut:         true,
 	useColorFunction: true,
 }
 
@@ -323,6 +331,7 @@ var rec2020Info = spaceInfo{
 		},
 	},
 	hueIndex:         -1,
+	hasGamut:         true,
 	useColorFunction: true,
 }
 
@@ -359,6 +368,7 @@ var rec2020OETFInfo = spaceInfo{
 		},
 	},
 	hueIndex:         -1,
+	hasGamut:         true,
 	useColorFunction: true,
 }
 
@@ -395,6 +405,7 @@ var linearRec2020Info = spaceInfo{
 		},
 	},
 	hueIndex:         -1,
+	hasGamut:         true,
 	useColorFunction: true,
 }
 
@@ -431,6 +442,7 @@ var linearRec2100Info = spaceInfo{
 		},
 	},
 	hueIndex:         -1,
+	hasGamut:         true,
 	useColorFunction: true,
 }
 
@@ -467,6 +479,7 @@ var rec2100PQInfo = spaceInfo{
 		},
 	},
 	hueIndex:         -1,
+	hasGamut:         true,
 	useColorFunction: true,
 }
 
@@ -503,6 +516,7 @@ var rec2100HLGInfo = spaceInfo{
 		},
 	},
 	hueIndex:         -1,
+	hasGamut:         true,
 	useColorFunction: true,
 }
 

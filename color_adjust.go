@@ -14,7 +14,7 @@ type Adjuster struct {
 // The color is converted to [space.Oklch] for adjustment.
 func NewAdjuster(c Color) *Adjuster {
 	original := c.space
-	c.mutTo(space.Oklch)
+	c.toPtr(space.Oklch)
 	return &Adjuster{
 		color:    c,
 		original: original,
@@ -70,7 +70,7 @@ func (a *Adjuster) Color() Color {
 // Result returns the adjusted color in its original color space.
 func (a *Adjuster) Result() Color {
 	c := a.color
-	c.mutTo(a.original)
+	c.toPtr(a.original)
 	return c
 }
 
@@ -115,9 +115,9 @@ func (a *Adjuster) Grayscale() *Adjuster {
 // The resulting lightness is clamped to [0, 1].
 func (c Color) Darken(amount float64) Color {
 	if s := c.space; s != space.Oklch {
-		c.mutTo(space.Oklch)
+		c.toPtr(space.Oklch)
 		c.c1 = clamp01(c.c1 - amount)
-		c.mutTo(s)
+		c.toPtr(s)
 		return c
 	}
 
@@ -130,9 +130,9 @@ func (c Color) Darken(amount float64) Color {
 // The resulting lightness is clamped to [0, 1].
 func (c Color) Lighten(amount float64) Color {
 	if s := c.space; s != space.Oklch {
-		c.mutTo(space.Oklch)
+		c.toPtr(space.Oklch)
 		c.c1 = clamp01(c.c1 + amount)
-		c.mutTo(s)
+		c.toPtr(s)
 		return c
 	}
 
@@ -145,9 +145,9 @@ func (c Color) Lighten(amount float64) Color {
 // The resulting chroma is clamped to [0, +Inf).
 func (c Color) Saturate(amount float64) Color {
 	if s := c.space; s != space.Oklch {
-		c.mutTo(space.Oklch)
+		c.toPtr(space.Oklch)
 		c.c2 = max(0, c.c2+amount)
-		c.mutTo(s)
+		c.toPtr(s)
 		return c
 	}
 
@@ -160,9 +160,9 @@ func (c Color) Saturate(amount float64) Color {
 // The resulting chroma is clamped to [0, +Inf).
 func (c Color) Desaturate(amount float64) Color {
 	if s := c.space; s != space.Oklch {
-		c.mutTo(space.Oklch)
+		c.toPtr(space.Oklch)
 		c.c2 = max(0, c.c2-amount)
-		c.mutTo(s)
+		c.toPtr(s)
 		return c
 	}
 
@@ -175,9 +175,9 @@ func (c Color) Desaturate(amount float64) Color {
 // The resulting hue is normalized to [0, 360).
 func (c Color) AdjustHue(amount float64) Color {
 	if s := c.space; s != space.Oklch {
-		c.mutTo(space.Oklch)
+		c.toPtr(space.Oklch)
 		c.c3 = wrap360(c.c3 + amount)
-		c.mutTo(s)
+		c.toPtr(s)
 		return c
 	}
 
@@ -188,9 +188,9 @@ func (c Color) AdjustHue(amount float64) Color {
 // Grayscale returns a copy of the color with its chroma in [space.Oklch] set to 0.
 func (c Color) Grayscale() Color {
 	if s := c.space; s != space.Oklch {
-		c.mutTo(space.Oklch)
+		c.toPtr(space.Oklch)
 		c.c2 = 0
-		c.mutTo(s)
+		c.toPtr(s)
 		return c
 	}
 

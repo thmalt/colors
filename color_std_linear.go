@@ -12,7 +12,7 @@ import (
 func FromStdToLinear[T color.Color](c T) Color {
 	switch c := any(c).(type) {
 	case Color:
-		c.mutTo(space.LinearSrgb)
+		c.toPtr(space.LinearSrgb)
 		return c
 	case *Color:
 		if c == nil {

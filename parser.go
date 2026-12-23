@@ -331,7 +331,7 @@ func (p *parser) parseRgb(originColor Color) (Color, error) {
 	if hasOrigin {
 		const sp = space.Srgb
 
-		originColor.mutTo(sp)
+		originColor.toPtr(sp)
 		ctx.setSpace(sp)
 		ctx.setChannel3(
 			originColor.c1*255,
@@ -444,7 +444,7 @@ func (p *parser) parseHxxLike(originColor Color, sp space.Space, chSet space.ChI
 
 	hasOrigin := originColor.IsValid()
 	if hasOrigin {
-		originColor.mutTo(sp)
+		originColor.toPtr(sp)
 		ctx.space = sp
 		ctx.chSet = chSet
 		ctx.setChannel3(
@@ -537,7 +537,7 @@ func (p *parser) parseLabLike(originColor Color, sp space.Space, lightnessRange,
 	ctx := &colorCompCtx{}
 
 	if originColor.IsValid() {
-		originColor.mutTo(sp)
+		originColor.toPtr(sp)
 		ctx.space = sp
 		ctx.chSet = space.ChIdentSetLAB
 		ctx.setChannel3(
@@ -597,7 +597,7 @@ func (p *parser) parseLchLike(originColor Color, sp space.Space, lightnessRange,
 	ctx := &colorCompCtx{}
 
 	if originColor.IsValid() {
-		originColor.mutTo(sp)
+		originColor.toPtr(sp)
 		ctx.space = sp
 		ctx.chSet = space.ChIdentSetLCH
 		ctx.setChannel3(
@@ -685,7 +685,7 @@ func (p *parser) parseColorSpace01(originColor Color, sp space.Space, chSet spac
 	ctx := &colorCompCtx{}
 
 	if originColor.IsValid() {
-		originColor.mutTo(sp)
+		originColor.toPtr(sp)
 		ctx.space = sp
 		ctx.chSet = chSet
 		ctx.setChannel3(

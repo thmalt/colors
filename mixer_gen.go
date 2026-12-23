@@ -5,10 +5,10 @@ package colors
 // Mix interpolates between two colors in the mixer's color space.
 func (m Mixer) Mix(c1, c2 Color, t float64) Color {
 	if c1.space != m.space {
-		c1.mutTo(m.space)
+		c1.toPtr(m.space)
 	}
 	if c2.space != m.space {
-		c2.mutTo(m.space)
+		c2.toPtr(m.space)
 	}
 
 	switch m.channels {

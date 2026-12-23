@@ -279,20 +279,3 @@ func isStdlib(path string) bool {
 	before, _, _ := strings.Cut(path, "/")
 	return !strings.Contains(before, ".")
 }
-
-func splitImports(imports []string) (stdlib []string, others []string) {
-	for _, pkg := range imports {
-		pkg = strings.TrimSpace(pkg)
-		if pkg == "" {
-			continue
-		}
-
-		if isStdlib(pkg) {
-			stdlib = append(stdlib, pkg)
-		} else {
-			others = append(others, pkg)
-		}
-	}
-
-	return
-}

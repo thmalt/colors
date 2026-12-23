@@ -27,6 +27,7 @@ type Space struct {
 	WhitePoint string           `json:"whitePoint"`
 	Coordinate CoordinateSystem `json:"coordinate,omitempty"`
 	Channels   []Channel        `json:"channels"`
+	HasGamut   bool             `json:"hasGamut"`
 
 	UseGenericColorFunction bool `json:"useGenericColorFunction"`
 	Disable                 bool `json:"disable,omitempty"`

@@ -36,7 +36,7 @@ func convertStopColors(stops []GradientStop, dst space.Space) {
 			continue
 		}
 
-		stops[i].Color.MutTo(dst)
+		stops[i].Color.ConvertTo(dst)
 	}
 }
 

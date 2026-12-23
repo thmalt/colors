@@ -4,10 +4,8 @@ import (
 	"fmt"
 	"log"
 	"math"
-	"strconv"
 	"strings"
 
-	"colors.thma.dev/gen/codegen/data"
 	"colors.thma.dev/gen/codegen/model"
 	"colors.thma.dev/gen/codegen/writer"
 )
@@ -70,31 +68,6 @@ func genRootPkgParser(ctx *Context, w *writer.GoWriter) {
 	w.End()
 }
 
-type group struct {
-	name       string
-	names      []string
-	r, g, b, a uint8
-}
-
-func groupNamedColor(namedColors []data.NamedColor) (minLen, maxLen int, groups []*group) {
-	byColor := make(map[[4]uint8]*group)
-	minLen, maxLen = math.MaxInt, 0
-	for _, nc := range namedColors {
-		name := nc.Lower()
-		minLen, maxLen = min(minLen, len(name)), max(maxLen, len(name))
-
-		key := [4]uint8{nc.R, nc.G, nc.B, nc.A}
-		g := byColor[key]
-		if g == nil {
-			g = &group{name: nc.Name, r: nc.R, g: nc.G, b: nc.B, a: nc.A}
-			byColor[key] = g
-			groups = append(groups, g)
-		}
-		g.names = append(g.names, strconv.Quote(name))
-	}
-	return
-}
-
 func genRootPkgNamedColor(ctx *Context, w *writer.GoWriter) {
 	minLen, maxLen, groups := groupNamedColor(ctx.NamedColors)
 
@@ -109,14 +82,11 @@ func genRootPkgNamedColor(ctx *Context, w *writer.GoWriter) {
 	w.FuncParams("name string")
 	w.FuncResults("Color, bool")
 	w.FuncBody()
-
-	w.LineWriteln("const maxU8F ", FloatType, "= 255")
-
+	w.LineWriteln("const maxU8F ", FloatType, " = ", math.MaxUint8)
 	w.Separate()
 	w.If("len(name) < minNamedColorLength || len(name) > maxNamedColorLength")
 	w.Return("Color{}, false")
 	w.End()
-
 	w.Separate()
 	w.LineWriteln("var buf [maxNamedColorLength]byte")
 	w.LineWriteln("n := copy(buf[:], name)")
@@ -124,12 +94,12 @@ func genRootPkgNamedColor(ctx *Context, w *writer.GoWriter) {
 	w.Separate()
 	w.Switch("string(buf[:n])")
 	for _, g := range groups {
-		w.Case(strings.Join(g.names, ", "))
+		w.Case(strings.Join(g.colorNames, ", "))
 		w.Begin("return Color")
-		w.LineWrite("space: ", w.Qual(ctx.SpacePkg, "Srgb"), ',')
-		w.LineWritef("c1: %s,", fmtU8F(g.r))
-		w.LineWritef("c2: %s,", fmtU8F(g.g))
-		w.LineWritef("c3: %s,", fmtU8F(g.b))
+		w.LineWritef("space: %s,", w.Qual(ctx.SpacePkg, "Srgb"))
+		w.LineWritef("c1:    %s,", fmtU8F(g.r))
+		w.LineWritef("c2:    %s,", fmtU8F(g.g))
+		w.LineWritef("c3:    %s,", fmtU8F(g.b))
 		w.LineWritef("alpha: %s,", fmtU8F(g.a))
 		w.End(", true")
 	}

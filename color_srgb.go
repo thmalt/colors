@@ -57,7 +57,7 @@ func (c *Color) srgb8() (r, g, b uint8) {
 		b = uint8(clamp01(c.c3)*maxUint8 + 0.5)
 		return
 	case space.Hsl, space.Hsv, space.Hwb:
-		fr, fg, fb := c.srgb()
+		fr, fg, fb := c.srgbPtr()
 		r = uint8(clamp01(fr)*maxUint8 + 0.5)
 		g = uint8(clamp01(fg)*maxUint8 + 0.5)
 		b = uint8(clamp01(fb)*maxUint8 + 0.5)
@@ -68,7 +68,7 @@ func (c *Color) srgb8() (r, g, b uint8) {
 		b = convert.Srgb8Encode(c.c3)
 		return
 	default:
-		fr, fg, fb := c.linearSrgb()
+		fr, fg, fb := c.linearSrgbPtr()
 		r = convert.Srgb8Encode(fr)
 		g = convert.Srgb8Encode(fg)
 		b = convert.Srgb8Encode(fb)
@@ -85,7 +85,7 @@ func (c *Color) srgba8() (r, g, b, a uint8) {
 		b = uint8(clamp01(c.c3)*maxUint8 + 0.5)
 		return
 	case space.Hsl, space.Hsv, space.Hwb:
-		fr, fg, fb := c.srgb()
+		fr, fg, fb := c.srgbPtr()
 		r = uint8(clamp01(fr)*maxUint8 + 0.5)
 		g = uint8(clamp01(fg)*maxUint8 + 0.5)
 		b = uint8(clamp01(fb)*maxUint8 + 0.5)
@@ -96,7 +96,7 @@ func (c *Color) srgba8() (r, g, b, a uint8) {
 		b = convert.Srgb8Encode(c.c3)
 		return
 	default:
-		fr, fg, fb := c.linearSrgb()
+		fr, fg, fb := c.linearSrgbPtr()
 		r = convert.Srgb8Encode(fr)
 		g = convert.Srgb8Encode(fg)
 		b = convert.Srgb8Encode(fb)
@@ -156,7 +156,7 @@ func (c *Color) srgb16() (r, g, b uint16) {
 		b = uint16(clamp01(c.c3)*maxUint16 + 0.5)
 		return
 	case space.Hsl, space.Hsv, space.Hwb:
-		fr, fg, fb := c.srgb()
+		fr, fg, fb := c.srgbPtr()
 		r = uint16(clamp01(fr)*maxUint16 + 0.5)
 		g = uint16(clamp01(fg)*maxUint16 + 0.5)
 		b = uint16(clamp01(fb)*maxUint16 + 0.5)
@@ -167,7 +167,7 @@ func (c *Color) srgb16() (r, g, b uint16) {
 		b = convert.Srgb16Encode(c.c3)
 		return
 	default:
-		fr, fg, fb := c.linearSrgb()
+		fr, fg, fb := c.linearSrgbPtr()
 		r = convert.Srgb16Encode(fr)
 		g = convert.Srgb16Encode(fg)
 		b = convert.Srgb16Encode(fb)
@@ -185,7 +185,7 @@ func (c *Color) srgba16() (r, g, b, a uint16) {
 		b = uint16(clamp01(c.c3)*maxUint16 + 0.5)
 		return
 	case space.Hsl, space.Hsv, space.Hwb:
-		fr, fg, fb := c.srgb()
+		fr, fg, fb := c.srgbPtr()
 		r = uint16(clamp01(fr)*maxUint16 + 0.5)
 		g = uint16(clamp01(fg)*maxUint16 + 0.5)
 		b = uint16(clamp01(fb)*maxUint16 + 0.5)
@@ -196,7 +196,7 @@ func (c *Color) srgba16() (r, g, b, a uint16) {
 		b = convert.Srgb16Encode(c.c3)
 		return
 	default:
-		fr, fg, fb := c.linearSrgb()
+		fr, fg, fb := c.linearSrgbPtr()
 		r = convert.Srgb16Encode(fr)
 		g = convert.Srgb16Encode(fg)
 		b = convert.Srgb16Encode(fb)

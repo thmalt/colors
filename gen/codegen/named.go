@@ -7,6 +7,7 @@ import (
 	"strconv"
 	"strings"
 
+	"colors.thma.dev/gen/codegen/data"
 	"colors.thma.dev/gen/codegen/writer"
 )
 
@@ -126,11 +127,35 @@ func genNamedPkgLookup(ctx *Context, w *writer.GoWriter) {
 	w.Separate()
 	w.Switch("string(buf[:n])")
 	for _, g := range groups {
-		w.Case(strings.Join(g.names, ", "))
+		w.Case(strings.Join(g.colorNames, ", "))
 		w.Return(g.name, ", true")
 	}
 	w.Default()
 	w.Return(ct, "{}, false")
 	w.End()
 	w.End()
+}
+
+type namedColorGroup struct {
+	name       string
+	colorNames []string
+	r, g, b, a uint8
+}
+
+func groupNamedColor(namedColors []data.NamedColor) (minLen, maxLen int, groups []*namedColorGroup) {
+	byColor := make(map[[4]uint8]*namedColorGroup)
+	minLen, maxLen = math.MaxInt, 0
+	for _, nc := range namedColors {
+		lowerName := nc.Lower()
+		minLen, maxLen = min(minLen, len(lowerName)), max(maxLen, len(lowerName))
+		key := [4]uint8{nc.R, nc.G, nc.B, nc.A}
+		g := byColor[key]
+		if g == nil {
+			g = &namedColorGroup{name: nc.Name, r: nc.R, g: nc.G, b: nc.B, a: nc.A}
+			byColor[key] = g
+			groups = append(groups, g)
+		}
+		g.colorNames = append(g.colorNames, strconv.Quote(lowerName))
+	}
+	return
 }

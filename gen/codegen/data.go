@@ -115,6 +115,7 @@ var (
 			CssName:     "srgb",
 			WhitePoint:  "D65",
 			Channels:    rgbChannels,
+			HasGamut:    true,
 
 			UseGenericColorFunction: true,
 		},
@@ -127,6 +128,7 @@ var (
 			WhitePoint:  "D65",
 			Channels:    rgbChannels,
 			SnakeName:   "srgb_linear",
+			HasGamut:    true,
 
 			UseGenericColorFunction: true,
 		},
@@ -138,6 +140,7 @@ var (
 			CssName:     "display-p3",
 			WhitePoint:  "D65",
 			Channels:    rgbChannels,
+			HasGamut:    true,
 
 			UseGenericColorFunction: true,
 		},
@@ -150,6 +153,7 @@ var (
 			WhitePoint:  "D65",
 			Channels:    rgbChannels,
 			SnakeName:   "display_p3_linear",
+			HasGamut:    true,
 
 			UseGenericColorFunction: true,
 		},
@@ -161,6 +165,7 @@ var (
 			CssName:     "a98-rgb",
 			WhitePoint:  "D65",
 			Channels:    rgbChannels,
+			HasGamut:    true,
 
 			UseGenericColorFunction: true,
 		},
@@ -173,6 +178,7 @@ var (
 			WhitePoint:  "D65",
 			Channels:    rgbChannels,
 			SnakeName:   "a98_linear",
+			HasGamut:    true,
 
 			UseGenericColorFunction: true,
 		},
@@ -185,6 +191,7 @@ var (
 			WhitePoint:  "D50",
 			Channels:    rgbChannels,
 			SnakeName:   "prophoto",
+			HasGamut:    true,
 
 			UseGenericColorFunction: true,
 		},
@@ -197,6 +204,7 @@ var (
 			WhitePoint:  "D50",
 			Channels:    rgbChannels,
 			SnakeName:   "prophoto_linear",
+			HasGamut:    true,
 
 			UseGenericColorFunction: true,
 		},
@@ -208,6 +216,7 @@ var (
 			CssName:     "rec2020",
 			WhitePoint:  "D65",
 			Channels:    rgbChannels,
+			HasGamut:    true,
 
 			UseGenericColorFunction: true,
 		},
@@ -220,6 +229,7 @@ var (
 			WhitePoint:  "D65",
 			Channels:    rgbChannels,
 			SnakeName:   "rec2020_oetf",
+			HasGamut:    true,
 
 			UseGenericColorFunction: true,
 		},
@@ -232,6 +242,7 @@ var (
 			WhitePoint:  "D65",
 			Channels:    rgbChannels,
 			SnakeName:   "rec2020_linear",
+			HasGamut:    true,
 
 			UseGenericColorFunction: true,
 		},
@@ -245,6 +256,7 @@ var (
 			WhitePoint:  "D65",
 			Channels:    rgbChannels,
 			SnakeName:   "rec2100_linear",
+			HasGamut:    true,
 
 			UseGenericColorFunction: true,
 		},
@@ -257,6 +269,7 @@ var (
 			WhitePoint:  "D65",
 			Channels:    rgbChannels,
 			SnakeName:   "rec2100_pq",
+			HasGamut:    true,
 
 			UseGenericColorFunction: true,
 		},
@@ -269,6 +282,7 @@ var (
 			WhitePoint:  "D65",
 			Channels:    rgbChannels,
 			SnakeName:   "rec2100_hlg",
+			HasGamut:    true,
 
 			UseGenericColorFunction: true,
 		},

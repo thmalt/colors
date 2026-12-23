@@ -137,12 +137,12 @@ func Rgba(r, g, b, a float64) Color {
 
 // Rgb returns the sRGB components scaled by 255.
 func (c Color) Rgb() (r, g, b float64) {
-	r, g, b = c.srgb()
+	r, g, b = c.srgbPtr()
 	return r * maxUint8, g * maxUint8, b * maxUint8
 }
 
 // Rgba returns the sRGB components scaled by 255 and alpha in [0, 1].
 func (c Color) Rgba() (r, g, b, a float64) {
-	r, g, b = c.srgb()
+	r, g, b = c.srgbPtr()
 	return r * maxUint8, g * maxUint8, b * maxUint8, c.alpha
 }
