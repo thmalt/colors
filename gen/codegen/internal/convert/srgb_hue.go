@@ -6,6 +6,8 @@ import "math"
 //
 //	sRGB
 //	-> HSL
+//
+//	r, g, b: [0, 1]
 func SrgbToHsl(r, g, b float64) (h, s, l float64) {
 	hi := max(r, g, b)
 	lo := min(r, g, b)
@@ -35,6 +37,8 @@ func SrgbToHsl(r, g, b float64) (h, s, l float64) {
 //
 //	sRGB
 //	-> HSV
+//
+//	r, g, b: [0, 1]
 func SrgbToHsv(r, g, b float64) (h, s, v float64) {
 	max := max(r, g, b)
 	min := min(r, g, b)
@@ -51,6 +55,8 @@ func SrgbToHsv(r, g, b float64) (h, s, v float64) {
 //
 //	sRGB
 //	-> HWB
+//
+//	r, g, b: [0, 1]
 func SrgbToHwb(r, g, b float64) (float64, float64, float64) {
 	max := max(r, g, b)
 	min := min(r, g, b)

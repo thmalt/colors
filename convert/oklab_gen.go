@@ -8,6 +8,9 @@ package convert
 //	-> CIE XYZ D65
 //	-> Linear sRGB
 //	-> sRGB
+//
+//	l: [0, 1]
+//	a, b: [-0.4, 0.4] (typical)
 func OklabToSrgb(l, a, b float64) (float64, float64, float64) {
 	f1 := l + 0.3963377773761749*a + 0.21580375730991364*b
 	f2 := l - 0.10556134581565854*a - 0.06385417282581334*b
@@ -29,6 +32,9 @@ func OklabToSrgb(l, a, b float64) (float64, float64, float64) {
 //	Oklab
 //	-> CIE XYZ D65
 //	-> Linear sRGB
+//
+//	l: [0, 1]
+//	a, b: [-0.4, 0.4] (typical)
 func OklabToLinearSrgb(l, a, b float64) (float64, float64, float64) {
 	f1 := l + 0.3963377773761749*a + 0.21580375730991364*b
 	f2 := l - 0.10556134581565854*a - 0.06385417282581334*b
@@ -51,6 +57,9 @@ func OklabToLinearSrgb(l, a, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> Linear Display P3
 //	-> Display P3
+//
+//	l: [0, 1]
+//	a, b: [-0.4, 0.4] (typical)
 func OklabToDisplayP3(l, a, b float64) (float64, float64, float64) {
 	f1 := l + 0.3963377773761749*a + 0.21580375730991364*b
 	f2 := l - 0.10556134581565854*a - 0.06385417282581334*b
@@ -72,6 +81,9 @@ func OklabToDisplayP3(l, a, b float64) (float64, float64, float64) {
 //	Oklab
 //	-> CIE XYZ D65
 //	-> Linear Display P3
+//
+//	l: [0, 1]
+//	a, b: [-0.4, 0.4] (typical)
 func OklabToLinearDisplayP3(l, a, b float64) (float64, float64, float64) {
 	f1 := l + 0.3963377773761749*a + 0.21580375730991364*b
 	f2 := l - 0.10556134581565854*a - 0.06385417282581334*b
@@ -94,6 +106,9 @@ func OklabToLinearDisplayP3(l, a, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> Linear Adobe RGB (1998)
 //	-> Adobe RGB (1998)
+//
+//	l: [0, 1]
+//	a, b: [-0.4, 0.4] (typical)
 func OklabToA98(l, a, b float64) (float64, float64, float64) {
 	f1 := l + 0.3963377773761749*a + 0.21580375730991364*b
 	f2 := l - 0.10556134581565854*a - 0.06385417282581334*b
@@ -115,6 +130,9 @@ func OklabToA98(l, a, b float64) (float64, float64, float64) {
 //	Oklab
 //	-> CIE XYZ D65
 //	-> Linear Adobe RGB (1998)
+//
+//	l: [0, 1]
+//	a, b: [-0.4, 0.4] (typical)
 func OklabToLinearA98(l, a, b float64) (float64, float64, float64) {
 	f1 := l + 0.3963377773761749*a + 0.21580375730991364*b
 	f2 := l - 0.10556134581565854*a - 0.06385417282581334*b
@@ -138,6 +156,9 @@ func OklabToLinearA98(l, a, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D50
 //	-> Linear ProPhoto
 //	-> ProPhoto
+//
+//	l: [0, 1]
+//	a, b: [-0.4, 0.4] (typical)
 func OklabToProPhoto(l, a, b float64) (float64, float64, float64) {
 	f1 := l + 0.3963377773761749*a + 0.21580375730991364*b
 	f2 := l - 0.10556134581565854*a - 0.06385417282581334*b
@@ -160,6 +181,9 @@ func OklabToProPhoto(l, a, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
 //	-> Linear ProPhoto
+//
+//	l: [0, 1]
+//	a, b: [-0.4, 0.4] (typical)
 func OklabToLinearProPhoto(l, a, b float64) (float64, float64, float64) {
 	f1 := l + 0.3963377773761749*a + 0.21580375730991364*b
 	f2 := l - 0.10556134581565854*a - 0.06385417282581334*b
@@ -182,6 +206,9 @@ func OklabToLinearProPhoto(l, a, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> Linear Rec. 2020
 //	-> Rec. 2020
+//
+//	l: [0, 1]
+//	a, b: [-0.4, 0.4] (typical)
 func OklabToRec2020(l, a, b float64) (float64, float64, float64) {
 	f1 := l + 0.3963377773761749*a + 0.21580375730991364*b
 	f2 := l - 0.10556134581565854*a - 0.06385417282581334*b
@@ -204,6 +231,9 @@ func OklabToRec2020(l, a, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> Linear Rec. 2020
 //	-> Rec. 2020 Scene Referred
+//
+//	l: [0, 1]
+//	a, b: [-0.4, 0.4] (typical)
 func OklabToRec2020OETF(l, a, b float64) (float64, float64, float64) {
 	f1 := l + 0.3963377773761749*a + 0.21580375730991364*b
 	f2 := l - 0.10556134581565854*a - 0.06385417282581334*b
@@ -225,6 +255,9 @@ func OklabToRec2020OETF(l, a, b float64) (float64, float64, float64) {
 //	Oklab
 //	-> CIE XYZ D65
 //	-> Linear Rec. 2020
+//
+//	l: [0, 1]
+//	a, b: [-0.4, 0.4] (typical)
 func OklabToLinearRec2020(l, a, b float64) (float64, float64, float64) {
 	f1 := l + 0.3963377773761749*a + 0.21580375730991364*b
 	f2 := l - 0.10556134581565854*a - 0.06385417282581334*b
@@ -241,25 +274,29 @@ func OklabToLinearRec2020(l, a, b float64) (float64, float64, float64) {
 	return r, g, b
 }
 
-// Calls [OklabToLinearRec2020]
+// Equivalent to [OklabToLinearRec2020]
 //
-// Conversion path (3 steps):
+// Conversion path (2 steps):
 //
 //	Oklab
 //	-> CIE XYZ D65
-//	-> Linear Rec. 2020
 //	-> Linear Rec. 2100
+//
+//	l: [0, 1]
+//	a, b: [-0.4, 0.4] (typical)
 func OklabToLinearRec2100(l, a, b float64) (float64, float64, float64) {
 	return OklabToLinearRec2020(l, a, b)
 }
 
-// Conversion path (4 steps):
+// Conversion path (3 steps):
 //
 //	Oklab
 //	-> CIE XYZ D65
-//	-> Linear Rec. 2020
 //	-> Linear Rec. 2100
 //	-> Rec. 2100 PQ
+//
+//	l: [0, 1]
+//	a, b: [-0.4, 0.4] (typical)
 func OklabToRec2100PQ(l, a, b float64) (float64, float64, float64) {
 	f1 := l + 0.3963377773761749*a + 0.21580375730991364*b
 	f2 := l - 0.10556134581565854*a - 0.06385417282581334*b
@@ -276,13 +313,15 @@ func OklabToRec2100PQ(l, a, b float64) (float64, float64, float64) {
 	return Rec2100PQEncode(r), Rec2100PQEncode(g), Rec2100PQEncode(b)
 }
 
-// Conversion path (4 steps):
+// Conversion path (3 steps):
 //
 //	Oklab
 //	-> CIE XYZ D65
-//	-> Linear Rec. 2020
 //	-> Linear Rec. 2100
 //	-> Rec. 2100 HLG
+//
+//	l: [0, 1]
+//	a, b: [-0.4, 0.4] (typical)
 func OklabToRec2100HLG(l, a, b float64) (float64, float64, float64) {
 	f1 := l + 0.3963377773761749*a + 0.21580375730991364*b
 	f2 := l - 0.10556134581565854*a - 0.06385417282581334*b
@@ -304,6 +343,9 @@ func OklabToRec2100HLG(l, a, b float64) (float64, float64, float64) {
 //	Oklab
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
+//
+//	l: [0, 1]
+//	a, b: [-0.4, 0.4] (typical)
 func OklabToXyzD50(l, a, b float64) (x, y, z float64) {
 	f1 := l + 0.3963377773761749*a + 0.21580375730991364*b
 	f2 := l - 0.10556134581565854*a - 0.06385417282581334*b
@@ -324,6 +366,9 @@ func OklabToXyzD50(l, a, b float64) (x, y, z float64) {
 //
 //	Oklab
 //	-> CIE XYZ D65
+//
+//	l: [0, 1]
+//	a, b: [-0.4, 0.4] (typical)
 func OklabToXyzD65(l, a, b float64) (x, y, z float64) {
 	f1 := l + 0.3963377773761749*a + 0.21580375730991364*b
 	f2 := l - 0.10556134581565854*a - 0.06385417282581334*b
@@ -340,11 +385,22 @@ func OklabToXyzD65(l, a, b float64) (x, y, z float64) {
 	return
 }
 
+// OklabToXyz is an alias for [OklabToXyzD65].
+//
+//	l: [0, 1]
+//	a, b: [-0.4, 0.4] (typical)
+func OklabToXyz(l, a, b float64) (x, y, z float64) {
+	return OklabToXyzD65(l, a, b)
+}
+
 // Conversion path (2 steps):
 //
 //	Oklab
 //	-> CIE XYZ D65
 //	-> Absolute XYZ D65
+//
+//	l: [0, 1]
+//	a, b: [-0.4, 0.4] (typical)
 func OklabToXyzAbsD65(l, a, b float64) (x, y, z float64) {
 	f1 := l + 0.3963377773761749*a + 0.21580375730991364*b
 	f2 := l - 0.10556134581565854*a - 0.06385417282581334*b
@@ -367,6 +423,9 @@ func OklabToXyzAbsD65(l, a, b float64) (x, y, z float64) {
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
 //	-> CIE xyY
+//
+//	l: [0, 1]
+//	a, b: [-0.4, 0.4] (typical)
 func OklabToXyYD50(l, a, b float64) (x, y, luminance float64) {
 	f1 := l + 0.3963377773761749*a + 0.21580375730991364*b
 	f2 := l - 0.10556134581565854*a - 0.06385417282581334*b
@@ -388,6 +447,9 @@ func OklabToXyYD50(l, a, b float64) (x, y, luminance float64) {
 //	Oklab
 //	-> CIE XYZ D65
 //	-> CIE xyY
+//
+//	l: [0, 1]
+//	a, b: [-0.4, 0.4] (typical)
 func OklabToXyYD65(l, a, b float64) (x, y, luminance float64) {
 	f1 := l + 0.3963377773761749*a + 0.21580375730991364*b
 	f2 := l - 0.10556134581565854*a - 0.06385417282581334*b
@@ -404,12 +466,23 @@ func OklabToXyYD65(l, a, b float64) (x, y, luminance float64) {
 	return XyzToXyY(x, y, z)
 }
 
+// OklabToXyY is an alias for [OklabToXyYD65].
+//
+//	l: [0, 1]
+//	a, b: [-0.4, 0.4] (typical)
+func OklabToXyY(l, a, b float64) (x, y, luminance float64) {
+	return OklabToXyYD65(l, a, b)
+}
+
 // Conversion path (3 steps):
 //
 //	Oklab
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
 //	-> CIE Lab D50
+//
+//	l: [0, 1]
+//	a, b: [-0.4, 0.4] (typical)
 func OklabToLabD50(l, a, b float64) (float64, float64, float64) {
 	f1 := l + 0.3963377773761749*a + 0.21580375730991364*b
 	f2 := l - 0.10556134581565854*a - 0.06385417282581334*b
@@ -426,6 +499,14 @@ func OklabToLabD50(l, a, b float64) (float64, float64, float64) {
 	return XyzD50ToLabD50(x, y, z)
 }
 
+// OklabToLab is an alias for [OklabToLabD50].
+//
+//	l: [0, 1]
+//	a, b: [-0.4, 0.4] (typical)
+func OklabToLab(l, a, b float64) (float64, float64, float64) {
+	return OklabToLabD50(l, a, b)
+}
+
 // Conversion path (4 steps):
 //
 //	Oklab
@@ -433,6 +514,9 @@ func OklabToLabD50(l, a, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D50
 //	-> CIE Lab D50
 //	-> CIE LCh D50
+//
+//	l: [0, 1]
+//	a, b: [-0.4, 0.4] (typical)
 func OklabToLchD50(l, a, b float64) (float64, float64, float64) {
 	f1 := l + 0.3963377773761749*a + 0.21580375730991364*b
 	f2 := l - 0.10556134581565854*a - 0.06385417282581334*b
@@ -450,11 +534,22 @@ func OklabToLchD50(l, a, b float64) (float64, float64, float64) {
 	return LxyToLch(l, a, b)
 }
 
+// OklabToLch is an alias for [OklabToLchD50].
+//
+//	l: [0, 1]
+//	a, b: [-0.4, 0.4] (typical)
+func OklabToLch(l, a, b float64) (float64, float64, float64) {
+	return OklabToLchD50(l, a, b)
+}
+
 // Conversion path (2 steps):
 //
 //	Oklab
 //	-> CIE XYZ D65
 //	-> CIE Lab D65
+//
+//	l: [0, 1]
+//	a, b: [-0.4, 0.4] (typical)
 func OklabToLabD65(l, a, b float64) (float64, float64, float64) {
 	f1 := l + 0.3963377773761749*a + 0.21580375730991364*b
 	f2 := l - 0.10556134581565854*a - 0.06385417282581334*b
@@ -477,6 +572,9 @@ func OklabToLabD65(l, a, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> CIE Lab D65
 //	-> CIE LCh D65
+//
+//	l: [0, 1]
+//	a, b: [-0.4, 0.4] (typical)
 func OklabToLchD65(l, a, b float64) (float64, float64, float64) {
 	f1 := l + 0.3963377773761749*a + 0.21580375730991364*b
 	f2 := l - 0.10556134581565854*a - 0.06385417282581334*b
@@ -500,6 +598,9 @@ func OklabToLchD65(l, a, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
 //	-> CIE Luv D50
+//
+//	l: [0, 1]
+//	a, b: [-0.4, 0.4] (typical)
 func OklabToLuvD50(l, a, b float64) (float64, float64, float64) {
 	f1 := l + 0.3963377773761749*a + 0.21580375730991364*b
 	f2 := l - 0.10556134581565854*a - 0.06385417282581334*b
@@ -516,6 +617,14 @@ func OklabToLuvD50(l, a, b float64) (float64, float64, float64) {
 	return XyzD50ToLuvD50(x, y, z)
 }
 
+// OklabToLuv is an alias for [OklabToLuvD50].
+//
+//	l: [0, 1]
+//	a, b: [-0.4, 0.4] (typical)
+func OklabToLuv(l, a, b float64) (float64, float64, float64) {
+	return OklabToLuvD50(l, a, b)
+}
+
 // Conversion path (4 steps):
 //
 //	Oklab
@@ -523,6 +632,9 @@ func OklabToLuvD50(l, a, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D50
 //	-> CIE Luv D50
 //	-> CIE LChuv D50
+//
+//	l: [0, 1]
+//	a, b: [-0.4, 0.4] (typical)
 func OklabToLchuvD50(l, a, b float64) (float64, float64, float64) {
 	f1 := l + 0.3963377773761749*a + 0.21580375730991364*b
 	f2 := l - 0.10556134581565854*a - 0.06385417282581334*b
@@ -540,11 +652,22 @@ func OklabToLchuvD50(l, a, b float64) (float64, float64, float64) {
 	return LxyToLch(l, u, v)
 }
 
+// OklabToLchuv is an alias for [OklabToLchuvD50].
+//
+//	l: [0, 1]
+//	a, b: [-0.4, 0.4] (typical)
+func OklabToLchuv(l, a, b float64) (float64, float64, float64) {
+	return OklabToLchuvD50(l, a, b)
+}
+
 // Conversion path (2 steps):
 //
 //	Oklab
 //	-> CIE XYZ D65
 //	-> CIE Luv D65
+//
+//	l: [0, 1]
+//	a, b: [-0.4, 0.4] (typical)
 func OklabToLuvD65(l, a, b float64) (float64, float64, float64) {
 	f1 := l + 0.3963377773761749*a + 0.21580375730991364*b
 	f2 := l - 0.10556134581565854*a - 0.06385417282581334*b
@@ -567,6 +690,9 @@ func OklabToLuvD65(l, a, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> CIE Luv D65
 //	-> CIE LChuv D65
+//
+//	l: [0, 1]
+//	a, b: [-0.4, 0.4] (typical)
 func OklabToLchuvD65(l, a, b float64) (float64, float64, float64) {
 	f1 := l + 0.3963377773761749*a + 0.21580375730991364*b
 	f2 := l - 0.10556134581565854*a - 0.06385417282581334*b
@@ -588,6 +714,9 @@ func OklabToLchuvD65(l, a, b float64) (float64, float64, float64) {
 //
 //	Oklab
 //	-> Oklch
+//
+//	l: [0, 1]
+//	a, b: [-0.4, 0.4] (typical)
 func OklabToOklch(l, a, b float64) (float64, float64, float64) {
 	return LxyToLch(l, a, b)
 }
@@ -599,6 +728,9 @@ func OklabToOklch(l, a, b float64) (float64, float64, float64) {
 //	-> Linear sRGB
 //	-> sRGB
 //	-> HSL
+//
+//	l: [0, 1]
+//	a, b: [-0.4, 0.4] (typical)
 func OklabToHsl(l, a, b float64) (float64, float64, float64) {
 	f1 := l + 0.3963377773761749*a + 0.21580375730991364*b
 	f2 := l - 0.10556134581565854*a - 0.06385417282581334*b
@@ -623,6 +755,9 @@ func OklabToHsl(l, a, b float64) (float64, float64, float64) {
 //	-> Linear sRGB
 //	-> sRGB
 //	-> HSV
+//
+//	l: [0, 1]
+//	a, b: [-0.4, 0.4] (typical)
 func OklabToHsv(l, a, b float64) (h, s, v float64) {
 	f1 := l + 0.3963377773761749*a + 0.21580375730991364*b
 	f2 := l - 0.10556134581565854*a - 0.06385417282581334*b
@@ -647,6 +782,9 @@ func OklabToHsv(l, a, b float64) (h, s, v float64) {
 //	-> Linear sRGB
 //	-> sRGB
 //	-> HWB
+//
+//	l: [0, 1]
+//	a, b: [-0.4, 0.4] (typical)
 func OklabToHwb(l, a, b float64) (float64, float64, float64) {
 	f1 := l + 0.3963377773761749*a + 0.21580375730991364*b
 	f2 := l - 0.10556134581565854*a - 0.06385417282581334*b

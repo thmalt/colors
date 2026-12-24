@@ -18,6 +18,8 @@ const (
 )
 
 // Rec2100PQDecode converts a normalized Rec. 2100 PQ component to normalized absolute luminance.
+//
+//	x: [0, 1] (typical)
 func Rec2100PQDecode(x float64) float64 {
 	const (
 		invM1    = 1 / rec2100PQM1
@@ -46,6 +48,8 @@ func Rec2100PQDecode(x float64) float64 {
 }
 
 // Rec2100PQEncode converts normalized absolute luminance to a normalized Rec. 2100 PQ component.
+//
+//	x: [0, 1] (typical)
 func Rec2100PQEncode(x float64) float64 {
 	if x == 0 {
 		return 0
@@ -74,6 +78,8 @@ const (
 )
 
 // Rec2100HLGDecode converts a Rec. 2100 HLG signal component to linear-light component.
+//
+//	x: [0, 1] (typical)
 func Rec2100HLGDecode(x float64) float64 {
 	const (
 		invA         = 1 / rec2100HLGA
@@ -96,6 +102,8 @@ func Rec2100HLGDecode(x float64) float64 {
 }
 
 // Rec2100HLGEncode converts a linear-light component to a Rec. 2100 HLG signal component.
+//
+//	x: [0, 1] (typical)
 func Rec2100HLGEncode(x float64) float64 {
 	const (
 		lowThreshold = 1 / (rec2100HLGScale * 12.0)

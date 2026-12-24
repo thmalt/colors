@@ -3,6 +3,8 @@ package convert
 import "math"
 
 // Rec2020Decode converts a Rec. 2020 component to a linear Rec. 2020 component.
+//
+//	x: [0, 1] (typical)
 func Rec2020Decode(x float64) float64 {
 	if x < 0 {
 		return -math.Pow(-x, 2.4)
@@ -11,6 +13,8 @@ func Rec2020Decode(x float64) float64 {
 }
 
 // Rec2020Encode converts a linear Rec. 2020 component to a Rec. 2020 component.
+//
+//	x: [0, 1] (typical)
 func Rec2020Encode(x float64) float64 {
 	if x < 0 {
 		return -math.Pow(-x, 1/2.4)
@@ -24,6 +28,8 @@ const (
 )
 
 // Rec2020OETFDecode converts a Rec. 2020 OETF component to a linear Rec. 2020 component.
+//
+//	x: [0, 1] (typical)
 func Rec2020OETFDecode(x float64) float64 {
 	const (
 		invGamma = 1 / 0.45
@@ -46,6 +52,8 @@ func Rec2020OETFDecode(x float64) float64 {
 }
 
 // Rec2020OETFEncode converts a linear Rec. 2020 component to a Rec. 2020 OETF component.
+//
+//	x: [0, 1] (typical)
 func Rec2020OETFEncode(x float64) float64 {
 	abs := math.Abs(x)
 

@@ -70,6 +70,8 @@ const (
 
 	// LinearRec2100
 	//
+	// It is equivalent to [LinearRec2020].
+	//
 	//	r, g, b: [0, 1]
 	LinearRec2100
 
@@ -85,16 +87,12 @@ const (
 
 	// XyzD50
 	//
-	//	x: [0, 0.9642956764295677] (typical)
-	//	y: [0, 1] (typical)
-	//	z: [0, 0.8251046025104602] (typical)
+	//	x, y, z: [0, 1] (typical)
 	XyzD50
 
 	// XyzD65
 	//
-	//	x: [0, 0.9504559270516716] (typical)
-	//	y: [0, 1] (typical)
-	//	z: [0, 1.0890577507598784] (typical)
+	//	x, y, z: [0, 1] (typical)
 	XyzD65
 
 	// XyzAbsD65
@@ -106,14 +104,12 @@ const (
 
 	// XyYD50
 	//
-	//	x, y: [0, 1]
-	//	luminance: [0, 1] (typical)
+	//	x, y, luminance: [0, 1] (typical)
 	XyYD50
 
 	// XyYD65
 	//
-	//	x, y: [0, 1]
-	//	luminance: [0, 1] (typical)
+	//	x, y, luminance: [0, 1] (typical)
 	XyYD65
 
 	// LabD50

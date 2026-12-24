@@ -13,6 +13,8 @@ import (
 //	-> CIE XYZ D65
 //	-> Linear sRGB
 //	-> sRGB
+//
+//	r, g, b: [0, 1]
 func A98ToSrgb(r, g, b float64) (float64, float64, float64) {
 	r, g, b = A98Decode(r), A98Decode(g), A98Decode(b)
 
@@ -29,6 +31,8 @@ func A98ToSrgb(r, g, b float64) (float64, float64, float64) {
 //	-> Linear Adobe RGB (1998)
 //	-> CIE XYZ D65
 //	-> Linear sRGB
+//
+//	r, g, b: [0, 1]
 func A98ToLinearSrgb(r, g, b float64) (float64, float64, float64) {
 	r, g, b = A98Decode(r), A98Decode(g), A98Decode(b)
 
@@ -45,6 +49,8 @@ func A98ToLinearSrgb(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> Linear Display P3
 //	-> Display P3
+//
+//	r, g, b: [0, 1]
 func A98ToDisplayP3(r, g, b float64) (float64, float64, float64) {
 	r, g, b = A98Decode(r), A98Decode(g), A98Decode(b)
 
@@ -61,6 +67,8 @@ func A98ToDisplayP3(r, g, b float64) (float64, float64, float64) {
 //	-> Linear Adobe RGB (1998)
 //	-> CIE XYZ D65
 //	-> Linear Display P3
+//
+//	r, g, b: [0, 1]
 func A98ToLinearDisplayP3(r, g, b float64) (float64, float64, float64) {
 	r, g, b = A98Decode(r), A98Decode(g), A98Decode(b)
 
@@ -75,6 +83,8 @@ func A98ToLinearDisplayP3(r, g, b float64) (float64, float64, float64) {
 //
 //	Adobe RGB (1998)
 //	-> Linear Adobe RGB (1998)
+//
+//	r, g, b: [0, 1]
 func A98ToLinearA98(r, g, b float64) (float64, float64, float64) {
 	return A98Decode(r), A98Decode(g), A98Decode(b)
 }
@@ -87,6 +97,8 @@ func A98ToLinearA98(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D50
 //	-> Linear ProPhoto
 //	-> ProPhoto
+//
+//	r, g, b: [0, 1]
 func A98ToProPhoto(r, g, b float64) (float64, float64, float64) {
 	r, g, b = A98Decode(r), A98Decode(g), A98Decode(b)
 
@@ -104,6 +116,8 @@ func A98ToProPhoto(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
 //	-> Linear ProPhoto
+//
+//	r, g, b: [0, 1]
 func A98ToLinearProPhoto(r, g, b float64) (float64, float64, float64) {
 	r, g, b = A98Decode(r), A98Decode(g), A98Decode(b)
 
@@ -121,6 +135,8 @@ func A98ToLinearProPhoto(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> Linear Rec. 2020
 //	-> Rec. 2020
+//
+//	r, g, b: [0, 1]
 func A98ToRec2020(r, g, b float64) (float64, float64, float64) {
 	r, g, b = A98Decode(r), A98Decode(g), A98Decode(b)
 
@@ -138,6 +154,8 @@ func A98ToRec2020(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> Linear Rec. 2020
 //	-> Rec. 2020 Scene Referred
+//
+//	r, g, b: [0, 1]
 func A98ToRec2020OETF(r, g, b float64) (float64, float64, float64) {
 	r, g, b = A98Decode(r), A98Decode(g), A98Decode(b)
 
@@ -154,7 +172,27 @@ func A98ToRec2020OETF(r, g, b float64) (float64, float64, float64) {
 //	-> Linear Adobe RGB (1998)
 //	-> CIE XYZ D65
 //	-> Linear Rec. 2020
+//
+//	r, g, b: [0, 1]
 func A98ToLinearRec2020(r, g, b float64) (float64, float64, float64) {
+	r, g, b = A98Decode(r), A98Decode(g), A98Decode(b)
+
+	f1 := 0.8773338416636568*r + 0.07749370651571999*g + 0.04517245182062312*b
+	f2 := 0.09662259146620364*r + 0.8915273202441808*g + 0.011850088289615656*b
+	f3 := 0.02292106270284832*r + 0.04303668501067944*g + 0.934042252286472*b
+
+	return f1, f2, f3
+}
+
+// Conversion path (3 steps):
+//
+//	Adobe RGB (1998)
+//	-> Linear Adobe RGB (1998)
+//	-> CIE XYZ D65
+//	-> Linear Rec. 2100
+//
+//	r, g, b: [0, 1]
+func A98ToLinearRec2100(r, g, b float64) (float64, float64, float64) {
 	r, g, b = A98Decode(r), A98Decode(g), A98Decode(b)
 
 	f1 := 0.8773338416636568*r + 0.07749370651571999*g + 0.04517245182062312*b
@@ -169,26 +207,10 @@ func A98ToLinearRec2020(r, g, b float64) (float64, float64, float64) {
 //	Adobe RGB (1998)
 //	-> Linear Adobe RGB (1998)
 //	-> CIE XYZ D65
-//	-> Linear Rec. 2020
-//	-> Linear Rec. 2100
-func A98ToLinearRec2100(r, g, b float64) (float64, float64, float64) {
-	r, g, b = A98Decode(r), A98Decode(g), A98Decode(b)
-
-	f1 := 0.8773338416636568*r + 0.07749370651571999*g + 0.04517245182062312*b
-	f2 := 0.09662259146620364*r + 0.8915273202441808*g + 0.011850088289615656*b
-	f3 := 0.02292106270284832*r + 0.04303668501067944*g + 0.934042252286472*b
-
-	return f1, f2, f3
-}
-
-// Conversion path (5 steps):
-//
-//	Adobe RGB (1998)
-//	-> Linear Adobe RGB (1998)
-//	-> CIE XYZ D65
-//	-> Linear Rec. 2020
 //	-> Linear Rec. 2100
 //	-> Rec. 2100 PQ
+//
+//	r, g, b: [0, 1]
 func A98ToRec2100PQ(r, g, b float64) (float64, float64, float64) {
 	r, g, b = A98Decode(r), A98Decode(g), A98Decode(b)
 
@@ -199,14 +221,15 @@ func A98ToRec2100PQ(r, g, b float64) (float64, float64, float64) {
 	return Rec2100PQEncode(f1), Rec2100PQEncode(f2), Rec2100PQEncode(f3)
 }
 
-// Conversion path (5 steps):
+// Conversion path (4 steps):
 //
 //	Adobe RGB (1998)
 //	-> Linear Adobe RGB (1998)
 //	-> CIE XYZ D65
-//	-> Linear Rec. 2020
 //	-> Linear Rec. 2100
 //	-> Rec. 2100 HLG
+//
+//	r, g, b: [0, 1]
 func A98ToRec2100HLG(r, g, b float64) (float64, float64, float64) {
 	r, g, b = A98Decode(r), A98Decode(g), A98Decode(b)
 
@@ -223,6 +246,8 @@ func A98ToRec2100HLG(r, g, b float64) (float64, float64, float64) {
 //	-> Linear Adobe RGB (1998)
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
+//
+//	r, g, b: [0, 1]
 func A98ToXyzD50(r, g, b float64) (x, y, z float64) {
 	r, g, b = A98Decode(r), A98Decode(g), A98Decode(b)
 
@@ -238,6 +263,8 @@ func A98ToXyzD50(r, g, b float64) (x, y, z float64) {
 //	Adobe RGB (1998)
 //	-> Linear Adobe RGB (1998)
 //	-> CIE XYZ D65
+//
+//	r, g, b: [0, 1]
 func A98ToXyzD65(r, g, b float64) (x, y, z float64) {
 	r, g, b = A98Decode(r), A98Decode(g), A98Decode(b)
 
@@ -248,12 +275,21 @@ func A98ToXyzD65(r, g, b float64) (x, y, z float64) {
 	return
 }
 
+// A98ToXyz is an alias for [A98ToXyzD65].
+//
+//	r, g, b: [0, 1]
+func A98ToXyz(r, g, b float64) (x, y, z float64) {
+	return A98ToXyzD65(r, g, b)
+}
+
 // Conversion path (3 steps):
 //
 //	Adobe RGB (1998)
 //	-> Linear Adobe RGB (1998)
 //	-> CIE XYZ D65
 //	-> Absolute XYZ D65
+//
+//	r, g, b: [0, 1]
 func A98ToXyzAbsD65(r, g, b float64) (x, y, z float64) {
 	r, g, b = A98Decode(r), A98Decode(g), A98Decode(b)
 
@@ -271,6 +307,8 @@ func A98ToXyzAbsD65(r, g, b float64) (x, y, z float64) {
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
 //	-> CIE xyY
+//
+//	r, g, b: [0, 1]
 func A98ToXyYD50(r, g, b float64) (x, y, luminance float64) {
 	r, g, b = A98Decode(r), A98Decode(g), A98Decode(b)
 
@@ -287,6 +325,8 @@ func A98ToXyYD50(r, g, b float64) (x, y, luminance float64) {
 //	-> Linear Adobe RGB (1998)
 //	-> CIE XYZ D65
 //	-> CIE xyY
+//
+//	r, g, b: [0, 1]
 func A98ToXyYD65(r, g, b float64) (x, y, luminance float64) {
 	r, g, b = A98Decode(r), A98Decode(g), A98Decode(b)
 
@@ -297,6 +337,13 @@ func A98ToXyYD65(r, g, b float64) (x, y, luminance float64) {
 	return XyzToXyY(x, y, z)
 }
 
+// A98ToXyY is an alias for [A98ToXyYD65].
+//
+//	r, g, b: [0, 1]
+func A98ToXyY(r, g, b float64) (x, y, luminance float64) {
+	return A98ToXyYD65(r, g, b)
+}
+
 // Conversion path (4 steps):
 //
 //	Adobe RGB (1998)
@@ -304,6 +351,8 @@ func A98ToXyYD65(r, g, b float64) (x, y, luminance float64) {
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
 //	-> CIE Lab D50
+//
+//	r, g, b: [0, 1]
 func A98ToLabD50(r, g, b float64) (float64, float64, float64) {
 	r, g, b = A98Decode(r), A98Decode(g), A98Decode(b)
 
@@ -314,6 +363,13 @@ func A98ToLabD50(r, g, b float64) (float64, float64, float64) {
 	return XyzD50ToLabD50(x, y, z)
 }
 
+// A98ToLab is an alias for [A98ToLabD50].
+//
+//	r, g, b: [0, 1]
+func A98ToLab(r, g, b float64) (float64, float64, float64) {
+	return A98ToLabD50(r, g, b)
+}
+
 // Conversion path (5 steps):
 //
 //	Adobe RGB (1998)
@@ -322,6 +378,8 @@ func A98ToLabD50(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D50
 //	-> CIE Lab D50
 //	-> CIE LCh D50
+//
+//	r, g, b: [0, 1]
 func A98ToLchD50(r, g, b float64) (l, c, h float64) {
 	r, g, b = A98Decode(r), A98Decode(g), A98Decode(b)
 
@@ -333,12 +391,21 @@ func A98ToLchD50(r, g, b float64) (l, c, h float64) {
 	return LxyToLch(l, a, b)
 }
 
+// A98ToLch is an alias for [A98ToLchD50].
+//
+//	r, g, b: [0, 1]
+func A98ToLch(r, g, b float64) (l, c, h float64) {
+	return A98ToLchD50(r, g, b)
+}
+
 // Conversion path (3 steps):
 //
 //	Adobe RGB (1998)
 //	-> Linear Adobe RGB (1998)
 //	-> CIE XYZ D65
 //	-> CIE Lab D65
+//
+//	r, g, b: [0, 1]
 func A98ToLabD65(r, g, b float64) (float64, float64, float64) {
 	r, g, b = A98Decode(r), A98Decode(g), A98Decode(b)
 
@@ -356,6 +423,8 @@ func A98ToLabD65(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> CIE Lab D65
 //	-> CIE LCh D65
+//
+//	r, g, b: [0, 1]
 func A98ToLchD65(r, g, b float64) (l, c, h float64) {
 	r, g, b = A98Decode(r), A98Decode(g), A98Decode(b)
 
@@ -374,6 +443,8 @@ func A98ToLchD65(r, g, b float64) (l, c, h float64) {
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
 //	-> CIE Luv D50
+//
+//	r, g, b: [0, 1]
 func A98ToLuvD50(r, g, b float64) (l, u, v float64) {
 	r, g, b = A98Decode(r), A98Decode(g), A98Decode(b)
 
@@ -384,6 +455,13 @@ func A98ToLuvD50(r, g, b float64) (l, u, v float64) {
 	return XyzD50ToLuvD50(x, y, z)
 }
 
+// A98ToLuv is an alias for [A98ToLuvD50].
+//
+//	r, g, b: [0, 1]
+func A98ToLuv(r, g, b float64) (l, u, v float64) {
+	return A98ToLuvD50(r, g, b)
+}
+
 // Conversion path (5 steps):
 //
 //	Adobe RGB (1998)
@@ -392,6 +470,8 @@ func A98ToLuvD50(r, g, b float64) (l, u, v float64) {
 //	-> CIE XYZ D50
 //	-> CIE Luv D50
 //	-> CIE LChuv D50
+//
+//	r, g, b: [0, 1]
 func A98ToLchuvD50(r, g, b float64) (l, c, h float64) {
 	r, g, b = A98Decode(r), A98Decode(g), A98Decode(b)
 
@@ -403,12 +483,21 @@ func A98ToLchuvD50(r, g, b float64) (l, c, h float64) {
 	return LxyToLch(l, u, v)
 }
 
+// A98ToLchuv is an alias for [A98ToLchuvD50].
+//
+//	r, g, b: [0, 1]
+func A98ToLchuv(r, g, b float64) (l, c, h float64) {
+	return A98ToLchuvD50(r, g, b)
+}
+
 // Conversion path (3 steps):
 //
 //	Adobe RGB (1998)
 //	-> Linear Adobe RGB (1998)
 //	-> CIE XYZ D65
 //	-> CIE Luv D65
+//
+//	r, g, b: [0, 1]
 func A98ToLuvD65(r, g, b float64) (l, u, v float64) {
 	r, g, b = A98Decode(r), A98Decode(g), A98Decode(b)
 
@@ -426,6 +515,8 @@ func A98ToLuvD65(r, g, b float64) (l, u, v float64) {
 //	-> CIE XYZ D65
 //	-> CIE Luv D65
 //	-> CIE LChuv D65
+//
+//	r, g, b: [0, 1]
 func A98ToLchuvD65(r, g, b float64) (l, c, h float64) {
 	r, g, b = A98Decode(r), A98Decode(g), A98Decode(b)
 
@@ -443,6 +534,8 @@ func A98ToLchuvD65(r, g, b float64) (l, c, h float64) {
 //	-> Linear Adobe RGB (1998)
 //	-> CIE XYZ D65
 //	-> Oklab
+//
+//	r, g, b: [0, 1]
 func A98ToOklab(r, g, b float64) (float64, float64, float64) {
 	r, g, b = A98Decode(r), A98Decode(g), A98Decode(b)
 
@@ -468,6 +561,8 @@ func A98ToOklab(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> Oklab
 //	-> Oklch
+//
+//	r, g, b: [0, 1]
 func A98ToOklch(r, g, b float64) (l, c, h float64) {
 	r, g, b = A98Decode(r), A98Decode(g), A98Decode(b)
 
@@ -494,6 +589,8 @@ func A98ToOklch(r, g, b float64) (l, c, h float64) {
 //	-> Linear sRGB
 //	-> sRGB
 //	-> HSL
+//
+//	r, g, b: [0, 1]
 func A98ToHsl(r, g, b float64) (h, s, l float64) {
 	r, g, b = A98Decode(r), A98Decode(g), A98Decode(b)
 
@@ -513,6 +610,8 @@ func A98ToHsl(r, g, b float64) (h, s, l float64) {
 //	-> Linear sRGB
 //	-> sRGB
 //	-> HSV
+//
+//	r, g, b: [0, 1]
 func A98ToHsv(r, g, b float64) (h, s, v float64) {
 	r, g, b = A98Decode(r), A98Decode(g), A98Decode(b)
 
@@ -532,6 +631,8 @@ func A98ToHsv(r, g, b float64) (h, s, v float64) {
 //	-> Linear sRGB
 //	-> sRGB
 //	-> HWB
+//
+//	r, g, b: [0, 1]
 func A98ToHwb(r, g, b float64) (float64, float64, float64) {
 	r, g, b = A98Decode(r), A98Decode(g), A98Decode(b)
 

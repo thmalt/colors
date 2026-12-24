@@ -13,6 +13,8 @@ import (
 //	-> CIE XYZ D65
 //	-> Linear sRGB
 //	-> sRGB
+//
+//	x, y, luminance: [0, 1] (typical)
 func XyYD50ToSrgb(x, y, luminance float64) (r, g, b float64) {
 	x, y, z := XyYToXyz(x, y, luminance)
 
@@ -29,6 +31,8 @@ func XyYD50ToSrgb(x, y, luminance float64) (r, g, b float64) {
 //	-> CIE XYZ D50
 //	-> CIE XYZ D65
 //	-> Linear sRGB
+//
+//	x, y, luminance: [0, 1] (typical)
 func XyYD50ToLinearSrgb(x, y, luminance float64) (r, g, b float64) {
 	x, y, z := XyYToXyz(x, y, luminance)
 
@@ -46,6 +50,8 @@ func XyYD50ToLinearSrgb(x, y, luminance float64) (r, g, b float64) {
 //	-> CIE XYZ D65
 //	-> Linear Display P3
 //	-> Display P3
+//
+//	x, y, luminance: [0, 1] (typical)
 func XyYD50ToDisplayP3(x, y, luminance float64) (r, g, b float64) {
 	x, y, z := XyYToXyz(x, y, luminance)
 
@@ -62,6 +68,8 @@ func XyYD50ToDisplayP3(x, y, luminance float64) (r, g, b float64) {
 //	-> CIE XYZ D50
 //	-> CIE XYZ D65
 //	-> Linear Display P3
+//
+//	x, y, luminance: [0, 1] (typical)
 func XyYD50ToLinearDisplayP3(x, y, luminance float64) (r, g, b float64) {
 	x, y, z := XyYToXyz(x, y, luminance)
 
@@ -79,6 +87,8 @@ func XyYD50ToLinearDisplayP3(x, y, luminance float64) (r, g, b float64) {
 //	-> CIE XYZ D65
 //	-> Linear Adobe RGB (1998)
 //	-> Adobe RGB (1998)
+//
+//	x, y, luminance: [0, 1] (typical)
 func XyYD50ToA98(x, y, luminance float64) (r, g, b float64) {
 	x, y, z := XyYToXyz(x, y, luminance)
 
@@ -95,6 +105,8 @@ func XyYD50ToA98(x, y, luminance float64) (r, g, b float64) {
 //	-> CIE XYZ D50
 //	-> CIE XYZ D65
 //	-> Linear Adobe RGB (1998)
+//
+//	x, y, luminance: [0, 1] (typical)
 func XyYD50ToLinearA98(x, y, luminance float64) (r, g, b float64) {
 	x, y, z := XyYToXyz(x, y, luminance)
 
@@ -111,6 +123,8 @@ func XyYD50ToLinearA98(x, y, luminance float64) (r, g, b float64) {
 //	-> CIE XYZ D50
 //	-> Linear ProPhoto
 //	-> ProPhoto
+//
+//	x, y, luminance: [0, 1] (typical)
 func XyYD50ToProPhoto(x, y, luminance float64) (r, g, b float64) {
 	x, y, z := XyYToXyz(x, y, luminance)
 
@@ -126,6 +140,8 @@ func XyYD50ToProPhoto(x, y, luminance float64) (r, g, b float64) {
 //	CIE xyY
 //	-> CIE XYZ D50
 //	-> Linear ProPhoto
+//
+//	x, y, luminance: [0, 1] (typical)
 func XyYD50ToLinearProPhoto(x, y, luminance float64) (r, g, b float64) {
 	x, y, z := XyYToXyz(x, y, luminance)
 
@@ -143,6 +159,8 @@ func XyYD50ToLinearProPhoto(x, y, luminance float64) (r, g, b float64) {
 //	-> CIE XYZ D65
 //	-> Linear Rec. 2020
 //	-> Rec. 2020
+//
+//	x, y, luminance: [0, 1] (typical)
 func XyYD50ToRec2020(x, y, luminance float64) (r, g, b float64) {
 	x, y, z := XyYToXyz(x, y, luminance)
 
@@ -160,6 +178,8 @@ func XyYD50ToRec2020(x, y, luminance float64) (r, g, b float64) {
 //	-> CIE XYZ D65
 //	-> Linear Rec. 2020
 //	-> Rec. 2020 Scene Referred
+//
+//	x, y, luminance: [0, 1] (typical)
 func XyYD50ToRec2020OETF(x, y, luminance float64) (r, g, b float64) {
 	x, y, z := XyYToXyz(x, y, luminance)
 
@@ -176,6 +196,8 @@ func XyYD50ToRec2020OETF(x, y, luminance float64) (r, g, b float64) {
 //	-> CIE XYZ D50
 //	-> CIE XYZ D65
 //	-> Linear Rec. 2020
+//
+//	x, y, luminance: [0, 1] (typical)
 func XyYD50ToLinearRec2020(x, y, luminance float64) (r, g, b float64) {
 	x, y, z := XyYToXyz(x, y, luminance)
 
@@ -186,27 +208,29 @@ func XyYD50ToLinearRec2020(x, y, luminance float64) (r, g, b float64) {
 	return
 }
 
-// Calls [XyYD50ToLinearRec2020]
+// Equivalent to [XyYD50ToLinearRec2020]
 //
+// Conversion path (3 steps):
+//
+//	CIE xyY
+//	-> CIE XYZ D50
+//	-> CIE XYZ D65
+//	-> Linear Rec. 2100
+//
+//	x, y, luminance: [0, 1] (typical)
+func XyYD50ToLinearRec2100(x, y, luminance float64) (r, g, b float64) {
+	return XyYD50ToLinearRec2020(x, y, luminance)
+}
+
 // Conversion path (4 steps):
 //
 //	CIE xyY
 //	-> CIE XYZ D50
 //	-> CIE XYZ D65
-//	-> Linear Rec. 2020
-//	-> Linear Rec. 2100
-func XyYD50ToLinearRec2100(x, y, luminance float64) (r, g, b float64) {
-	return XyYD50ToLinearRec2020(x, y, luminance)
-}
-
-// Conversion path (5 steps):
-//
-//	CIE xyY
-//	-> CIE XYZ D50
-//	-> CIE XYZ D65
-//	-> Linear Rec. 2020
 //	-> Linear Rec. 2100
 //	-> Rec. 2100 PQ
+//
+//	x, y, luminance: [0, 1] (typical)
 func XyYD50ToRec2100PQ(x, y, luminance float64) (r, g, b float64) {
 	x, y, z := XyYToXyz(x, y, luminance)
 
@@ -217,14 +241,15 @@ func XyYD50ToRec2100PQ(x, y, luminance float64) (r, g, b float64) {
 	return Rec2100PQEncode(r), Rec2100PQEncode(g), Rec2100PQEncode(b)
 }
 
-// Conversion path (5 steps):
+// Conversion path (4 steps):
 //
 //	CIE xyY
 //	-> CIE XYZ D50
 //	-> CIE XYZ D65
-//	-> Linear Rec. 2020
 //	-> Linear Rec. 2100
 //	-> Rec. 2100 HLG
+//
+//	x, y, luminance: [0, 1] (typical)
 func XyYD50ToRec2100HLG(x, y, luminance float64) (r, g, b float64) {
 	x, y, z := XyYToXyz(x, y, luminance)
 
@@ -239,6 +264,8 @@ func XyYD50ToRec2100HLG(x, y, luminance float64) (r, g, b float64) {
 //
 //	CIE xyY
 //	-> CIE XYZ D50
+//
+//	x, y, luminance: [0, 1] (typical)
 func XyYD50ToXyzD50(x, y, luminance float64) (float64, float64, float64) {
 	return XyYToXyz(x, y, luminance)
 }
@@ -248,6 +275,8 @@ func XyYD50ToXyzD50(x, y, luminance float64) (float64, float64, float64) {
 //	CIE xyY
 //	-> CIE XYZ D50
 //	-> CIE XYZ D65
+//
+//	x, y, luminance: [0, 1] (typical)
 func XyYD50ToXyzD65(x, y, luminance float64) (float64, float64, float64) {
 	x, y, z := XyYToXyz(x, y, luminance)
 
@@ -258,12 +287,21 @@ func XyYD50ToXyzD65(x, y, luminance float64) (float64, float64, float64) {
 	return f1, f2, f3
 }
 
+// XyYD50ToXyz is an alias for [XyYD50ToXyzD65].
+//
+//	x, y, luminance: [0, 1] (typical)
+func XyYD50ToXyz(x, y, luminance float64) (float64, float64, float64) {
+	return XyYD50ToXyzD65(x, y, luminance)
+}
+
 // Conversion path (3 steps):
 //
 //	CIE xyY
 //	-> CIE XYZ D50
 //	-> CIE XYZ D65
 //	-> Absolute XYZ D65
+//
+//	x, y, luminance: [0, 1] (typical)
 func XyYD50ToXyzAbsD65(x, y, luminance float64) (float64, float64, float64) {
 	x, y, z := XyYToXyz(x, y, luminance)
 
@@ -280,6 +318,8 @@ func XyYD50ToXyzAbsD65(x, y, luminance float64) (float64, float64, float64) {
 //	-> CIE XYZ D50
 //	-> CIE XYZ D65
 //	-> CIE xyY
+//
+//	x, y, luminance: [0, 1] (typical)
 func XyYD50ToXyYD65(x, y, luminance float64) (float64, float64, float64) {
 	x, y, z := XyYToXyz(x, y, luminance)
 
@@ -290,14 +330,30 @@ func XyYD50ToXyYD65(x, y, luminance float64) (float64, float64, float64) {
 	return XyzToXyY(f1, f2, f3)
 }
 
+// XyYD50ToXyY is an alias for [XyYD50ToXyYD65].
+//
+//	x, y, luminance: [0, 1] (typical)
+func XyYD50ToXyY(x, y, luminance float64) (float64, float64, float64) {
+	return XyYD50ToXyYD65(x, y, luminance)
+}
+
 // Conversion path (2 steps):
 //
 //	CIE xyY
 //	-> CIE XYZ D50
 //	-> CIE Lab D50
+//
+//	x, y, luminance: [0, 1] (typical)
 func XyYD50ToLabD50(x, y, luminance float64) (l, a, b float64) {
 	x, y, z := XyYToXyz(x, y, luminance)
 	return XyzD50ToLabD50(x, y, z)
+}
+
+// XyYD50ToLab is an alias for [XyYD50ToLabD50].
+//
+//	x, y, luminance: [0, 1] (typical)
+func XyYD50ToLab(x, y, luminance float64) (l, a, b float64) {
+	return XyYD50ToLabD50(x, y, luminance)
 }
 
 // Conversion path (3 steps):
@@ -306,10 +362,19 @@ func XyYD50ToLabD50(x, y, luminance float64) (l, a, b float64) {
 //	-> CIE XYZ D50
 //	-> CIE Lab D50
 //	-> CIE LCh D50
+//
+//	x, y, luminance: [0, 1] (typical)
 func XyYD50ToLchD50(x, y, luminance float64) (l, c, h float64) {
 	x, y, z := XyYToXyz(x, y, luminance)
 	l, a, b := XyzD50ToLabD50(x, y, z)
 	return LxyToLch(l, a, b)
+}
+
+// XyYD50ToLch is an alias for [XyYD50ToLchD50].
+//
+//	x, y, luminance: [0, 1] (typical)
+func XyYD50ToLch(x, y, luminance float64) (l, c, h float64) {
+	return XyYD50ToLchD50(x, y, luminance)
 }
 
 // Conversion path (3 steps):
@@ -318,6 +383,8 @@ func XyYD50ToLchD50(x, y, luminance float64) (l, c, h float64) {
 //	-> CIE XYZ D50
 //	-> CIE XYZ D65
 //	-> CIE Lab D65
+//
+//	x, y, luminance: [0, 1] (typical)
 func XyYD50ToLabD65(x, y, luminance float64) (l, a, b float64) {
 	x, y, z := XyYToXyz(x, y, luminance)
 
@@ -335,6 +402,8 @@ func XyYD50ToLabD65(x, y, luminance float64) (l, a, b float64) {
 //	-> CIE XYZ D65
 //	-> CIE Lab D65
 //	-> CIE LCh D65
+//
+//	x, y, luminance: [0, 1] (typical)
 func XyYD50ToLchD65(x, y, luminance float64) (l, c, h float64) {
 	x, y, z := XyYToXyz(x, y, luminance)
 
@@ -351,9 +420,18 @@ func XyYD50ToLchD65(x, y, luminance float64) (l, c, h float64) {
 //	CIE xyY
 //	-> CIE XYZ D50
 //	-> CIE Luv D50
+//
+//	x, y, luminance: [0, 1] (typical)
 func XyYD50ToLuvD50(x, y, luminance float64) (l, u, v float64) {
 	x, y, z := XyYToXyz(x, y, luminance)
 	return XyzD50ToLuvD50(x, y, z)
+}
+
+// XyYD50ToLuv is an alias for [XyYD50ToLuvD50].
+//
+//	x, y, luminance: [0, 1] (typical)
+func XyYD50ToLuv(x, y, luminance float64) (l, u, v float64) {
+	return XyYD50ToLuvD50(x, y, luminance)
 }
 
 // Conversion path (3 steps):
@@ -362,10 +440,19 @@ func XyYD50ToLuvD50(x, y, luminance float64) (l, u, v float64) {
 //	-> CIE XYZ D50
 //	-> CIE Luv D50
 //	-> CIE LChuv D50
+//
+//	x, y, luminance: [0, 1] (typical)
 func XyYD50ToLchuvD50(x, y, luminance float64) (l, c, h float64) {
 	x, y, z := XyYToXyz(x, y, luminance)
 	l, u, v := XyzD50ToLuvD50(x, y, z)
 	return LxyToLch(l, u, v)
+}
+
+// XyYD50ToLchuv is an alias for [XyYD50ToLchuvD50].
+//
+//	x, y, luminance: [0, 1] (typical)
+func XyYD50ToLchuv(x, y, luminance float64) (l, c, h float64) {
+	return XyYD50ToLchuvD50(x, y, luminance)
 }
 
 // Conversion path (3 steps):
@@ -374,6 +461,8 @@ func XyYD50ToLchuvD50(x, y, luminance float64) (l, c, h float64) {
 //	-> CIE XYZ D50
 //	-> CIE XYZ D65
 //	-> CIE Luv D65
+//
+//	x, y, luminance: [0, 1] (typical)
 func XyYD50ToLuvD65(x, y, luminance float64) (l, u, v float64) {
 	x, y, z := XyYToXyz(x, y, luminance)
 
@@ -391,6 +480,8 @@ func XyYD50ToLuvD65(x, y, luminance float64) (l, u, v float64) {
 //	-> CIE XYZ D65
 //	-> CIE Luv D65
 //	-> CIE LChuv D65
+//
+//	x, y, luminance: [0, 1] (typical)
 func XyYD50ToLchuvD65(x, y, luminance float64) (l, c, h float64) {
 	x, y, z := XyYToXyz(x, y, luminance)
 
@@ -408,6 +499,8 @@ func XyYD50ToLchuvD65(x, y, luminance float64) (l, c, h float64) {
 //	-> CIE XYZ D50
 //	-> CIE XYZ D65
 //	-> Oklab
+//
+//	x, y, luminance: [0, 1] (typical)
 func XyYD50ToOklab(x, y, luminance float64) (l, a, b float64) {
 	x, y, z := XyYToXyz(x, y, luminance)
 
@@ -433,6 +526,8 @@ func XyYD50ToOklab(x, y, luminance float64) (l, a, b float64) {
 //	-> CIE XYZ D65
 //	-> Oklab
 //	-> Oklch
+//
+//	x, y, luminance: [0, 1] (typical)
 func XyYD50ToOklch(x, y, luminance float64) (l, c, h float64) {
 	x, y, z := XyYToXyz(x, y, luminance)
 
@@ -459,6 +554,8 @@ func XyYD50ToOklch(x, y, luminance float64) (l, c, h float64) {
 //	-> Linear sRGB
 //	-> sRGB
 //	-> HSL
+//
+//	x, y, luminance: [0, 1] (typical)
 func XyYD50ToHsl(x, y, luminance float64) (h, s, l float64) {
 	x, y, z := XyYToXyz(x, y, luminance)
 
@@ -478,6 +575,8 @@ func XyYD50ToHsl(x, y, luminance float64) (h, s, l float64) {
 //	-> Linear sRGB
 //	-> sRGB
 //	-> HSV
+//
+//	x, y, luminance: [0, 1] (typical)
 func XyYD50ToHsv(x, y, luminance float64) (h, s, v float64) {
 	x, y, z := XyYToXyz(x, y, luminance)
 
@@ -497,6 +596,8 @@ func XyYD50ToHsv(x, y, luminance float64) (h, s, v float64) {
 //	-> Linear sRGB
 //	-> sRGB
 //	-> HWB
+//
+//	x, y, luminance: [0, 1] (typical)
 func XyYD50ToHwb(x, y, luminance float64) (h, w, b float64) {
 	x, y, z := XyYToXyz(x, y, luminance)
 

@@ -36,15 +36,15 @@ var (
 	}
 
 	xyzD50Channels = []model.Channel{
-		extendChannel(xChannelName, numberChannel(0, data.D50Xyz[0], 8), unrestrictedChannel),
-		extendChannel(yChannelName, numberChannel(0, data.D50Xyz[1], 8), unrestrictedChannel),
-		extendChannel(zChannelName, numberChannel(0, data.D50Xyz[2], 8), unrestrictedChannel),
+		extendChannel(xChannelName, numberChannel(0, 1, 8), unrestrictedChannel),
+		extendChannel(yChannelName, numberChannel(0, 1, 8), unrestrictedChannel),
+		extendChannel(zChannelName, numberChannel(0, 1, 8), unrestrictedChannel),
 	}
 
 	xyzD65Channels = []model.Channel{
-		extendChannel(xChannelName, numberChannel(0, data.D65Xyz[0], 8), unrestrictedChannel),
-		extendChannel(yChannelName, numberChannel(0, data.D65Xyz[1], 8), unrestrictedChannel),
-		extendChannel(zChannelName, numberChannel(0, data.D65Xyz[2], 8), unrestrictedChannel),
+		extendChannel(xChannelName, numberChannel(0, 1, 8), unrestrictedChannel),
+		extendChannel(yChannelName, numberChannel(0, 1, 8), unrestrictedChannel),
+		extendChannel(zChannelName, numberChannel(0, 1, 8), unrestrictedChannel),
 	}
 
 	xyzAbsD65Channels = []model.Channel{
@@ -54,8 +54,8 @@ var (
 	}
 
 	xyYChannels = []model.Channel{
-		extendChannel(channelName("Chromaticity x", "x", "x", "x"), numberChannel(0, 1, 8)),
-		extendChannel(channelName("Chromaticity y", "y", "y", "y"), numberChannel(0, 1, 8)),
+		extendChannel(channelName("Chromaticity x", "x", "x", "x"), numberChannel(0, 1, 8), unrestrictedChannel),
+		extendChannel(channelName("Chromaticity y", "y", "y", "y"), numberChannel(0, 1, 8), unrestrictedChannel),
 		extendChannel(channelName("Luminance", "luminance", "Y", "Y"), numberChannel(0, 1, 8), unrestrictedChannel),
 	}
 

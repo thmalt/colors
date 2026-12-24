@@ -12,6 +12,8 @@ import (
 //	-> CIE XYZ D65
 //	-> Linear sRGB
 //	-> sRGB
+//
+//	r, g, b: [0, 1]
 func LinearRec2020ToSrgb(r, g, b float64) (float64, float64, float64) {
 	f1 := 1.6604910021084345*r - 0.5876411387885498*g - 0.07284986331988486*b
 	f2 := -0.12455047452159054*r + 1.13289989712596*g - 0.008349422604369473*b
@@ -25,6 +27,8 @@ func LinearRec2020ToSrgb(r, g, b float64) (float64, float64, float64) {
 //	Linear Rec. 2020
 //	-> CIE XYZ D65
 //	-> Linear sRGB
+//
+//	r, g, b: [0, 1]
 func LinearRec2020ToLinearSrgb(r, g, b float64) (float64, float64, float64) {
 	f1 := 1.6604910021084345*r - 0.5876411387885498*g - 0.07284986331988486*b
 	f2 := -0.12455047452159054*r + 1.13289989712596*g - 0.008349422604369473*b
@@ -38,6 +42,8 @@ func LinearRec2020ToLinearSrgb(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> Linear Display P3
 //	-> Display P3
+//
+//	r, g, b: [0, 1]
 func LinearRec2020ToDisplayP3(r, g, b float64) (float64, float64, float64) {
 	f1 := 1.3435782525843316*r - 0.2821796705261357*g - 0.061398582058196184*b
 	f2 := -0.06529745278911954*r + 1.075787915848574*g - 0.010490463059454965*b
@@ -51,6 +57,8 @@ func LinearRec2020ToDisplayP3(r, g, b float64) (float64, float64, float64) {
 //	Linear Rec. 2020
 //	-> CIE XYZ D65
 //	-> Linear Display P3
+//
+//	r, g, b: [0, 1]
 func LinearRec2020ToLinearDisplayP3(r, g, b float64) (float64, float64, float64) {
 	f1 := 1.3435782525843316*r - 0.2821796705261357*g - 0.061398582058196184*b
 	f2 := -0.06529745278911954*r + 1.075787915848574*g - 0.010490463059454965*b
@@ -64,6 +72,8 @@ func LinearRec2020ToLinearDisplayP3(r, g, b float64) (float64, float64, float64)
 //	-> CIE XYZ D65
 //	-> Linear Adobe RGB (1998)
 //	-> Adobe RGB (1998)
+//
+//	r, g, b: [0, 1]
 func LinearRec2020ToA98(r, g, b float64) (float64, float64, float64) {
 	f1 := 1.1519783947159163*r - 0.09750305530240852*g - 0.05447533941350763*b
 	f2 := -0.12455047452159049*r + 1.13289989712596*g - 0.008349422604369452*b
@@ -77,6 +87,8 @@ func LinearRec2020ToA98(r, g, b float64) (float64, float64, float64) {
 //	Linear Rec. 2020
 //	-> CIE XYZ D65
 //	-> Linear Adobe RGB (1998)
+//
+//	r, g, b: [0, 1]
 func LinearRec2020ToLinearA98(r, g, b float64) (float64, float64, float64) {
 	f1 := 1.1519783947159163*r - 0.09750305530240852*g - 0.05447533941350763*b
 	f2 := -0.12455047452159049*r + 1.13289989712596*g - 0.008349422604369452*b
@@ -91,6 +103,8 @@ func LinearRec2020ToLinearA98(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D50
 //	-> Linear ProPhoto
 //	-> ProPhoto
+//
+//	r, g, b: [0, 1]
 func LinearRec2020ToProPhoto(r, g, b float64) (float64, float64, float64) {
 	f1 := 0.8351932494374541*r + 0.04886530848171695*g + 0.11594144208082868*b
 	f2 := 0.054034572682208695*r + 0.9289098956999433*g + 0.017055531617847765*b
@@ -105,6 +119,8 @@ func LinearRec2020ToProPhoto(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
 //	-> Linear ProPhoto
+//
+//	r, g, b: [0, 1]
 func LinearRec2020ToLinearProPhoto(r, g, b float64) (float64, float64, float64) {
 	f1 := 0.8351932494374541*r + 0.04886530848171695*g + 0.11594144208082868*b
 	f2 := 0.054034572682208695*r + 0.9289098956999433*g + 0.017055531617847765*b
@@ -116,6 +132,8 @@ func LinearRec2020ToLinearProPhoto(r, g, b float64) (float64, float64, float64) 
 //
 //	Linear Rec. 2020
 //	-> Rec. 2020
+//
+//	r, g, b: [0, 1]
 func LinearRec2020ToRec2020(r, g, b float64) (float64, float64, float64) {
 	return Rec2020Encode(r), Rec2020Encode(g), Rec2020Encode(b)
 }
@@ -124,6 +142,8 @@ func LinearRec2020ToRec2020(r, g, b float64) (float64, float64, float64) {
 //
 //	Linear Rec. 2020
 //	-> Rec. 2020 Scene Referred
+//
+//	r, g, b: [0, 1]
 func LinearRec2020ToRec2020OETF(r, g, b float64) (float64, float64, float64) {
 	return Rec2020OETFEncode(r), Rec2020OETFEncode(g), Rec2020OETFEncode(b)
 }
@@ -132,6 +152,8 @@ func LinearRec2020ToRec2020OETF(r, g, b float64) (float64, float64, float64) {
 //
 //	Linear Rec. 2020
 //	-> Linear Rec. 2100
+//
+//	r, g, b: [0, 1]
 func LinearRec2020ToLinearRec2100(r, g, b float64) (float64, float64, float64) {
 	return r, g, b
 }
@@ -141,6 +163,8 @@ func LinearRec2020ToLinearRec2100(r, g, b float64) (float64, float64, float64) {
 //	Linear Rec. 2020
 //	-> Linear Rec. 2100
 //	-> Rec. 2100 PQ
+//
+//	r, g, b: [0, 1]
 func LinearRec2020ToRec2100PQ(r, g, b float64) (float64, float64, float64) {
 	return Rec2100PQEncode(r), Rec2100PQEncode(g), Rec2100PQEncode(b)
 }
@@ -150,6 +174,8 @@ func LinearRec2020ToRec2100PQ(r, g, b float64) (float64, float64, float64) {
 //	Linear Rec. 2020
 //	-> Linear Rec. 2100
 //	-> Rec. 2100 HLG
+//
+//	r, g, b: [0, 1]
 func LinearRec2020ToRec2100HLG(r, g, b float64) (float64, float64, float64) {
 	return Rec2100HLGEncode(r), Rec2100HLGEncode(g), Rec2100HLGEncode(b)
 }
@@ -159,6 +185,8 @@ func LinearRec2020ToRec2100HLG(r, g, b float64) (float64, float64, float64) {
 //	Linear Rec. 2020
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
+//
+//	r, g, b: [0, 1]
 func LinearRec2020ToXyzD50(r, g, b float64) (x, y, z float64) {
 	x = 0.6735154631882759*r + 0.16569726370390456*g + 0.12508294953738702*b
 	y = 0.27905900514112053*r + 0.6753180057491096*g + 0.04562298910976964*b
@@ -170,6 +198,8 @@ func LinearRec2020ToXyzD50(r, g, b float64) (x, y, z float64) {
 //
 //	Linear Rec. 2020
 //	-> CIE XYZ D65
+//
+//	r, g, b: [0, 1]
 func LinearRec2020ToXyzD65(r, g, b float64) (x, y, z float64) {
 	x = 0.6369580483012911*r + 0.14461690358620835*g + 0.16888097516417208*b
 	y = 0.262700212011267*r + 0.6779980715188709*g + 0.05930171646986195*b
@@ -177,11 +207,20 @@ func LinearRec2020ToXyzD65(r, g, b float64) (x, y, z float64) {
 	return
 }
 
+// LinearRec2020ToXyz is an alias for [LinearRec2020ToXyzD65].
+//
+//	r, g, b: [0, 1]
+func LinearRec2020ToXyz(r, g, b float64) (x, y, z float64) {
+	return LinearRec2020ToXyzD65(r, g, b)
+}
+
 // Conversion path (2 steps):
 //
 //	Linear Rec. 2020
 //	-> CIE XYZ D65
 //	-> Absolute XYZ D65
+//
+//	r, g, b: [0, 1]
 func LinearRec2020ToXyzAbsD65(r, g, b float64) (x, y, z float64) {
 	x = 0.6369580483012911*r + 0.14461690358620835*g + 0.16888097516417208*b
 	y = 0.262700212011267*r + 0.6779980715188709*g + 0.05930171646986195*b
@@ -196,6 +235,8 @@ func LinearRec2020ToXyzAbsD65(r, g, b float64) (x, y, z float64) {
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
 //	-> CIE xyY
+//
+//	r, g, b: [0, 1]
 func LinearRec2020ToXyYD50(r, g, b float64) (x, y, luminance float64) {
 	x = 0.6735154631882759*r + 0.16569726370390456*g + 0.12508294953738702*b
 	y = 0.27905900514112053*r + 0.6753180057491096*g + 0.04562298910976964*b
@@ -209,6 +250,8 @@ func LinearRec2020ToXyYD50(r, g, b float64) (x, y, luminance float64) {
 //	Linear Rec. 2020
 //	-> CIE XYZ D65
 //	-> CIE xyY
+//
+//	r, g, b: [0, 1]
 func LinearRec2020ToXyYD65(r, g, b float64) (x, y, luminance float64) {
 	x = 0.6369580483012911*r + 0.14461690358620835*g + 0.16888097516417208*b
 	y = 0.262700212011267*r + 0.6779980715188709*g + 0.05930171646986195*b
@@ -217,18 +260,34 @@ func LinearRec2020ToXyYD65(r, g, b float64) (x, y, luminance float64) {
 	return XyzToXyY(x, y, z)
 }
 
+// LinearRec2020ToXyY is an alias for [LinearRec2020ToXyYD65].
+//
+//	r, g, b: [0, 1]
+func LinearRec2020ToXyY(r, g, b float64) (x, y, luminance float64) {
+	return LinearRec2020ToXyYD65(r, g, b)
+}
+
 // Conversion path (3 steps):
 //
 //	Linear Rec. 2020
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
 //	-> CIE Lab D50
+//
+//	r, g, b: [0, 1]
 func LinearRec2020ToLabD50(r, g, b float64) (float64, float64, float64) {
 	x := 0.6735154631882759*r + 0.16569726370390456*g + 0.12508294953738702*b
 	y := 0.27905900514112053*r + 0.6753180057491096*g + 0.04562298910976964*b
 	z := -0.001932427134004343*r + 0.029977826792829176*g + 0.7970592028516353*b
 
 	return XyzD50ToLabD50(x, y, z)
+}
+
+// LinearRec2020ToLab is an alias for [LinearRec2020ToLabD50].
+//
+//	r, g, b: [0, 1]
+func LinearRec2020ToLab(r, g, b float64) (float64, float64, float64) {
+	return LinearRec2020ToLabD50(r, g, b)
 }
 
 // Conversion path (4 steps):
@@ -238,6 +297,8 @@ func LinearRec2020ToLabD50(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D50
 //	-> CIE Lab D50
 //	-> CIE LCh D50
+//
+//	r, g, b: [0, 1]
 func LinearRec2020ToLchD50(r, g, b float64) (l, c, h float64) {
 	x := 0.6735154631882759*r + 0.16569726370390456*g + 0.12508294953738702*b
 	y := 0.27905900514112053*r + 0.6753180057491096*g + 0.04562298910976964*b
@@ -247,11 +308,20 @@ func LinearRec2020ToLchD50(r, g, b float64) (l, c, h float64) {
 	return LxyToLch(l, a, b)
 }
 
+// LinearRec2020ToLch is an alias for [LinearRec2020ToLchD50].
+//
+//	r, g, b: [0, 1]
+func LinearRec2020ToLch(r, g, b float64) (l, c, h float64) {
+	return LinearRec2020ToLchD50(r, g, b)
+}
+
 // Conversion path (2 steps):
 //
 //	Linear Rec. 2020
 //	-> CIE XYZ D65
 //	-> CIE Lab D65
+//
+//	r, g, b: [0, 1]
 func LinearRec2020ToLabD65(r, g, b float64) (float64, float64, float64) {
 	x := 0.6369580483012911*r + 0.14461690358620835*g + 0.16888097516417208*b
 	y := 0.262700212011267*r + 0.6779980715188709*g + 0.05930171646986195*b
@@ -266,6 +336,8 @@ func LinearRec2020ToLabD65(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> CIE Lab D65
 //	-> CIE LCh D65
+//
+//	r, g, b: [0, 1]
 func LinearRec2020ToLchD65(r, g, b float64) (l, c, h float64) {
 	x := 0.6369580483012911*r + 0.14461690358620835*g + 0.16888097516417208*b
 	y := 0.262700212011267*r + 0.6779980715188709*g + 0.05930171646986195*b
@@ -281,12 +353,21 @@ func LinearRec2020ToLchD65(r, g, b float64) (l, c, h float64) {
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
 //	-> CIE Luv D50
+//
+//	r, g, b: [0, 1]
 func LinearRec2020ToLuvD50(r, g, b float64) (l, u, v float64) {
 	x := 0.6735154631882759*r + 0.16569726370390456*g + 0.12508294953738702*b
 	y := 0.27905900514112053*r + 0.6753180057491096*g + 0.04562298910976964*b
 	z := -0.001932427134004343*r + 0.029977826792829176*g + 0.7970592028516353*b
 
 	return XyzD50ToLuvD50(x, y, z)
+}
+
+// LinearRec2020ToLuv is an alias for [LinearRec2020ToLuvD50].
+//
+//	r, g, b: [0, 1]
+func LinearRec2020ToLuv(r, g, b float64) (l, u, v float64) {
+	return LinearRec2020ToLuvD50(r, g, b)
 }
 
 // Conversion path (4 steps):
@@ -296,6 +377,8 @@ func LinearRec2020ToLuvD50(r, g, b float64) (l, u, v float64) {
 //	-> CIE XYZ D50
 //	-> CIE Luv D50
 //	-> CIE LChuv D50
+//
+//	r, g, b: [0, 1]
 func LinearRec2020ToLchuvD50(r, g, b float64) (l, c, h float64) {
 	x := 0.6735154631882759*r + 0.16569726370390456*g + 0.12508294953738702*b
 	y := 0.27905900514112053*r + 0.6753180057491096*g + 0.04562298910976964*b
@@ -305,11 +388,20 @@ func LinearRec2020ToLchuvD50(r, g, b float64) (l, c, h float64) {
 	return LxyToLch(l, u, v)
 }
 
+// LinearRec2020ToLchuv is an alias for [LinearRec2020ToLchuvD50].
+//
+//	r, g, b: [0, 1]
+func LinearRec2020ToLchuv(r, g, b float64) (l, c, h float64) {
+	return LinearRec2020ToLchuvD50(r, g, b)
+}
+
 // Conversion path (2 steps):
 //
 //	Linear Rec. 2020
 //	-> CIE XYZ D65
 //	-> CIE Luv D65
+//
+//	r, g, b: [0, 1]
 func LinearRec2020ToLuvD65(r, g, b float64) (l, u, v float64) {
 	x := 0.6369580483012911*r + 0.14461690358620835*g + 0.16888097516417208*b
 	y := 0.262700212011267*r + 0.6779980715188709*g + 0.05930171646986195*b
@@ -324,6 +416,8 @@ func LinearRec2020ToLuvD65(r, g, b float64) (l, u, v float64) {
 //	-> CIE XYZ D65
 //	-> CIE Luv D65
 //	-> CIE LChuv D65
+//
+//	r, g, b: [0, 1]
 func LinearRec2020ToLchuvD65(r, g, b float64) (l, c, h float64) {
 	x := 0.6369580483012911*r + 0.14461690358620835*g + 0.16888097516417208*b
 	y := 0.262700212011267*r + 0.6779980715188709*g + 0.05930171646986195*b
@@ -338,6 +432,8 @@ func LinearRec2020ToLchuvD65(r, g, b float64) (l, c, h float64) {
 //	Linear Rec. 2020
 //	-> CIE XYZ D65
 //	-> Oklab
+//
+//	r, g, b: [0, 1]
 func LinearRec2020ToOklab(r, g, b float64) (float64, float64, float64) {
 	f1 := 0.6167557848654442*r + 0.36019840122646335*g + 0.023045813908092305*b
 	f2 := 0.2651330593926367*r + 0.6358393720678491*g + 0.09902756853951414*b
@@ -360,6 +456,8 @@ func LinearRec2020ToOklab(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> Oklab
 //	-> Oklch
+//
+//	r, g, b: [0, 1]
 func LinearRec2020ToOklch(r, g, b float64) (l, c, h float64) {
 	f1 := 0.6167557848654442*r + 0.36019840122646335*g + 0.023045813908092305*b
 	f2 := 0.2651330593926367*r + 0.6358393720678491*g + 0.09902756853951414*b
@@ -383,6 +481,8 @@ func LinearRec2020ToOklch(r, g, b float64) (l, c, h float64) {
 //	-> Linear sRGB
 //	-> sRGB
 //	-> HSL
+//
+//	r, g, b: [0, 1]
 func LinearRec2020ToHsl(r, g, b float64) (h, s, l float64) {
 	f1 := 1.6604910021084345*r - 0.5876411387885498*g - 0.07284986331988486*b
 	f2 := -0.12455047452159054*r + 1.13289989712596*g - 0.008349422604369473*b
@@ -399,6 +499,8 @@ func LinearRec2020ToHsl(r, g, b float64) (h, s, l float64) {
 //	-> Linear sRGB
 //	-> sRGB
 //	-> HSV
+//
+//	r, g, b: [0, 1]
 func LinearRec2020ToHsv(r, g, b float64) (h, s, v float64) {
 	f1 := 1.6604910021084345*r - 0.5876411387885498*g - 0.07284986331988486*b
 	f2 := -0.12455047452159054*r + 1.13289989712596*g - 0.008349422604369473*b
@@ -415,6 +517,8 @@ func LinearRec2020ToHsv(r, g, b float64) (h, s, v float64) {
 //	-> Linear sRGB
 //	-> sRGB
 //	-> HWB
+//
+//	r, g, b: [0, 1]
 func LinearRec2020ToHwb(r, g, b float64) (float64, float64, float64) {
 	f1 := 1.6604910021084345*r - 0.5876411387885498*g - 0.07284986331988486*b
 	f2 := -0.12455047452159054*r + 1.13289989712596*g - 0.008349422604369473*b

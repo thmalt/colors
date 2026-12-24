@@ -14,6 +14,8 @@ import (
 //	-> CIE XYZ D65
 //	-> Linear sRGB
 //	-> sRGB
+//
+//	r, g, b: [0, 1]
 func ProPhotoToSrgb(r, g, b float64) (float64, float64, float64) {
 	r, g, b = ProPhotoDecode(r), ProPhotoDecode(g), ProPhotoDecode(b)
 
@@ -31,6 +33,8 @@ func ProPhotoToSrgb(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D50
 //	-> CIE XYZ D65
 //	-> Linear sRGB
+//
+//	r, g, b: [0, 1]
 func ProPhotoToLinearSrgb(r, g, b float64) (float64, float64, float64) {
 	r, g, b = ProPhotoDecode(r), ProPhotoDecode(g), ProPhotoDecode(b)
 
@@ -49,6 +53,8 @@ func ProPhotoToLinearSrgb(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> Linear Display P3
 //	-> Display P3
+//
+//	r, g, b: [0, 1]
 func ProPhotoToDisplayP3(r, g, b float64) (float64, float64, float64) {
 	r, g, b = ProPhotoDecode(r), ProPhotoDecode(g), ProPhotoDecode(b)
 
@@ -66,6 +72,8 @@ func ProPhotoToDisplayP3(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D50
 //	-> CIE XYZ D65
 //	-> Linear Display P3
+//
+//	r, g, b: [0, 1]
 func ProPhotoToLinearDisplayP3(r, g, b float64) (float64, float64, float64) {
 	r, g, b = ProPhotoDecode(r), ProPhotoDecode(g), ProPhotoDecode(b)
 
@@ -84,6 +92,8 @@ func ProPhotoToLinearDisplayP3(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> Linear Adobe RGB (1998)
 //	-> Adobe RGB (1998)
+//
+//	r, g, b: [0, 1]
 func ProPhotoToA98(r, g, b float64) (float64, float64, float64) {
 	r, g, b = ProPhotoDecode(r), ProPhotoDecode(g), ProPhotoDecode(b)
 
@@ -101,6 +111,8 @@ func ProPhotoToA98(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D50
 //	-> CIE XYZ D65
 //	-> Linear Adobe RGB (1998)
+//
+//	r, g, b: [0, 1]
 func ProPhotoToLinearA98(r, g, b float64) (float64, float64, float64) {
 	r, g, b = ProPhotoDecode(r), ProPhotoDecode(g), ProPhotoDecode(b)
 
@@ -115,6 +127,8 @@ func ProPhotoToLinearA98(r, g, b float64) (float64, float64, float64) {
 //
 //	ProPhoto
 //	-> Linear ProPhoto
+//
+//	r, g, b: [0, 1]
 func ProPhotoToLinearProPhoto(r, g, b float64) (float64, float64, float64) {
 	return ProPhotoDecode(r), ProPhotoDecode(g), ProPhotoDecode(b)
 }
@@ -127,6 +141,8 @@ func ProPhotoToLinearProPhoto(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> Linear Rec. 2020
 //	-> Rec. 2020
+//
+//	r, g, b: [0, 1]
 func ProPhotoToRec2020(r, g, b float64) (float64, float64, float64) {
 	r, g, b = ProPhotoDecode(r), ProPhotoDecode(g), ProPhotoDecode(b)
 
@@ -145,6 +161,8 @@ func ProPhotoToRec2020(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> Linear Rec. 2020
 //	-> Rec. 2020 Scene Referred
+//
+//	r, g, b: [0, 1]
 func ProPhotoToRec2020OETF(r, g, b float64) (float64, float64, float64) {
 	r, g, b = ProPhotoDecode(r), ProPhotoDecode(g), ProPhotoDecode(b)
 
@@ -162,7 +180,28 @@ func ProPhotoToRec2020OETF(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D50
 //	-> CIE XYZ D65
 //	-> Linear Rec. 2020
+//
+//	r, g, b: [0, 1]
 func ProPhotoToLinearRec2020(r, g, b float64) (float64, float64, float64) {
+	r, g, b = ProPhotoDecode(r), ProPhotoDecode(g), ProPhotoDecode(b)
+
+	f1 := 1.20065064757354*r - 0.05756371883832568*g - 0.1430869287352142*b
+	f2 := -0.06994344512182135*r + 1.080627953097656*g - 0.010684507975834796*b
+	f3 := 0.005541523587186888*r - 0.040782560669736234*g + 1.035241037082549*b
+
+	return f1, f2, f3
+}
+
+// Conversion path (4 steps):
+//
+//	ProPhoto
+//	-> Linear ProPhoto
+//	-> CIE XYZ D50
+//	-> CIE XYZ D65
+//	-> Linear Rec. 2100
+//
+//	r, g, b: [0, 1]
+func ProPhotoToLinearRec2100(r, g, b float64) (float64, float64, float64) {
 	r, g, b = ProPhotoDecode(r), ProPhotoDecode(g), ProPhotoDecode(b)
 
 	f1 := 1.20065064757354*r - 0.05756371883832568*g - 0.1430869287352142*b
@@ -178,27 +217,10 @@ func ProPhotoToLinearRec2020(r, g, b float64) (float64, float64, float64) {
 //	-> Linear ProPhoto
 //	-> CIE XYZ D50
 //	-> CIE XYZ D65
-//	-> Linear Rec. 2020
-//	-> Linear Rec. 2100
-func ProPhotoToLinearRec2100(r, g, b float64) (float64, float64, float64) {
-	r, g, b = ProPhotoDecode(r), ProPhotoDecode(g), ProPhotoDecode(b)
-
-	f1 := 1.20065064757354*r - 0.05756371883832568*g - 0.1430869287352142*b
-	f2 := -0.06994344512182135*r + 1.080627953097656*g - 0.010684507975834796*b
-	f3 := 0.005541523587186888*r - 0.040782560669736234*g + 1.035241037082549*b
-
-	return f1, f2, f3
-}
-
-// Conversion path (6 steps):
-//
-//	ProPhoto
-//	-> Linear ProPhoto
-//	-> CIE XYZ D50
-//	-> CIE XYZ D65
-//	-> Linear Rec. 2020
 //	-> Linear Rec. 2100
 //	-> Rec. 2100 PQ
+//
+//	r, g, b: [0, 1]
 func ProPhotoToRec2100PQ(r, g, b float64) (float64, float64, float64) {
 	r, g, b = ProPhotoDecode(r), ProPhotoDecode(g), ProPhotoDecode(b)
 
@@ -209,15 +231,16 @@ func ProPhotoToRec2100PQ(r, g, b float64) (float64, float64, float64) {
 	return Rec2100PQEncode(f1), Rec2100PQEncode(f2), Rec2100PQEncode(f3)
 }
 
-// Conversion path (6 steps):
+// Conversion path (5 steps):
 //
 //	ProPhoto
 //	-> Linear ProPhoto
 //	-> CIE XYZ D50
 //	-> CIE XYZ D65
-//	-> Linear Rec. 2020
 //	-> Linear Rec. 2100
 //	-> Rec. 2100 HLG
+//
+//	r, g, b: [0, 1]
 func ProPhotoToRec2100HLG(r, g, b float64) (float64, float64, float64) {
 	r, g, b = ProPhotoDecode(r), ProPhotoDecode(g), ProPhotoDecode(b)
 
@@ -233,6 +256,8 @@ func ProPhotoToRec2100HLG(r, g, b float64) (float64, float64, float64) {
 //	ProPhoto
 //	-> Linear ProPhoto
 //	-> CIE XYZ D50
+//
+//	r, g, b: [0, 1]
 func ProPhotoToXyzD50(r, g, b float64) (x, y, z float64) {
 	r, g, b = ProPhotoDecode(r), ProPhotoDecode(g), ProPhotoDecode(b)
 
@@ -249,6 +274,8 @@ func ProPhotoToXyzD50(r, g, b float64) (x, y, z float64) {
 //	-> Linear ProPhoto
 //	-> CIE XYZ D50
 //	-> CIE XYZ D65
+//
+//	r, g, b: [0, 1]
 func ProPhotoToXyzD65(r, g, b float64) (x, y, z float64) {
 	r, g, b = ProPhotoDecode(r), ProPhotoDecode(g), ProPhotoDecode(b)
 
@@ -259,6 +286,13 @@ func ProPhotoToXyzD65(r, g, b float64) (x, y, z float64) {
 	return
 }
 
+// ProPhotoToXyz is an alias for [ProPhotoToXyzD65].
+//
+//	r, g, b: [0, 1]
+func ProPhotoToXyz(r, g, b float64) (x, y, z float64) {
+	return ProPhotoToXyzD65(r, g, b)
+}
+
 // Conversion path (4 steps):
 //
 //	ProPhoto
@@ -266,6 +300,8 @@ func ProPhotoToXyzD65(r, g, b float64) (x, y, z float64) {
 //	-> CIE XYZ D50
 //	-> CIE XYZ D65
 //	-> Absolute XYZ D65
+//
+//	r, g, b: [0, 1]
 func ProPhotoToXyzAbsD65(r, g, b float64) (x, y, z float64) {
 	r, g, b = ProPhotoDecode(r), ProPhotoDecode(g), ProPhotoDecode(b)
 
@@ -282,6 +318,8 @@ func ProPhotoToXyzAbsD65(r, g, b float64) (x, y, z float64) {
 //	-> Linear ProPhoto
 //	-> CIE XYZ D50
 //	-> CIE xyY
+//
+//	r, g, b: [0, 1]
 func ProPhotoToXyYD50(r, g, b float64) (x, y, luminance float64) {
 	r, g, b = ProPhotoDecode(r), ProPhotoDecode(g), ProPhotoDecode(b)
 
@@ -299,6 +337,8 @@ func ProPhotoToXyYD50(r, g, b float64) (x, y, luminance float64) {
 //	-> CIE XYZ D50
 //	-> CIE XYZ D65
 //	-> CIE xyY
+//
+//	r, g, b: [0, 1]
 func ProPhotoToXyYD65(r, g, b float64) (x, y, luminance float64) {
 	r, g, b = ProPhotoDecode(r), ProPhotoDecode(g), ProPhotoDecode(b)
 
@@ -309,12 +349,21 @@ func ProPhotoToXyYD65(r, g, b float64) (x, y, luminance float64) {
 	return XyzToXyY(x, y, z)
 }
 
+// ProPhotoToXyY is an alias for [ProPhotoToXyYD65].
+//
+//	r, g, b: [0, 1]
+func ProPhotoToXyY(r, g, b float64) (x, y, luminance float64) {
+	return ProPhotoToXyYD65(r, g, b)
+}
+
 // Conversion path (3 steps):
 //
 //	ProPhoto
 //	-> Linear ProPhoto
 //	-> CIE XYZ D50
 //	-> CIE Lab D50
+//
+//	r, g, b: [0, 1]
 func ProPhotoToLabD50(r, g, b float64) (float64, float64, float64) {
 	r, g, b = ProPhotoDecode(r), ProPhotoDecode(g), ProPhotoDecode(b)
 
@@ -325,6 +374,13 @@ func ProPhotoToLabD50(r, g, b float64) (float64, float64, float64) {
 	return XyzD50ToLabD50(x, y, z)
 }
 
+// ProPhotoToLab is an alias for [ProPhotoToLabD50].
+//
+//	r, g, b: [0, 1]
+func ProPhotoToLab(r, g, b float64) (float64, float64, float64) {
+	return ProPhotoToLabD50(r, g, b)
+}
+
 // Conversion path (4 steps):
 //
 //	ProPhoto
@@ -332,6 +388,8 @@ func ProPhotoToLabD50(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D50
 //	-> CIE Lab D50
 //	-> CIE LCh D50
+//
+//	r, g, b: [0, 1]
 func ProPhotoToLchD50(r, g, b float64) (l, c, h float64) {
 	r, g, b = ProPhotoDecode(r), ProPhotoDecode(g), ProPhotoDecode(b)
 
@@ -343,6 +401,13 @@ func ProPhotoToLchD50(r, g, b float64) (l, c, h float64) {
 	return LxyToLch(l, a, b)
 }
 
+// ProPhotoToLch is an alias for [ProPhotoToLchD50].
+//
+//	r, g, b: [0, 1]
+func ProPhotoToLch(r, g, b float64) (l, c, h float64) {
+	return ProPhotoToLchD50(r, g, b)
+}
+
 // Conversion path (4 steps):
 //
 //	ProPhoto
@@ -350,6 +415,8 @@ func ProPhotoToLchD50(r, g, b float64) (l, c, h float64) {
 //	-> CIE XYZ D50
 //	-> CIE XYZ D65
 //	-> CIE Lab D65
+//
+//	r, g, b: [0, 1]
 func ProPhotoToLabD65(r, g, b float64) (float64, float64, float64) {
 	r, g, b = ProPhotoDecode(r), ProPhotoDecode(g), ProPhotoDecode(b)
 
@@ -368,6 +435,8 @@ func ProPhotoToLabD65(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> CIE Lab D65
 //	-> CIE LCh D65
+//
+//	r, g, b: [0, 1]
 func ProPhotoToLchD65(r, g, b float64) (l, c, h float64) {
 	r, g, b = ProPhotoDecode(r), ProPhotoDecode(g), ProPhotoDecode(b)
 
@@ -385,6 +454,8 @@ func ProPhotoToLchD65(r, g, b float64) (l, c, h float64) {
 //	-> Linear ProPhoto
 //	-> CIE XYZ D50
 //	-> CIE Luv D50
+//
+//	r, g, b: [0, 1]
 func ProPhotoToLuvD50(r, g, b float64) (l, u, v float64) {
 	r, g, b = ProPhotoDecode(r), ProPhotoDecode(g), ProPhotoDecode(b)
 
@@ -395,6 +466,13 @@ func ProPhotoToLuvD50(r, g, b float64) (l, u, v float64) {
 	return XyzD50ToLuvD50(x, y, z)
 }
 
+// ProPhotoToLuv is an alias for [ProPhotoToLuvD50].
+//
+//	r, g, b: [0, 1]
+func ProPhotoToLuv(r, g, b float64) (l, u, v float64) {
+	return ProPhotoToLuvD50(r, g, b)
+}
+
 // Conversion path (4 steps):
 //
 //	ProPhoto
@@ -402,6 +480,8 @@ func ProPhotoToLuvD50(r, g, b float64) (l, u, v float64) {
 //	-> CIE XYZ D50
 //	-> CIE Luv D50
 //	-> CIE LChuv D50
+//
+//	r, g, b: [0, 1]
 func ProPhotoToLchuvD50(r, g, b float64) (l, c, h float64) {
 	r, g, b = ProPhotoDecode(r), ProPhotoDecode(g), ProPhotoDecode(b)
 
@@ -413,6 +493,13 @@ func ProPhotoToLchuvD50(r, g, b float64) (l, c, h float64) {
 	return LxyToLch(l, u, v)
 }
 
+// ProPhotoToLchuv is an alias for [ProPhotoToLchuvD50].
+//
+//	r, g, b: [0, 1]
+func ProPhotoToLchuv(r, g, b float64) (l, c, h float64) {
+	return ProPhotoToLchuvD50(r, g, b)
+}
+
 // Conversion path (4 steps):
 //
 //	ProPhoto
@@ -420,6 +507,8 @@ func ProPhotoToLchuvD50(r, g, b float64) (l, c, h float64) {
 //	-> CIE XYZ D50
 //	-> CIE XYZ D65
 //	-> CIE Luv D65
+//
+//	r, g, b: [0, 1]
 func ProPhotoToLuvD65(r, g, b float64) (l, u, v float64) {
 	r, g, b = ProPhotoDecode(r), ProPhotoDecode(g), ProPhotoDecode(b)
 
@@ -438,6 +527,8 @@ func ProPhotoToLuvD65(r, g, b float64) (l, u, v float64) {
 //	-> CIE XYZ D65
 //	-> CIE Luv D65
 //	-> CIE LChuv D65
+//
+//	r, g, b: [0, 1]
 func ProPhotoToLchuvD65(r, g, b float64) (l, c, h float64) {
 	r, g, b = ProPhotoDecode(r), ProPhotoDecode(g), ProPhotoDecode(b)
 
@@ -456,6 +547,8 @@ func ProPhotoToLchuvD65(r, g, b float64) (l, c, h float64) {
 //	-> CIE XYZ D50
 //	-> CIE XYZ D65
 //	-> Oklab
+//
+//	r, g, b: [0, 1]
 func ProPhotoToOklab(r, g, b float64) (float64, float64, float64) {
 	r, g, b = ProPhotoDecode(r), ProPhotoDecode(g), ProPhotoDecode(b)
 
@@ -482,6 +575,8 @@ func ProPhotoToOklab(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> Oklab
 //	-> Oklch
+//
+//	r, g, b: [0, 1]
 func ProPhotoToOklch(r, g, b float64) (l, c, h float64) {
 	r, g, b = ProPhotoDecode(r), ProPhotoDecode(g), ProPhotoDecode(b)
 
@@ -509,6 +604,8 @@ func ProPhotoToOklch(r, g, b float64) (l, c, h float64) {
 //	-> Linear sRGB
 //	-> sRGB
 //	-> HSL
+//
+//	r, g, b: [0, 1]
 func ProPhotoToHsl(r, g, b float64) (h, s, l float64) {
 	r, g, b = ProPhotoDecode(r), ProPhotoDecode(g), ProPhotoDecode(b)
 
@@ -529,6 +626,8 @@ func ProPhotoToHsl(r, g, b float64) (h, s, l float64) {
 //	-> Linear sRGB
 //	-> sRGB
 //	-> HSV
+//
+//	r, g, b: [0, 1]
 func ProPhotoToHsv(r, g, b float64) (h, s, v float64) {
 	r, g, b = ProPhotoDecode(r), ProPhotoDecode(g), ProPhotoDecode(b)
 
@@ -549,6 +648,8 @@ func ProPhotoToHsv(r, g, b float64) (h, s, v float64) {
 //	-> Linear sRGB
 //	-> sRGB
 //	-> HWB
+//
+//	r, g, b: [0, 1]
 func ProPhotoToHwb(r, g, b float64) (float64, float64, float64) {
 	r, g, b = ProPhotoDecode(r), ProPhotoDecode(g), ProPhotoDecode(b)
 

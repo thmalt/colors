@@ -1,5 +1,9 @@
 package convert
 
+// LabD50ToXyzD50 converts CIE Lab D50 components to CIE XYZ D50.
+//
+//	l: [0, 100]
+//	a, b: [-125, 125] (typical)
 func LabD50ToXyzD50(l, a, b float64) (x, y, z float64) {
 	fy := (l + 16) * labInv116
 	fx := fy + a*labInv500
@@ -12,6 +16,9 @@ func LabD50ToXyzD50(l, a, b float64) (x, y, z float64) {
 	return
 }
 
+// XyzD50ToLabD50 converts CIE XYZ D50 components to CIE Lab D50.
+//
+//	x, y, z: [0, 1] (typical)
 func XyzD50ToLabD50(x, y, z float64) (l, a, b float64) {
 	fx := labF(x * d50InvX)
 	fy := labF(y * d50InvY)

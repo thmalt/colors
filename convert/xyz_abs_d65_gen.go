@@ -12,6 +12,10 @@ import (
 //	-> CIE XYZ D65
 //	-> Linear sRGB
 //	-> sRGB
+//
+//	x: [0, 193] (typical)
+//	y: [0, 203] (typical)
+//	z: [0, 221] (typical)
 func XyzAbsD65ToSrgb(x, y, z float64) (r, g, b float64) {
 	x, y, z = XyzAbsD65ToXyzD65(x, y, z)
 
@@ -27,6 +31,10 @@ func XyzAbsD65ToSrgb(x, y, z float64) (r, g, b float64) {
 //	Absolute XYZ D65
 //	-> CIE XYZ D65
 //	-> Linear sRGB
+//
+//	x: [0, 193] (typical)
+//	y: [0, 203] (typical)
+//	z: [0, 221] (typical)
 func XyzAbsD65ToLinearSrgb(x, y, z float64) (r, g, b float64) {
 	x, y, z = XyzAbsD65ToXyzD65(x, y, z)
 
@@ -43,6 +51,10 @@ func XyzAbsD65ToLinearSrgb(x, y, z float64) (r, g, b float64) {
 //	-> CIE XYZ D65
 //	-> Linear Display P3
 //	-> Display P3
+//
+//	x: [0, 193] (typical)
+//	y: [0, 203] (typical)
+//	z: [0, 221] (typical)
 func XyzAbsD65ToDisplayP3(x, y, z float64) (r, g, b float64) {
 	x, y, z = XyzAbsD65ToXyzD65(x, y, z)
 
@@ -58,6 +70,10 @@ func XyzAbsD65ToDisplayP3(x, y, z float64) (r, g, b float64) {
 //	Absolute XYZ D65
 //	-> CIE XYZ D65
 //	-> Linear Display P3
+//
+//	x: [0, 193] (typical)
+//	y: [0, 203] (typical)
+//	z: [0, 221] (typical)
 func XyzAbsD65ToLinearDisplayP3(x, y, z float64) (r, g, b float64) {
 	x, y, z = XyzAbsD65ToXyzD65(x, y, z)
 
@@ -74,6 +90,10 @@ func XyzAbsD65ToLinearDisplayP3(x, y, z float64) (r, g, b float64) {
 //	-> CIE XYZ D65
 //	-> Linear Adobe RGB (1998)
 //	-> Adobe RGB (1998)
+//
+//	x: [0, 193] (typical)
+//	y: [0, 203] (typical)
+//	z: [0, 221] (typical)
 func XyzAbsD65ToA98(x, y, z float64) (r, g, b float64) {
 	x, y, z = XyzAbsD65ToXyzD65(x, y, z)
 
@@ -89,6 +109,10 @@ func XyzAbsD65ToA98(x, y, z float64) (r, g, b float64) {
 //	Absolute XYZ D65
 //	-> CIE XYZ D65
 //	-> Linear Adobe RGB (1998)
+//
+//	x: [0, 193] (typical)
+//	y: [0, 203] (typical)
+//	z: [0, 221] (typical)
 func XyzAbsD65ToLinearA98(x, y, z float64) (r, g, b float64) {
 	x, y, z = XyzAbsD65ToXyzD65(x, y, z)
 
@@ -106,6 +130,10 @@ func XyzAbsD65ToLinearA98(x, y, z float64) (r, g, b float64) {
 //	-> CIE XYZ D50
 //	-> Linear ProPhoto
 //	-> ProPhoto
+//
+//	x: [0, 193] (typical)
+//	y: [0, 203] (typical)
+//	z: [0, 221] (typical)
 func XyzAbsD65ToProPhoto(x, y, z float64) (r, g, b float64) {
 	x, y, z = XyzAbsD65ToXyzD65(x, y, z)
 
@@ -122,6 +150,10 @@ func XyzAbsD65ToProPhoto(x, y, z float64) (r, g, b float64) {
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
 //	-> Linear ProPhoto
+//
+//	x: [0, 193] (typical)
+//	y: [0, 203] (typical)
+//	z: [0, 221] (typical)
 func XyzAbsD65ToLinearProPhoto(x, y, z float64) (r, g, b float64) {
 	x, y, z = XyzAbsD65ToXyzD65(x, y, z)
 
@@ -138,6 +170,10 @@ func XyzAbsD65ToLinearProPhoto(x, y, z float64) (r, g, b float64) {
 //	-> CIE XYZ D65
 //	-> Linear Rec. 2020
 //	-> Rec. 2020
+//
+//	x: [0, 193] (typical)
+//	y: [0, 203] (typical)
+//	z: [0, 221] (typical)
 func XyzAbsD65ToRec2020(x, y, z float64) (r, g, b float64) {
 	x, y, z = XyzAbsD65ToXyzD65(x, y, z)
 
@@ -154,6 +190,10 @@ func XyzAbsD65ToRec2020(x, y, z float64) (r, g, b float64) {
 //	-> CIE XYZ D65
 //	-> Linear Rec. 2020
 //	-> Rec. 2020 Scene Referred
+//
+//	x: [0, 193] (typical)
+//	y: [0, 203] (typical)
+//	z: [0, 221] (typical)
 func XyzAbsD65ToRec2020OETF(x, y, z float64) (r, g, b float64) {
 	x, y, z = XyzAbsD65ToXyzD65(x, y, z)
 
@@ -169,6 +209,10 @@ func XyzAbsD65ToRec2020OETF(x, y, z float64) (r, g, b float64) {
 //	Absolute XYZ D65
 //	-> CIE XYZ D65
 //	-> Linear Rec. 2020
+//
+//	x: [0, 193] (typical)
+//	y: [0, 203] (typical)
+//	z: [0, 221] (typical)
 func XyzAbsD65ToLinearRec2020(x, y, z float64) (r, g, b float64) {
 	x, y, z = XyzAbsD65ToXyzD65(x, y, z)
 
@@ -179,25 +223,31 @@ func XyzAbsD65ToLinearRec2020(x, y, z float64) (r, g, b float64) {
 	return
 }
 
-// Calls [XyzAbsD65ToLinearRec2020]
+// Equivalent to [XyzAbsD65ToLinearRec2020]
 //
-// Conversion path (3 steps):
+// Conversion path (2 steps):
 //
 //	Absolute XYZ D65
 //	-> CIE XYZ D65
-//	-> Linear Rec. 2020
 //	-> Linear Rec. 2100
+//
+//	x: [0, 193] (typical)
+//	y: [0, 203] (typical)
+//	z: [0, 221] (typical)
 func XyzAbsD65ToLinearRec2100(x, y, z float64) (r, g, b float64) {
 	return XyzAbsD65ToLinearRec2020(x, y, z)
 }
 
-// Conversion path (4 steps):
+// Conversion path (3 steps):
 //
 //	Absolute XYZ D65
 //	-> CIE XYZ D65
-//	-> Linear Rec. 2020
 //	-> Linear Rec. 2100
 //	-> Rec. 2100 PQ
+//
+//	x: [0, 193] (typical)
+//	y: [0, 203] (typical)
+//	z: [0, 221] (typical)
 func XyzAbsD65ToRec2100PQ(x, y, z float64) (r, g, b float64) {
 	x, y, z = XyzAbsD65ToXyzD65(x, y, z)
 
@@ -208,13 +258,16 @@ func XyzAbsD65ToRec2100PQ(x, y, z float64) (r, g, b float64) {
 	return Rec2100PQEncode(r), Rec2100PQEncode(g), Rec2100PQEncode(b)
 }
 
-// Conversion path (4 steps):
+// Conversion path (3 steps):
 //
 //	Absolute XYZ D65
 //	-> CIE XYZ D65
-//	-> Linear Rec. 2020
 //	-> Linear Rec. 2100
 //	-> Rec. 2100 HLG
+//
+//	x: [0, 193] (typical)
+//	y: [0, 203] (typical)
+//	z: [0, 221] (typical)
 func XyzAbsD65ToRec2100HLG(x, y, z float64) (r, g, b float64) {
 	x, y, z = XyzAbsD65ToXyzD65(x, y, z)
 
@@ -230,6 +283,10 @@ func XyzAbsD65ToRec2100HLG(x, y, z float64) (r, g, b float64) {
 //	Absolute XYZ D65
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
+//
+//	x: [0, 193] (typical)
+//	y: [0, 203] (typical)
+//	z: [0, 221] (typical)
 func XyzAbsD65ToXyzD50(x, y, z float64) (float64, float64, float64) {
 	x, y, z = XyzAbsD65ToXyzD65(x, y, z)
 
@@ -240,12 +297,25 @@ func XyzAbsD65ToXyzD50(x, y, z float64) (float64, float64, float64) {
 	return f1, f2, f3
 }
 
+// XyzAbsD65ToXyz is an alias for [XyzAbsD65ToXyzD65].
+//
+//	x: [0, 193] (typical)
+//	y: [0, 203] (typical)
+//	z: [0, 221] (typical)
+func XyzAbsD65ToXyz(x, y, z float64) (float64, float64, float64) {
+	return XyzAbsD65ToXyzD65(x, y, z)
+}
+
 // Conversion path (3 steps):
 //
 //	Absolute XYZ D65
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
 //	-> CIE xyY
+//
+//	x: [0, 193] (typical)
+//	y: [0, 203] (typical)
+//	z: [0, 221] (typical)
 func XyzAbsD65ToXyYD50(x, y, z float64) (float64, float64, float64) {
 	x, y, z = XyzAbsD65ToXyzD65(x, y, z)
 
@@ -261,9 +331,22 @@ func XyzAbsD65ToXyYD50(x, y, z float64) (float64, float64, float64) {
 //	Absolute XYZ D65
 //	-> CIE XYZ D65
 //	-> CIE xyY
+//
+//	x: [0, 193] (typical)
+//	y: [0, 203] (typical)
+//	z: [0, 221] (typical)
 func XyzAbsD65ToXyYD65(x, y, z float64) (float64, float64, float64) {
 	x, y, z = XyzAbsD65ToXyzD65(x, y, z)
 	return XyzToXyY(x, y, z)
+}
+
+// XyzAbsD65ToXyY is an alias for [XyzAbsD65ToXyYD65].
+//
+//	x: [0, 193] (typical)
+//	y: [0, 203] (typical)
+//	z: [0, 221] (typical)
+func XyzAbsD65ToXyY(x, y, z float64) (float64, float64, float64) {
+	return XyzAbsD65ToXyYD65(x, y, z)
 }
 
 // Conversion path (3 steps):
@@ -272,6 +355,10 @@ func XyzAbsD65ToXyYD65(x, y, z float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
 //	-> CIE Lab D50
+//
+//	x: [0, 193] (typical)
+//	y: [0, 203] (typical)
+//	z: [0, 221] (typical)
 func XyzAbsD65ToLabD50(x, y, z float64) (l, a, b float64) {
 	x, y, z = XyzAbsD65ToXyzD65(x, y, z)
 
@@ -282,6 +369,15 @@ func XyzAbsD65ToLabD50(x, y, z float64) (l, a, b float64) {
 	return XyzD50ToLabD50(f1, f2, f3)
 }
 
+// XyzAbsD65ToLab is an alias for [XyzAbsD65ToLabD50].
+//
+//	x: [0, 193] (typical)
+//	y: [0, 203] (typical)
+//	z: [0, 221] (typical)
+func XyzAbsD65ToLab(x, y, z float64) (l, a, b float64) {
+	return XyzAbsD65ToLabD50(x, y, z)
+}
+
 // Conversion path (4 steps):
 //
 //	Absolute XYZ D65
@@ -289,6 +385,10 @@ func XyzAbsD65ToLabD50(x, y, z float64) (l, a, b float64) {
 //	-> CIE XYZ D50
 //	-> CIE Lab D50
 //	-> CIE LCh D50
+//
+//	x: [0, 193] (typical)
+//	y: [0, 203] (typical)
+//	z: [0, 221] (typical)
 func XyzAbsD65ToLchD50(x, y, z float64) (l, c, h float64) {
 	x, y, z = XyzAbsD65ToXyzD65(x, y, z)
 
@@ -300,11 +400,24 @@ func XyzAbsD65ToLchD50(x, y, z float64) (l, c, h float64) {
 	return LxyToLch(l, a, b)
 }
 
+// XyzAbsD65ToLch is an alias for [XyzAbsD65ToLchD50].
+//
+//	x: [0, 193] (typical)
+//	y: [0, 203] (typical)
+//	z: [0, 221] (typical)
+func XyzAbsD65ToLch(x, y, z float64) (l, c, h float64) {
+	return XyzAbsD65ToLchD50(x, y, z)
+}
+
 // Conversion path (2 steps):
 //
 //	Absolute XYZ D65
 //	-> CIE XYZ D65
 //	-> CIE Lab D65
+//
+//	x: [0, 193] (typical)
+//	y: [0, 203] (typical)
+//	z: [0, 221] (typical)
 func XyzAbsD65ToLabD65(x, y, z float64) (l, a, b float64) {
 	x, y, z = XyzAbsD65ToXyzD65(x, y, z)
 	return XyzD65ToLabD65(x, y, z)
@@ -316,6 +429,10 @@ func XyzAbsD65ToLabD65(x, y, z float64) (l, a, b float64) {
 //	-> CIE XYZ D65
 //	-> CIE Lab D65
 //	-> CIE LCh D65
+//
+//	x: [0, 193] (typical)
+//	y: [0, 203] (typical)
+//	z: [0, 221] (typical)
 func XyzAbsD65ToLchD65(x, y, z float64) (l, c, h float64) {
 	x, y, z = XyzAbsD65ToXyzD65(x, y, z)
 	l, a, b := XyzD65ToLabD65(x, y, z)
@@ -328,6 +445,10 @@ func XyzAbsD65ToLchD65(x, y, z float64) (l, c, h float64) {
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
 //	-> CIE Luv D50
+//
+//	x: [0, 193] (typical)
+//	y: [0, 203] (typical)
+//	z: [0, 221] (typical)
 func XyzAbsD65ToLuvD50(x, y, z float64) (l, u, v float64) {
 	x, y, z = XyzAbsD65ToXyzD65(x, y, z)
 
@@ -338,6 +459,15 @@ func XyzAbsD65ToLuvD50(x, y, z float64) (l, u, v float64) {
 	return XyzD50ToLuvD50(f1, f2, f3)
 }
 
+// XyzAbsD65ToLuv is an alias for [XyzAbsD65ToLuvD50].
+//
+//	x: [0, 193] (typical)
+//	y: [0, 203] (typical)
+//	z: [0, 221] (typical)
+func XyzAbsD65ToLuv(x, y, z float64) (l, u, v float64) {
+	return XyzAbsD65ToLuvD50(x, y, z)
+}
+
 // Conversion path (4 steps):
 //
 //	Absolute XYZ D65
@@ -345,6 +475,10 @@ func XyzAbsD65ToLuvD50(x, y, z float64) (l, u, v float64) {
 //	-> CIE XYZ D50
 //	-> CIE Luv D50
 //	-> CIE LChuv D50
+//
+//	x: [0, 193] (typical)
+//	y: [0, 203] (typical)
+//	z: [0, 221] (typical)
 func XyzAbsD65ToLchuvD50(x, y, z float64) (l, c, h float64) {
 	x, y, z = XyzAbsD65ToXyzD65(x, y, z)
 
@@ -356,11 +490,24 @@ func XyzAbsD65ToLchuvD50(x, y, z float64) (l, c, h float64) {
 	return LxyToLch(l, u, v)
 }
 
+// XyzAbsD65ToLchuv is an alias for [XyzAbsD65ToLchuvD50].
+//
+//	x: [0, 193] (typical)
+//	y: [0, 203] (typical)
+//	z: [0, 221] (typical)
+func XyzAbsD65ToLchuv(x, y, z float64) (l, c, h float64) {
+	return XyzAbsD65ToLchuvD50(x, y, z)
+}
+
 // Conversion path (2 steps):
 //
 //	Absolute XYZ D65
 //	-> CIE XYZ D65
 //	-> CIE Luv D65
+//
+//	x: [0, 193] (typical)
+//	y: [0, 203] (typical)
+//	z: [0, 221] (typical)
 func XyzAbsD65ToLuvD65(x, y, z float64) (l, u, v float64) {
 	x, y, z = XyzAbsD65ToXyzD65(x, y, z)
 	return XyzD65ToLuvD65(x, y, z)
@@ -372,6 +519,10 @@ func XyzAbsD65ToLuvD65(x, y, z float64) (l, u, v float64) {
 //	-> CIE XYZ D65
 //	-> CIE Luv D65
 //	-> CIE LChuv D65
+//
+//	x: [0, 193] (typical)
+//	y: [0, 203] (typical)
+//	z: [0, 221] (typical)
 func XyzAbsD65ToLchuvD65(x, y, z float64) (l, c, h float64) {
 	x, y, z = XyzAbsD65ToXyzD65(x, y, z)
 	l, u, v := XyzD65ToLuvD65(x, y, z)
@@ -383,6 +534,10 @@ func XyzAbsD65ToLchuvD65(x, y, z float64) (l, c, h float64) {
 //	Absolute XYZ D65
 //	-> CIE XYZ D65
 //	-> Oklab
+//
+//	x: [0, 193] (typical)
+//	y: [0, 203] (typical)
+//	z: [0, 221] (typical)
 func XyzAbsD65ToOklab(x, y, z float64) (l, a, b float64) {
 	x, y, z = XyzAbsD65ToXyzD65(x, y, z)
 
@@ -407,6 +562,10 @@ func XyzAbsD65ToOklab(x, y, z float64) (l, a, b float64) {
 //	-> CIE XYZ D65
 //	-> Oklab
 //	-> Oklch
+//
+//	x: [0, 193] (typical)
+//	y: [0, 203] (typical)
+//	z: [0, 221] (typical)
 func XyzAbsD65ToOklch(x, y, z float64) (l, c, h float64) {
 	x, y, z = XyzAbsD65ToXyzD65(x, y, z)
 
@@ -432,6 +591,10 @@ func XyzAbsD65ToOklch(x, y, z float64) (l, c, h float64) {
 //	-> Linear sRGB
 //	-> sRGB
 //	-> HSL
+//
+//	x: [0, 193] (typical)
+//	y: [0, 203] (typical)
+//	z: [0, 221] (typical)
 func XyzAbsD65ToHsl(x, y, z float64) (h, s, l float64) {
 	x, y, z = XyzAbsD65ToXyzD65(x, y, z)
 
@@ -450,6 +613,10 @@ func XyzAbsD65ToHsl(x, y, z float64) (h, s, l float64) {
 //	-> Linear sRGB
 //	-> sRGB
 //	-> HSV
+//
+//	x: [0, 193] (typical)
+//	y: [0, 203] (typical)
+//	z: [0, 221] (typical)
 func XyzAbsD65ToHsv(x, y, z float64) (h, s, v float64) {
 	x, y, z = XyzAbsD65ToXyzD65(x, y, z)
 
@@ -468,6 +635,10 @@ func XyzAbsD65ToHsv(x, y, z float64) (h, s, v float64) {
 //	-> Linear sRGB
 //	-> sRGB
 //	-> HWB
+//
+//	x: [0, 193] (typical)
+//	y: [0, 203] (typical)
+//	z: [0, 221] (typical)
 func XyzAbsD65ToHwb(x, y, z float64) (h, w, b float64) {
 	x, y, z = XyzAbsD65ToXyzD65(x, y, z)
 

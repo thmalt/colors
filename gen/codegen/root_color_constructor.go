@@ -7,69 +7,77 @@ import (
 
 func genRootPkgColorConstructors(ctx *Context, w *writer.GoWriter) {
 	for _, space := range ctx.BuiltSpaces {
-		genRootPkgSpaceColorConstructor(ctx, w, space, false)
-		genRootPkgSpaceColorConstructor(ctx, w, space, true)
+		// genRootPkgSpaceColorConstructor(ctx, w, space, false)
+		// genRootPkgSpaceColorConstructor(ctx, w, space, true)
+		genRootPkgSpaceColorConstructor(ctx, w, space)
 	}
 }
 
-func genRootPkgSpaceColorConstructor(ctx *Context, w *writer.GoWriter, space *model.Space, withAlpha bool) {
-	funcName := space.Name
-	params := space.ChannelIdent()
-	alpha := "1"
+func genRootPkgSpaceColorConstructor(ctx *Context, w *writer.GoWriter, space *model.Space) {
+	for _, withAlpha := range []bool{false, true} {
+		alpha := "1"
+		cmtExtra := ""
+		funcName := space.Name
+		params := space.ChannelIdent()
 
-	if withAlpha {
-		funcName += "Alpha"
-		alpha = "alpha"
-		params = append(params, alpha)
-	}
-
-	w.Separate()
-	w.CommentFunc(func(w *writer.GoWriter) {
-		w.Write(funcName, " returns a [Color] from ", space.DisplayName, " components")
 		if withAlpha {
-			w.Write(" with alpha")
+			alpha = "alpha"
+			cmtExtra = " with alpha"
+			funcName += "Alpha"
+			params = append(params, alpha)
 		}
-		w.Writeln(".")
+
+		paramsWithType := joinIdentsWithType(FloatType, params...)
 
 		w.Separate()
-
-		writeSpaceCommentChannel(w, space)
-
-		if withAlpha {
-			w.LineWriteln("\talpha: [0, 1]")
-		}
-	})
-
-	w.Func(funcName)
-	w.FuncParams(joinIdentsWithType(FloatType, params...))
-	w.FuncResults("Color")
-	w.FuncBody()
-
-	w.Begin("return Color")
-	w.LineWriteln("space: ", w.Qual(ctx.SpacePkg, space.Name), ",")
-	for i, c := range space.Channels {
-		w.LineWrite("c", i+1, ": ")
-		if c.Circular {
-			min := snapToAnchor(c.Min)
-			max := snapToAnchor(c.Max)
-			if min == 0 && max == 360 {
-				w.Write("wrap360", '(', params[i], ')')
-			} else {
-				w.Write(
-					"wrap", '(',
-					params[i],
-					", ", formatFloat(min, shortest),
-					", ", formatFloat(max, shortest),
-					')',
-				)
+		w.CommentFunc(func(w *writer.GoWriter) {
+			w.Writef("%s returns a [Color] from %s components ([%s])%s.\n", funcName, space.DisplayName, w.Qual(ctx.SpacePkg, space.Name), cmtExtra)
+			writeChannelComments(w, space)
+			if withAlpha {
+				w.LineWriteln("\talpha: [0, 1]")
 			}
-		} else {
-			w.Write(params[i])
+		})
+		w.Func(funcName)
+		w.FuncParams(paramsWithType)
+		w.FuncResults("Color")
+		w.FuncBody()
+		w.Begin("return Color")
+		w.LineWritef("space: %s,", w.Qual(ctx.SpacePkg, space.Name))
+		for i, c := range space.Channels {
+			w.LineWritef("c%d: ", i+1)
+			if c.Circular {
+				min, max := snapToAnchor(c.Min), snapToAnchor(c.Max)
+				if min == 0 && max == 360 {
+					w.Writef("wrap360(%s)", params[i])
+				} else {
+					w.Writef("wrap(%s, %s, %s)", params[i], formatFloat(min, shortest), formatFloat(max, shortest))
+				}
+			} else {
+				w.Write(params[i])
+			}
+			w.Write(',')
 		}
-		w.Write(',')
-	}
-	w.LineWriteln("alpha: ", alpha, ",")
-	w.End()
+		w.LineWritef("alpha: %s,", alpha)
+		w.End()
+		w.End()
 
-	w.End()
+		for _, alias := range space.Aliases {
+			if withAlpha {
+				alias += "Alpha"
+			}
+			w.Separate()
+			w.CommentFunc(func(w *writer.GoWriter) {
+				w.Writef("%s returns a [Color] from %s components%s.\n", alias, space.DisplayName, cmtExtra)
+				w.Writef("It is an alias for [%s].\n", funcName)
+				writeChannelComments(w, space)
+			})
+			w.Func(alias)
+			w.FuncParams(paramsWithType)
+			w.FuncResults("Color")
+			w.FuncBody()
+			w.ReturnInline()
+			w.WriteCall(funcName, params...)
+			w.End()
+		}
+	}
 }

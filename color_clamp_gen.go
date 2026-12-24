@@ -16,29 +16,25 @@ func (c *Color) clampPtr() {
 	c.alpha = clamp01(c.alpha)
 
 	switch c.space {
-	case space.XyzD50, space.XyzD65, space.XyzAbsD65:
-	case space.Oklab:
-		c.c1 = clamp01(c.c1)
-	case space.LabD50, space.LabD65, space.LuvD50, space.LuvD65:
-		c.c1 = clamp(c.c1, 0, 100)
-	case space.Oklch:
-		c.c1 = clamp01(c.c1)
-		c.c3 = wrap360(c.c3)
-	case space.XyYD50, space.XyYD65:
-		c.c1 = clamp01(c.c1)
-		c.c2 = clamp01(c.c2)
-	case space.LchD50, space.LchD65, space.LchuvD50, space.LchuvD65:
-		c.c1 = clamp(c.c1, 0, 100)
-		c.c3 = wrap360(c.c3)
-	case space.Hsl, space.Hsv, space.Hwb:
-		c.c1 = wrap360(c.c1)
-		c.c2 = clamp01(c.c2)
-		c.c3 = clamp01(c.c3)
 	case space.Srgb, space.LinearSrgb, space.DisplayP3, space.LinearDisplayP3,
 		space.A98, space.LinearA98, space.ProPhoto, space.LinearProPhoto,
 		space.Rec2020, space.Rec2020OETF, space.LinearRec2020, space.LinearRec2100,
 		space.Rec2100PQ, space.Rec2100HLG:
 		c.c1 = clamp01(c.c1)
+		c.c2 = clamp01(c.c2)
+		c.c3 = clamp01(c.c3)
+	case space.LabD50, space.LabD65, space.LuvD50, space.LuvD65:
+		c.c1 = clamp(c.c1, 0, 100)
+	case space.LchD50, space.LchD65, space.LchuvD50, space.LchuvD65:
+		c.c1 = clamp(c.c1, 0, 100)
+		c.c3 = wrap360(c.c3)
+	case space.Oklab:
+		c.c1 = clamp01(c.c1)
+	case space.Oklch:
+		c.c1 = clamp01(c.c1)
+		c.c3 = wrap360(c.c3)
+	case space.Hsl, space.Hsv, space.Hwb:
+		c.c1 = wrap360(c.c1)
 		c.c2 = clamp01(c.c2)
 		c.c3 = clamp01(c.c3)
 	}

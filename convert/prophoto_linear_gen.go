@@ -13,6 +13,8 @@ import (
 //	-> CIE XYZ D65
 //	-> Linear sRGB
 //	-> sRGB
+//
+//	r, g, b: [0, 1]
 func LinearProPhotoToSrgb(r, g, b float64) (float64, float64, float64) {
 	f1 := 2.0343675434777992*r - 0.7276344741733605*g - 0.3067330693044386*b
 	f2 := -0.22882679819538754*r + 1.231753396226232*g - 0.0029265980308447108*b
@@ -27,6 +29,8 @@ func LinearProPhotoToSrgb(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D50
 //	-> CIE XYZ D65
 //	-> Linear sRGB
+//
+//	r, g, b: [0, 1]
 func LinearProPhotoToLinearSrgb(r, g, b float64) (float64, float64, float64) {
 	f1 := 2.0343675434777992*r - 0.7276344741733605*g - 0.3067330693044386*b
 	f2 := -0.22882679819538754*r + 1.231753396226232*g - 0.0029265980308447108*b
@@ -41,6 +45,8 @@ func LinearProPhotoToLinearSrgb(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> Linear Display P3
 //	-> Display P3
+//
+//	r, g, b: [0, 1]
 func LinearProPhotoToDisplayP3(r, g, b float64) (float64, float64, float64) {
 	f1 := 1.6325644756403463*r - 0.37976860913765814*g - 0.25279586650268804*b
 	f2 := -0.15370187517951672*r + 1.1667130856300256*g - 0.01301121045050935*b
@@ -55,6 +61,8 @@ func LinearProPhotoToDisplayP3(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D50
 //	-> CIE XYZ D65
 //	-> Linear Display P3
+//
+//	r, g, b: [0, 1]
 func LinearProPhotoToLinearDisplayP3(r, g, b float64) (float64, float64, float64) {
 	f1 := 1.6325644756403463*r - 0.37976860913765814*g - 0.25279586650268804*b
 	f2 := -0.15370187517951672*r + 1.1667130856300256*g - 0.01301121045050935*b
@@ -69,6 +77,8 @@ func LinearProPhotoToLinearDisplayP3(r, g, b float64) (float64, float64, float64
 //	-> CIE XYZ D65
 //	-> Linear Adobe RGB (1998)
 //	-> Adobe RGB (1998)
+//
+//	r, g, b: [0, 1]
 func LinearProPhotoToA98(r, g, b float64) (float64, float64, float64) {
 	f1 := 1.389641428825866*r - 0.1694550436588262*g - 0.22018638516703945*b
 	f2 := -0.22882679819538748*r + 1.2317533962262321*g - 0.0029265980308446965*b
@@ -83,6 +93,8 @@ func LinearProPhotoToA98(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D50
 //	-> CIE XYZ D65
 //	-> Linear Adobe RGB (1998)
+//
+//	r, g, b: [0, 1]
 func LinearProPhotoToLinearA98(r, g, b float64) (float64, float64, float64) {
 	f1 := 1.389641428825866*r - 0.1694550436588262*g - 0.22018638516703945*b
 	f2 := -0.22882679819538748*r + 1.2317533962262321*g - 0.0029265980308446965*b
@@ -94,6 +106,8 @@ func LinearProPhotoToLinearA98(r, g, b float64) (float64, float64, float64) {
 //
 //	Linear ProPhoto
 //	-> ProPhoto
+//
+//	r, g, b: [0, 1]
 func LinearProPhotoToProPhoto(r, g, b float64) (float64, float64, float64) {
 	return ProPhotoEncode(r), ProPhotoEncode(g), ProPhotoEncode(b)
 }
@@ -105,6 +119,8 @@ func LinearProPhotoToProPhoto(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> Linear Rec. 2020
 //	-> Rec. 2020
+//
+//	r, g, b: [0, 1]
 func LinearProPhotoToRec2020(r, g, b float64) (float64, float64, float64) {
 	f1 := 1.20065064757354*r - 0.05756371883832568*g - 0.1430869287352142*b
 	f2 := -0.06994344512182135*r + 1.080627953097656*g - 0.010684507975834796*b
@@ -120,6 +136,8 @@ func LinearProPhotoToRec2020(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> Linear Rec. 2020
 //	-> Rec. 2020 Scene Referred
+//
+//	r, g, b: [0, 1]
 func LinearProPhotoToRec2020OETF(r, g, b float64) (float64, float64, float64) {
 	f1 := 1.20065064757354*r - 0.05756371883832568*g - 0.1430869287352142*b
 	f2 := -0.06994344512182135*r + 1.080627953097656*g - 0.010684507975834796*b
@@ -134,6 +152,8 @@ func LinearProPhotoToRec2020OETF(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D50
 //	-> CIE XYZ D65
 //	-> Linear Rec. 2020
+//
+//	r, g, b: [0, 1]
 func LinearProPhotoToLinearRec2020(r, g, b float64) (float64, float64, float64) {
 	f1 := 1.20065064757354*r - 0.05756371883832568*g - 0.1430869287352142*b
 	f2 := -0.06994344512182135*r + 1.080627953097656*g - 0.010684507975834796*b
@@ -141,27 +161,29 @@ func LinearProPhotoToLinearRec2020(r, g, b float64) (float64, float64, float64) 
 	return f1, f2, f3
 }
 
-// Calls [LinearProPhotoToLinearRec2020]
+// Equivalent to [LinearProPhotoToLinearRec2020]
 //
+// Conversion path (3 steps):
+//
+//	Linear ProPhoto
+//	-> CIE XYZ D50
+//	-> CIE XYZ D65
+//	-> Linear Rec. 2100
+//
+//	r, g, b: [0, 1]
+func LinearProPhotoToLinearRec2100(r, g, b float64) (float64, float64, float64) {
+	return LinearProPhotoToLinearRec2020(r, g, b)
+}
+
 // Conversion path (4 steps):
 //
 //	Linear ProPhoto
 //	-> CIE XYZ D50
 //	-> CIE XYZ D65
-//	-> Linear Rec. 2020
-//	-> Linear Rec. 2100
-func LinearProPhotoToLinearRec2100(r, g, b float64) (float64, float64, float64) {
-	return LinearProPhotoToLinearRec2020(r, g, b)
-}
-
-// Conversion path (5 steps):
-//
-//	Linear ProPhoto
-//	-> CIE XYZ D50
-//	-> CIE XYZ D65
-//	-> Linear Rec. 2020
 //	-> Linear Rec. 2100
 //	-> Rec. 2100 PQ
+//
+//	r, g, b: [0, 1]
 func LinearProPhotoToRec2100PQ(r, g, b float64) (float64, float64, float64) {
 	f1 := 1.20065064757354*r - 0.05756371883832568*g - 0.1430869287352142*b
 	f2 := -0.06994344512182135*r + 1.080627953097656*g - 0.010684507975834796*b
@@ -170,14 +192,15 @@ func LinearProPhotoToRec2100PQ(r, g, b float64) (float64, float64, float64) {
 	return Rec2100PQEncode(f1), Rec2100PQEncode(f2), Rec2100PQEncode(f3)
 }
 
-// Conversion path (5 steps):
+// Conversion path (4 steps):
 //
 //	Linear ProPhoto
 //	-> CIE XYZ D50
 //	-> CIE XYZ D65
-//	-> Linear Rec. 2020
 //	-> Linear Rec. 2100
 //	-> Rec. 2100 HLG
+//
+//	r, g, b: [0, 1]
 func LinearProPhotoToRec2100HLG(r, g, b float64) (float64, float64, float64) {
 	f1 := 1.20065064757354*r - 0.05756371883832568*g - 0.1430869287352142*b
 	f2 := -0.06994344512182135*r + 1.080627953097656*g - 0.010684507975834796*b
@@ -190,6 +213,8 @@ func LinearProPhotoToRec2100HLG(r, g, b float64) (float64, float64, float64) {
 //
 //	Linear ProPhoto
 //	-> CIE XYZ D50
+//
+//	r, g, b: [0, 1]
 func LinearProPhotoToXyzD50(r, g, b float64) (x, y, z float64) {
 	x = 0.7977604896723026*r + 0.13518583717574031*g + 0.0313493495815248*b
 	y = 0.28807112822929337*r + 0.7118432178101014*g + 0.00008565396060525902*b
@@ -202,11 +227,20 @@ func LinearProPhotoToXyzD50(r, g, b float64) (x, y, z float64) {
 //	Linear ProPhoto
 //	-> CIE XYZ D50
 //	-> CIE XYZ D65
+//
+//	r, g, b: [0, 1]
 func LinearProPhotoToXyzD65(r, g, b float64) (x, y, z float64) {
 	x = 0.755584946617753*r + 0.11272399588586414*g + 0.0821469845480544*b
 	y = 0.2683182806216315*r + 0.7151231912368589*g + 0.016558528141509373*b
 	z = 0.003915972857256668*r - 0.012933550658199788*g + 1.0980753285608214*b
 	return
+}
+
+// LinearProPhotoToXyz is an alias for [LinearProPhotoToXyzD65].
+//
+//	r, g, b: [0, 1]
+func LinearProPhotoToXyz(r, g, b float64) (x, y, z float64) {
+	return LinearProPhotoToXyzD65(r, g, b)
 }
 
 // Conversion path (3 steps):
@@ -215,6 +249,8 @@ func LinearProPhotoToXyzD65(r, g, b float64) (x, y, z float64) {
 //	-> CIE XYZ D50
 //	-> CIE XYZ D65
 //	-> Absolute XYZ D65
+//
+//	r, g, b: [0, 1]
 func LinearProPhotoToXyzAbsD65(r, g, b float64) (x, y, z float64) {
 	x = 0.755584946617753*r + 0.11272399588586414*g + 0.0821469845480544*b
 	y = 0.2683182806216315*r + 0.7151231912368589*g + 0.016558528141509373*b
@@ -228,6 +264,8 @@ func LinearProPhotoToXyzAbsD65(r, g, b float64) (x, y, z float64) {
 //	Linear ProPhoto
 //	-> CIE XYZ D50
 //	-> CIE xyY
+//
+//	r, g, b: [0, 1]
 func LinearProPhotoToXyYD50(r, g, b float64) (x, y, luminance float64) {
 	x = 0.7977604896723026*r + 0.13518583717574031*g + 0.0313493495815248*b
 	y = 0.28807112822929337*r + 0.7118432178101014*g + 0.00008565396060525902*b
@@ -242,6 +280,8 @@ func LinearProPhotoToXyYD50(r, g, b float64) (x, y, luminance float64) {
 //	-> CIE XYZ D50
 //	-> CIE XYZ D65
 //	-> CIE xyY
+//
+//	r, g, b: [0, 1]
 func LinearProPhotoToXyYD65(r, g, b float64) (x, y, luminance float64) {
 	x = 0.755584946617753*r + 0.11272399588586414*g + 0.0821469845480544*b
 	y = 0.2683182806216315*r + 0.7151231912368589*g + 0.016558528141509373*b
@@ -250,11 +290,20 @@ func LinearProPhotoToXyYD65(r, g, b float64) (x, y, luminance float64) {
 	return XyzToXyY(x, y, z)
 }
 
+// LinearProPhotoToXyY is an alias for [LinearProPhotoToXyYD65].
+//
+//	r, g, b: [0, 1]
+func LinearProPhotoToXyY(r, g, b float64) (x, y, luminance float64) {
+	return LinearProPhotoToXyYD65(r, g, b)
+}
+
 // Conversion path (2 steps):
 //
 //	Linear ProPhoto
 //	-> CIE XYZ D50
 //	-> CIE Lab D50
+//
+//	r, g, b: [0, 1]
 func LinearProPhotoToLabD50(r, g, b float64) (float64, float64, float64) {
 	x := 0.7977604896723026*r + 0.13518583717574031*g + 0.0313493495815248*b
 	y := 0.28807112822929337*r + 0.7118432178101014*g + 0.00008565396060525902*b
@@ -263,12 +312,21 @@ func LinearProPhotoToLabD50(r, g, b float64) (float64, float64, float64) {
 	return XyzD50ToLabD50(x, y, z)
 }
 
+// LinearProPhotoToLab is an alias for [LinearProPhotoToLabD50].
+//
+//	r, g, b: [0, 1]
+func LinearProPhotoToLab(r, g, b float64) (float64, float64, float64) {
+	return LinearProPhotoToLabD50(r, g, b)
+}
+
 // Conversion path (3 steps):
 //
 //	Linear ProPhoto
 //	-> CIE XYZ D50
 //	-> CIE Lab D50
 //	-> CIE LCh D50
+//
+//	r, g, b: [0, 1]
 func LinearProPhotoToLchD50(r, g, b float64) (l, c, h float64) {
 	x := 0.7977604896723026*r + 0.13518583717574031*g + 0.0313493495815248*b
 	y := 0.28807112822929337*r + 0.7118432178101014*g + 0.00008565396060525902*b
@@ -278,12 +336,21 @@ func LinearProPhotoToLchD50(r, g, b float64) (l, c, h float64) {
 	return LxyToLch(l, a, b)
 }
 
+// LinearProPhotoToLch is an alias for [LinearProPhotoToLchD50].
+//
+//	r, g, b: [0, 1]
+func LinearProPhotoToLch(r, g, b float64) (l, c, h float64) {
+	return LinearProPhotoToLchD50(r, g, b)
+}
+
 // Conversion path (3 steps):
 //
 //	Linear ProPhoto
 //	-> CIE XYZ D50
 //	-> CIE XYZ D65
 //	-> CIE Lab D65
+//
+//	r, g, b: [0, 1]
 func LinearProPhotoToLabD65(r, g, b float64) (float64, float64, float64) {
 	x := 0.755584946617753*r + 0.11272399588586414*g + 0.0821469845480544*b
 	y := 0.2683182806216315*r + 0.7151231912368589*g + 0.016558528141509373*b
@@ -299,6 +366,8 @@ func LinearProPhotoToLabD65(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> CIE Lab D65
 //	-> CIE LCh D65
+//
+//	r, g, b: [0, 1]
 func LinearProPhotoToLchD65(r, g, b float64) (l, c, h float64) {
 	x := 0.755584946617753*r + 0.11272399588586414*g + 0.0821469845480544*b
 	y := 0.2683182806216315*r + 0.7151231912368589*g + 0.016558528141509373*b
@@ -313,6 +382,8 @@ func LinearProPhotoToLchD65(r, g, b float64) (l, c, h float64) {
 //	Linear ProPhoto
 //	-> CIE XYZ D50
 //	-> CIE Luv D50
+//
+//	r, g, b: [0, 1]
 func LinearProPhotoToLuvD50(r, g, b float64) (l, u, v float64) {
 	x := 0.7977604896723026*r + 0.13518583717574031*g + 0.0313493495815248*b
 	y := 0.28807112822929337*r + 0.7118432178101014*g + 0.00008565396060525902*b
@@ -321,12 +392,21 @@ func LinearProPhotoToLuvD50(r, g, b float64) (l, u, v float64) {
 	return XyzD50ToLuvD50(x, y, z)
 }
 
+// LinearProPhotoToLuv is an alias for [LinearProPhotoToLuvD50].
+//
+//	r, g, b: [0, 1]
+func LinearProPhotoToLuv(r, g, b float64) (l, u, v float64) {
+	return LinearProPhotoToLuvD50(r, g, b)
+}
+
 // Conversion path (3 steps):
 //
 //	Linear ProPhoto
 //	-> CIE XYZ D50
 //	-> CIE Luv D50
 //	-> CIE LChuv D50
+//
+//	r, g, b: [0, 1]
 func LinearProPhotoToLchuvD50(r, g, b float64) (l, c, h float64) {
 	x := 0.7977604896723026*r + 0.13518583717574031*g + 0.0313493495815248*b
 	y := 0.28807112822929337*r + 0.7118432178101014*g + 0.00008565396060525902*b
@@ -336,12 +416,21 @@ func LinearProPhotoToLchuvD50(r, g, b float64) (l, c, h float64) {
 	return LxyToLch(l, u, v)
 }
 
+// LinearProPhotoToLchuv is an alias for [LinearProPhotoToLchuvD50].
+//
+//	r, g, b: [0, 1]
+func LinearProPhotoToLchuv(r, g, b float64) (l, c, h float64) {
+	return LinearProPhotoToLchuvD50(r, g, b)
+}
+
 // Conversion path (3 steps):
 //
 //	Linear ProPhoto
 //	-> CIE XYZ D50
 //	-> CIE XYZ D65
 //	-> CIE Luv D65
+//
+//	r, g, b: [0, 1]
 func LinearProPhotoToLuvD65(r, g, b float64) (l, u, v float64) {
 	x := 0.755584946617753*r + 0.11272399588586414*g + 0.0821469845480544*b
 	y := 0.2683182806216315*r + 0.7151231912368589*g + 0.016558528141509373*b
@@ -357,6 +446,8 @@ func LinearProPhotoToLuvD65(r, g, b float64) (l, u, v float64) {
 //	-> CIE XYZ D65
 //	-> CIE Luv D65
 //	-> CIE LChuv D65
+//
+//	r, g, b: [0, 1]
 func LinearProPhotoToLchuvD65(r, g, b float64) (l, c, h float64) {
 	x := 0.755584946617753*r + 0.11272399588586414*g + 0.0821469845480544*b
 	y := 0.2683182806216315*r + 0.7151231912368589*g + 0.016558528141509373*b
@@ -372,6 +463,8 @@ func LinearProPhotoToLchuvD65(r, g, b float64) (l, c, h float64) {
 //	-> CIE XYZ D50
 //	-> CIE XYZ D65
 //	-> Oklab
+//
+//	r, g, b: [0, 1]
 func LinearProPhotoToOklab(r, g, b float64) (float64, float64, float64) {
 	f1 := 0.7154424243056291*r + 0.35279783713060575*g - 0.0682402614362351*b
 	f2 := 0.27440814683324566*r + 0.6678051564290166*g + 0.057786696737737606*b
@@ -395,6 +488,8 @@ func LinearProPhotoToOklab(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> Oklab
 //	-> Oklch
+//
+//	r, g, b: [0, 1]
 func LinearProPhotoToOklch(r, g, b float64) (l, c, h float64) {
 	f1 := 0.7154424243056291*r + 0.35279783713060575*g - 0.0682402614362351*b
 	f2 := 0.27440814683324566*r + 0.6678051564290166*g + 0.057786696737737606*b
@@ -419,6 +514,8 @@ func LinearProPhotoToOklch(r, g, b float64) (l, c, h float64) {
 //	-> Linear sRGB
 //	-> sRGB
 //	-> HSL
+//
+//	r, g, b: [0, 1]
 func LinearProPhotoToHsl(r, g, b float64) (h, s, l float64) {
 	f1 := 2.0343675434777992*r - 0.7276344741733605*g - 0.3067330693044386*b
 	f2 := -0.22882679819538754*r + 1.231753396226232*g - 0.0029265980308447108*b
@@ -436,6 +533,8 @@ func LinearProPhotoToHsl(r, g, b float64) (h, s, l float64) {
 //	-> Linear sRGB
 //	-> sRGB
 //	-> HSV
+//
+//	r, g, b: [0, 1]
 func LinearProPhotoToHsv(r, g, b float64) (h, s, v float64) {
 	f1 := 2.0343675434777992*r - 0.7276344741733605*g - 0.3067330693044386*b
 	f2 := -0.22882679819538754*r + 1.231753396226232*g - 0.0029265980308447108*b
@@ -453,6 +552,8 @@ func LinearProPhotoToHsv(r, g, b float64) (h, s, v float64) {
 //	-> Linear sRGB
 //	-> sRGB
 //	-> HWB
+//
+//	r, g, b: [0, 1]
 func LinearProPhotoToHwb(r, g, b float64) (float64, float64, float64) {
 	f1 := 2.0343675434777992*r - 0.7276344741733605*g - 0.3067330693044386*b
 	f2 := -0.22882679819538754*r + 1.231753396226232*g - 0.0029265980308447108*b

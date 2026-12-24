@@ -4,6 +4,9 @@ package convert
 //
 //	HSV
 //	-> sRGB
+//
+//	h: [0, 360)
+//	s, v: [0, 1]
 func HsvToSrgb(h, s, v float64) (r, g, b float64) {
 	if s == 0 {
 		return v, v, v
@@ -47,6 +50,9 @@ func HsvToSrgb(h, s, v float64) (r, g, b float64) {
 //
 //	HSV
 //	-> HSL
+//
+//	h: [0, 360)
+//	s, v: [0, 1]
 func HsvToHsl(h, s, v float64) (float64, float64, float64) {
 	l := v * (1 - s*0.5)
 
@@ -61,6 +67,9 @@ func HsvToHsl(h, s, v float64) (float64, float64, float64) {
 //
 //	HSV
 //	-> HWB
+//
+//	h: [0, 360)
+//	s, v: [0, 1]
 func HsvToHwb(h, s, v float64) (float64, float64, float64) {
 	w := v * (1 - s)
 	b := 1 - v

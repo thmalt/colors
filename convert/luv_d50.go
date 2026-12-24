@@ -8,6 +8,9 @@ const (
 	luvD50WhiteVPrime = 9 * d50Y * luvD50WhiteInvDen
 )
 
+// XyzD50ToLuvD50 converts CIE XYZ D50 components to CIE Luv D50.
+//
+//	x, y, z: [0, 1] (typical)
 func XyzD50ToLuvD50(x, y, z float64) (l, u, v float64) {
 	if yr := y * d50InvY; yr > labEpsilon {
 		l = 116*math.Cbrt(yr) - 16
@@ -31,6 +34,11 @@ func XyzD50ToLuvD50(x, y, z float64) (l, u, v float64) {
 	return
 }
 
+// LuvD50ToXyzD50 converts CIE Luv D50 components to CIE XYZ D50.
+//
+//	l: [0, 100]
+//	u: [-134, 220] (typical)
+//	v: [-140, 122] (typical)
 func LuvD50ToXyzD50(l, u, v float64) (x, y, z float64) {
 	if l <= 0 {
 		return 0, 0, 0

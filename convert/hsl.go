@@ -6,6 +6,9 @@ import "math"
 //
 //	HSL
 //	-> sRGB
+//
+//	h: [0, 360)
+//	s, l: [0, 1]
 func HslToSrgb(h, s, l float64) (r, g, b float64) {
 	if s == 0 {
 		return l, l, l
@@ -49,6 +52,9 @@ func HslToSrgb(h, s, l float64) (r, g, b float64) {
 //
 //	HSL
 //	-> HSV
+//
+//	h: [0, 360)
+//	s, l: [0, 1]
 func HslToHsv(h, s, l float64) (float64, float64, float64) {
 	v := l + s*min(l, 1-l)
 
@@ -63,6 +69,9 @@ func HslToHsv(h, s, l float64) (float64, float64, float64) {
 //
 //	HSL
 //	-> HWB
+//
+//	h: [0, 360)
+//	s, l: [0, 1]
 func HslToHwb(h, s, l float64) (float64, float64, float64) {
 	c := (1 - math.Abs(2*l-1)) * s
 	w := l - c*0.5

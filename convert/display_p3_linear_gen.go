@@ -12,6 +12,8 @@ import (
 //	-> CIE XYZ D65
 //	-> Linear sRGB
 //	-> sRGB
+//
+//	r, g, b: [0, 1]
 func LinearDisplayP3ToSrgb(r, g, b float64) (float64, float64, float64) {
 	f1 := 1.22494017628056*r - 0.22494017628056012*g
 	f2 := -0.04205695470968811*r + 1.042056954709688*g
@@ -25,6 +27,8 @@ func LinearDisplayP3ToSrgb(r, g, b float64) (float64, float64, float64) {
 //	Linear Display P3
 //	-> CIE XYZ D65
 //	-> Linear sRGB
+//
+//	r, g, b: [0, 1]
 func LinearDisplayP3ToLinearSrgb(r, g, b float64) (float64, float64, float64) {
 	f1 := 1.22494017628056*r - 0.22494017628056012*g
 	f2 := -0.04205695470968811*r + 1.042056954709688*g
@@ -36,6 +40,8 @@ func LinearDisplayP3ToLinearSrgb(r, g, b float64) (float64, float64, float64) {
 //
 //	Linear Display P3
 //	-> Display P3
+//
+//	r, g, b: [0, 1]
 func LinearDisplayP3ToDisplayP3(r, g, b float64) (float64, float64, float64) {
 	return SrgbEncode(r), SrgbEncode(g), SrgbEncode(b)
 }
@@ -46,6 +52,8 @@ func LinearDisplayP3ToDisplayP3(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> Linear Adobe RGB (1998)
 //	-> Adobe RGB (1998)
+//
+//	r, g, b: [0, 1]
 func LinearDisplayP3ToA98(r, g, b float64) (float64, float64, float64) {
 	f1 := 0.8640051374740486*r + 0.13599486252595194*g
 	f2 := -0.04205695470968806*r + 1.0420569547096883*g
@@ -59,6 +67,8 @@ func LinearDisplayP3ToA98(r, g, b float64) (float64, float64, float64) {
 //	Linear Display P3
 //	-> CIE XYZ D65
 //	-> Linear Adobe RGB (1998)
+//
+//	r, g, b: [0, 1]
 func LinearDisplayP3ToLinearA98(r, g, b float64) (float64, float64, float64) {
 	f1 := 0.8640051374740486*r + 0.13599486252595194*g
 	f2 := -0.04205695470968806*r + 1.0420569547096883*g
@@ -73,6 +83,8 @@ func LinearDisplayP3ToLinearA98(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D50
 //	-> Linear ProPhoto
 //	-> ProPhoto
+//
+//	r, g, b: [0, 1]
 func LinearDisplayP3ToProPhoto(r, g, b float64) (float64, float64, float64) {
 	f1 := 0.6316912201865842*r + 0.2139281848429237*g + 0.154380594970492*b
 	f2 := 0.08320431685860853*r + 0.8858575096463889*g + 0.03093817349500224*b
@@ -87,6 +99,8 @@ func LinearDisplayP3ToProPhoto(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
 //	-> Linear ProPhoto
+//
+//	r, g, b: [0, 1]
 func LinearDisplayP3ToLinearProPhoto(r, g, b float64) (float64, float64, float64) {
 	f1 := 0.6316912201865842*r + 0.2139281848429237*g + 0.154380594970492*b
 	f2 := 0.08320431685860853*r + 0.8858575096463889*g + 0.03093817349500224*b
@@ -100,6 +114,8 @@ func LinearDisplayP3ToLinearProPhoto(r, g, b float64) (float64, float64, float64
 //	-> CIE XYZ D65
 //	-> Linear Rec. 2020
 //	-> Rec. 2020
+//
+//	r, g, b: [0, 1]
 func LinearDisplayP3ToRec2020(r, g, b float64) (float64, float64, float64) {
 	f1 := 0.7538330343617219*r + 0.1985973690526164*g + 0.047569596585661844*b
 	f2 := 0.0457438489653583*r + 0.9417772198116937*g + 0.012478931222948117*b
@@ -114,6 +130,8 @@ func LinearDisplayP3ToRec2020(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> Linear Rec. 2020
 //	-> Rec. 2020 Scene Referred
+//
+//	r, g, b: [0, 1]
 func LinearDisplayP3ToRec2020OETF(r, g, b float64) (float64, float64, float64) {
 	f1 := 0.7538330343617219*r + 0.1985973690526164*g + 0.047569596585661844*b
 	f2 := 0.0457438489653583*r + 0.9417772198116937*g + 0.012478931222948117*b
@@ -127,6 +145,8 @@ func LinearDisplayP3ToRec2020OETF(r, g, b float64) (float64, float64, float64) {
 //	Linear Display P3
 //	-> CIE XYZ D65
 //	-> Linear Rec. 2020
+//
+//	r, g, b: [0, 1]
 func LinearDisplayP3ToLinearRec2020(r, g, b float64) (float64, float64, float64) {
 	f1 := 0.7538330343617219*r + 0.1985973690526164*g + 0.047569596585661844*b
 	f2 := 0.0457438489653583*r + 0.9417772198116937*g + 0.012478931222948117*b
@@ -134,25 +154,27 @@ func LinearDisplayP3ToLinearRec2020(r, g, b float64) (float64, float64, float64)
 	return f1, f2, f3
 }
 
-// Calls [LinearDisplayP3ToLinearRec2020]
+// Equivalent to [LinearDisplayP3ToLinearRec2020]
 //
-// Conversion path (3 steps):
+// Conversion path (2 steps):
 //
 //	Linear Display P3
 //	-> CIE XYZ D65
-//	-> Linear Rec. 2020
 //	-> Linear Rec. 2100
+//
+//	r, g, b: [0, 1]
 func LinearDisplayP3ToLinearRec2100(r, g, b float64) (float64, float64, float64) {
 	return LinearDisplayP3ToLinearRec2020(r, g, b)
 }
 
-// Conversion path (4 steps):
+// Conversion path (3 steps):
 //
 //	Linear Display P3
 //	-> CIE XYZ D65
-//	-> Linear Rec. 2020
 //	-> Linear Rec. 2100
 //	-> Rec. 2100 PQ
+//
+//	r, g, b: [0, 1]
 func LinearDisplayP3ToRec2100PQ(r, g, b float64) (float64, float64, float64) {
 	f1 := 0.7538330343617219*r + 0.1985973690526164*g + 0.047569596585661844*b
 	f2 := 0.0457438489653583*r + 0.9417772198116937*g + 0.012478931222948117*b
@@ -161,13 +183,14 @@ func LinearDisplayP3ToRec2100PQ(r, g, b float64) (float64, float64, float64) {
 	return Rec2100PQEncode(f1), Rec2100PQEncode(f2), Rec2100PQEncode(f3)
 }
 
-// Conversion path (4 steps):
+// Conversion path (3 steps):
 //
 //	Linear Display P3
 //	-> CIE XYZ D65
-//	-> Linear Rec. 2020
 //	-> Linear Rec. 2100
 //	-> Rec. 2100 HLG
+//
+//	r, g, b: [0, 1]
 func LinearDisplayP3ToRec2100HLG(r, g, b float64) (float64, float64, float64) {
 	f1 := 0.7538330343617219*r + 0.1985973690526164*g + 0.047569596585661844*b
 	f2 := 0.0457438489653583*r + 0.9417772198116937*g + 0.012478931222948117*b
@@ -181,6 +204,8 @@ func LinearDisplayP3ToRec2100HLG(r, g, b float64) (float64, float64, float64) {
 //	Linear Display P3
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
+//
+//	r, g, b: [0, 1]
 func LinearDisplayP3ToXyzD50(r, g, b float64) (x, y, z float64) {
 	x = 0.5151464429681158*r + 0.29200998206385786*g + 0.15713925139759397*b
 	y = 0.2412003221252552*r + 0.6922225411313817*g + 0.06657713674336295*b
@@ -192,6 +217,8 @@ func LinearDisplayP3ToXyzD50(r, g, b float64) (x, y, z float64) {
 //
 //	Linear Display P3
 //	-> CIE XYZ D65
+//
+//	r, g, b: [0, 1]
 func LinearDisplayP3ToXyzD65(r, g, b float64) (x, y, z float64) {
 	x = 0.4865709486482162*r + 0.265667693169093*g + 0.19821728523436252*b
 	y = 0.2289745640697488*r + 0.6917385218365062*g + 0.07928691409374501*b
@@ -199,11 +226,20 @@ func LinearDisplayP3ToXyzD65(r, g, b float64) (x, y, z float64) {
 	return
 }
 
+// LinearDisplayP3ToXyz is an alias for [LinearDisplayP3ToXyzD65].
+//
+//	r, g, b: [0, 1]
+func LinearDisplayP3ToXyz(r, g, b float64) (x, y, z float64) {
+	return LinearDisplayP3ToXyzD65(r, g, b)
+}
+
 // Conversion path (2 steps):
 //
 //	Linear Display P3
 //	-> CIE XYZ D65
 //	-> Absolute XYZ D65
+//
+//	r, g, b: [0, 1]
 func LinearDisplayP3ToXyzAbsD65(r, g, b float64) (x, y, z float64) {
 	x = 0.4865709486482162*r + 0.265667693169093*g + 0.19821728523436252*b
 	y = 0.2289745640697488*r + 0.6917385218365062*g + 0.07928691409374501*b
@@ -218,6 +254,8 @@ func LinearDisplayP3ToXyzAbsD65(r, g, b float64) (x, y, z float64) {
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
 //	-> CIE xyY
+//
+//	r, g, b: [0, 1]
 func LinearDisplayP3ToXyYD50(r, g, b float64) (x, y, luminance float64) {
 	x = 0.5151464429681158*r + 0.29200998206385786*g + 0.15713925139759397*b
 	y = 0.2412003221252552*r + 0.6922225411313817*g + 0.06657713674336295*b
@@ -231,6 +269,8 @@ func LinearDisplayP3ToXyYD50(r, g, b float64) (x, y, luminance float64) {
 //	Linear Display P3
 //	-> CIE XYZ D65
 //	-> CIE xyY
+//
+//	r, g, b: [0, 1]
 func LinearDisplayP3ToXyYD65(r, g, b float64) (x, y, luminance float64) {
 	x = 0.4865709486482162*r + 0.265667693169093*g + 0.19821728523436252*b
 	y = 0.2289745640697488*r + 0.6917385218365062*g + 0.07928691409374501*b
@@ -239,18 +279,34 @@ func LinearDisplayP3ToXyYD65(r, g, b float64) (x, y, luminance float64) {
 	return XyzToXyY(x, y, z)
 }
 
+// LinearDisplayP3ToXyY is an alias for [LinearDisplayP3ToXyYD65].
+//
+//	r, g, b: [0, 1]
+func LinearDisplayP3ToXyY(r, g, b float64) (x, y, luminance float64) {
+	return LinearDisplayP3ToXyYD65(r, g, b)
+}
+
 // Conversion path (3 steps):
 //
 //	Linear Display P3
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
 //	-> CIE Lab D50
+//
+//	r, g, b: [0, 1]
 func LinearDisplayP3ToLabD50(r, g, b float64) (float64, float64, float64) {
 	x := 0.5151464429681158*r + 0.29200998206385786*g + 0.15713925139759397*b
 	y := 0.2412003221252552*r + 0.6922225411313817*g + 0.06657713674336295*b
 	z := -0.0010501391471401667*r + 0.04187827018907464*g + 0.7842764714685259*b
 
 	return XyzD50ToLabD50(x, y, z)
+}
+
+// LinearDisplayP3ToLab is an alias for [LinearDisplayP3ToLabD50].
+//
+//	r, g, b: [0, 1]
+func LinearDisplayP3ToLab(r, g, b float64) (float64, float64, float64) {
+	return LinearDisplayP3ToLabD50(r, g, b)
 }
 
 // Conversion path (4 steps):
@@ -260,6 +316,8 @@ func LinearDisplayP3ToLabD50(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D50
 //	-> CIE Lab D50
 //	-> CIE LCh D50
+//
+//	r, g, b: [0, 1]
 func LinearDisplayP3ToLchD50(r, g, b float64) (l, c, h float64) {
 	x := 0.5151464429681158*r + 0.29200998206385786*g + 0.15713925139759397*b
 	y := 0.2412003221252552*r + 0.6922225411313817*g + 0.06657713674336295*b
@@ -269,11 +327,20 @@ func LinearDisplayP3ToLchD50(r, g, b float64) (l, c, h float64) {
 	return LxyToLch(l, a, b)
 }
 
+// LinearDisplayP3ToLch is an alias for [LinearDisplayP3ToLchD50].
+//
+//	r, g, b: [0, 1]
+func LinearDisplayP3ToLch(r, g, b float64) (l, c, h float64) {
+	return LinearDisplayP3ToLchD50(r, g, b)
+}
+
 // Conversion path (2 steps):
 //
 //	Linear Display P3
 //	-> CIE XYZ D65
 //	-> CIE Lab D65
+//
+//	r, g, b: [0, 1]
 func LinearDisplayP3ToLabD65(r, g, b float64) (float64, float64, float64) {
 	x := 0.4865709486482162*r + 0.265667693169093*g + 0.19821728523436252*b
 	y := 0.2289745640697488*r + 0.6917385218365062*g + 0.07928691409374501*b
@@ -288,6 +355,8 @@ func LinearDisplayP3ToLabD65(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> CIE Lab D65
 //	-> CIE LCh D65
+//
+//	r, g, b: [0, 1]
 func LinearDisplayP3ToLchD65(r, g, b float64) (l, c, h float64) {
 	x := 0.4865709486482162*r + 0.265667693169093*g + 0.19821728523436252*b
 	y := 0.2289745640697488*r + 0.6917385218365062*g + 0.07928691409374501*b
@@ -303,12 +372,21 @@ func LinearDisplayP3ToLchD65(r, g, b float64) (l, c, h float64) {
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
 //	-> CIE Luv D50
+//
+//	r, g, b: [0, 1]
 func LinearDisplayP3ToLuvD50(r, g, b float64) (l, u, v float64) {
 	x := 0.5151464429681158*r + 0.29200998206385786*g + 0.15713925139759397*b
 	y := 0.2412003221252552*r + 0.6922225411313817*g + 0.06657713674336295*b
 	z := -0.0010501391471401667*r + 0.04187827018907464*g + 0.7842764714685259*b
 
 	return XyzD50ToLuvD50(x, y, z)
+}
+
+// LinearDisplayP3ToLuv is an alias for [LinearDisplayP3ToLuvD50].
+//
+//	r, g, b: [0, 1]
+func LinearDisplayP3ToLuv(r, g, b float64) (l, u, v float64) {
+	return LinearDisplayP3ToLuvD50(r, g, b)
 }
 
 // Conversion path (4 steps):
@@ -318,6 +396,8 @@ func LinearDisplayP3ToLuvD50(r, g, b float64) (l, u, v float64) {
 //	-> CIE XYZ D50
 //	-> CIE Luv D50
 //	-> CIE LChuv D50
+//
+//	r, g, b: [0, 1]
 func LinearDisplayP3ToLchuvD50(r, g, b float64) (l, c, h float64) {
 	x := 0.5151464429681158*r + 0.29200998206385786*g + 0.15713925139759397*b
 	y := 0.2412003221252552*r + 0.6922225411313817*g + 0.06657713674336295*b
@@ -327,11 +407,20 @@ func LinearDisplayP3ToLchuvD50(r, g, b float64) (l, c, h float64) {
 	return LxyToLch(l, u, v)
 }
 
+// LinearDisplayP3ToLchuv is an alias for [LinearDisplayP3ToLchuvD50].
+//
+//	r, g, b: [0, 1]
+func LinearDisplayP3ToLchuv(r, g, b float64) (l, c, h float64) {
+	return LinearDisplayP3ToLchuvD50(r, g, b)
+}
+
 // Conversion path (2 steps):
 //
 //	Linear Display P3
 //	-> CIE XYZ D65
 //	-> CIE Luv D65
+//
+//	r, g, b: [0, 1]
 func LinearDisplayP3ToLuvD65(r, g, b float64) (l, u, v float64) {
 	x := 0.4865709486482162*r + 0.265667693169093*g + 0.19821728523436252*b
 	y := 0.2289745640697488*r + 0.6917385218365062*g + 0.07928691409374501*b
@@ -346,6 +435,8 @@ func LinearDisplayP3ToLuvD65(r, g, b float64) (l, u, v float64) {
 //	-> CIE XYZ D65
 //	-> CIE Luv D65
 //	-> CIE LChuv D65
+//
+//	r, g, b: [0, 1]
 func LinearDisplayP3ToLchuvD65(r, g, b float64) (l, c, h float64) {
 	x := 0.4865709486482162*r + 0.265667693169093*g + 0.19821728523436252*b
 	y := 0.2289745640697488*r + 0.6917385218365062*g + 0.07928691409374501*b
@@ -360,6 +451,8 @@ func LinearDisplayP3ToLchuvD65(r, g, b float64) (l, c, h float64) {
 //	Linear Display P3
 //	-> CIE XYZ D65
 //	-> Oklab
+//
+//	r, g, b: [0, 1]
 func LinearDisplayP3ToOklab(r, g, b float64) (float64, float64, float64) {
 	f1 := 0.4813798527499544*r + 0.46211837101131814*g + 0.05650177623872756*b
 	f2 := 0.22883194181124472*r + 0.6532168193835677*g + 0.1179512388051878*b
@@ -382,6 +475,8 @@ func LinearDisplayP3ToOklab(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> Oklab
 //	-> Oklch
+//
+//	r, g, b: [0, 1]
 func LinearDisplayP3ToOklch(r, g, b float64) (l, c, h float64) {
 	f1 := 0.4813798527499544*r + 0.46211837101131814*g + 0.05650177623872756*b
 	f2 := 0.22883194181124472*r + 0.6532168193835677*g + 0.1179512388051878*b
@@ -405,6 +500,8 @@ func LinearDisplayP3ToOklch(r, g, b float64) (l, c, h float64) {
 //	-> Linear sRGB
 //	-> sRGB
 //	-> HSL
+//
+//	r, g, b: [0, 1]
 func LinearDisplayP3ToHsl(r, g, b float64) (h, s, l float64) {
 	f1 := 1.22494017628056*r - 0.22494017628056012*g
 	f2 := -0.04205695470968811*r + 1.042056954709688*g
@@ -421,6 +518,8 @@ func LinearDisplayP3ToHsl(r, g, b float64) (h, s, l float64) {
 //	-> Linear sRGB
 //	-> sRGB
 //	-> HSV
+//
+//	r, g, b: [0, 1]
 func LinearDisplayP3ToHsv(r, g, b float64) (h, s, v float64) {
 	f1 := 1.22494017628056*r - 0.22494017628056012*g
 	f2 := -0.04205695470968811*r + 1.042056954709688*g
@@ -437,6 +536,8 @@ func LinearDisplayP3ToHsv(r, g, b float64) (h, s, v float64) {
 //	-> Linear sRGB
 //	-> sRGB
 //	-> HWB
+//
+//	r, g, b: [0, 1]
 func LinearDisplayP3ToHwb(r, g, b float64) (float64, float64, float64) {
 	f1 := 1.22494017628056*r - 0.22494017628056012*g
 	f2 := -0.04205695470968811*r + 1.042056954709688*g

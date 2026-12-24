@@ -13,6 +13,8 @@ import (
 //	-> CIE XYZ D65
 //	-> Linear sRGB
 //	-> sRGB
+//
+//	r, g, b: [0, 1]
 func DisplayP3ToSrgb(r, g, b float64) (float64, float64, float64) {
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
 
@@ -29,6 +31,8 @@ func DisplayP3ToSrgb(r, g, b float64) (float64, float64, float64) {
 //	-> Linear Display P3
 //	-> CIE XYZ D65
 //	-> Linear sRGB
+//
+//	r, g, b: [0, 1]
 func DisplayP3ToLinearSrgb(r, g, b float64) (float64, float64, float64) {
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
 
@@ -43,6 +47,8 @@ func DisplayP3ToLinearSrgb(r, g, b float64) (float64, float64, float64) {
 //
 //	Display P3
 //	-> Linear Display P3
+//
+//	r, g, b: [0, 1]
 func DisplayP3ToLinearDisplayP3(r, g, b float64) (float64, float64, float64) {
 	return SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
 }
@@ -54,6 +60,8 @@ func DisplayP3ToLinearDisplayP3(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> Linear Adobe RGB (1998)
 //	-> Adobe RGB (1998)
+//
+//	r, g, b: [0, 1]
 func DisplayP3ToA98(r, g, b float64) (float64, float64, float64) {
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
 
@@ -70,6 +78,8 @@ func DisplayP3ToA98(r, g, b float64) (float64, float64, float64) {
 //	-> Linear Display P3
 //	-> CIE XYZ D65
 //	-> Linear Adobe RGB (1998)
+//
+//	r, g, b: [0, 1]
 func DisplayP3ToLinearA98(r, g, b float64) (float64, float64, float64) {
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
 
@@ -88,6 +98,8 @@ func DisplayP3ToLinearA98(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D50
 //	-> Linear ProPhoto
 //	-> ProPhoto
+//
+//	r, g, b: [0, 1]
 func DisplayP3ToProPhoto(r, g, b float64) (float64, float64, float64) {
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
 
@@ -105,6 +117,8 @@ func DisplayP3ToProPhoto(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
 //	-> Linear ProPhoto
+//
+//	r, g, b: [0, 1]
 func DisplayP3ToLinearProPhoto(r, g, b float64) (float64, float64, float64) {
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
 
@@ -122,6 +136,8 @@ func DisplayP3ToLinearProPhoto(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> Linear Rec. 2020
 //	-> Rec. 2020
+//
+//	r, g, b: [0, 1]
 func DisplayP3ToRec2020(r, g, b float64) (float64, float64, float64) {
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
 
@@ -139,6 +155,8 @@ func DisplayP3ToRec2020(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> Linear Rec. 2020
 //	-> Rec. 2020 Scene Referred
+//
+//	r, g, b: [0, 1]
 func DisplayP3ToRec2020OETF(r, g, b float64) (float64, float64, float64) {
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
 
@@ -155,7 +173,27 @@ func DisplayP3ToRec2020OETF(r, g, b float64) (float64, float64, float64) {
 //	-> Linear Display P3
 //	-> CIE XYZ D65
 //	-> Linear Rec. 2020
+//
+//	r, g, b: [0, 1]
 func DisplayP3ToLinearRec2020(r, g, b float64) (float64, float64, float64) {
+	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
+
+	f1 := 0.7538330343617219*r + 0.1985973690526164*g + 0.047569596585661844*b
+	f2 := 0.0457438489653583*r + 0.9417772198116937*g + 0.012478931222948117*b
+	f3 := -0.0012103403545183947*r + 0.01760171730108999*g + 0.9836086230534284*b
+
+	return f1, f2, f3
+}
+
+// Conversion path (3 steps):
+//
+//	Display P3
+//	-> Linear Display P3
+//	-> CIE XYZ D65
+//	-> Linear Rec. 2100
+//
+//	r, g, b: [0, 1]
+func DisplayP3ToLinearRec2100(r, g, b float64) (float64, float64, float64) {
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
 
 	f1 := 0.7538330343617219*r + 0.1985973690526164*g + 0.047569596585661844*b
@@ -170,26 +208,10 @@ func DisplayP3ToLinearRec2020(r, g, b float64) (float64, float64, float64) {
 //	Display P3
 //	-> Linear Display P3
 //	-> CIE XYZ D65
-//	-> Linear Rec. 2020
-//	-> Linear Rec. 2100
-func DisplayP3ToLinearRec2100(r, g, b float64) (float64, float64, float64) {
-	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
-
-	f1 := 0.7538330343617219*r + 0.1985973690526164*g + 0.047569596585661844*b
-	f2 := 0.0457438489653583*r + 0.9417772198116937*g + 0.012478931222948117*b
-	f3 := -0.0012103403545183947*r + 0.01760171730108999*g + 0.9836086230534284*b
-
-	return f1, f2, f3
-}
-
-// Conversion path (5 steps):
-//
-//	Display P3
-//	-> Linear Display P3
-//	-> CIE XYZ D65
-//	-> Linear Rec. 2020
 //	-> Linear Rec. 2100
 //	-> Rec. 2100 PQ
+//
+//	r, g, b: [0, 1]
 func DisplayP3ToRec2100PQ(r, g, b float64) (float64, float64, float64) {
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
 
@@ -200,14 +222,15 @@ func DisplayP3ToRec2100PQ(r, g, b float64) (float64, float64, float64) {
 	return Rec2100PQEncode(f1), Rec2100PQEncode(f2), Rec2100PQEncode(f3)
 }
 
-// Conversion path (5 steps):
+// Conversion path (4 steps):
 //
 //	Display P3
 //	-> Linear Display P3
 //	-> CIE XYZ D65
-//	-> Linear Rec. 2020
 //	-> Linear Rec. 2100
 //	-> Rec. 2100 HLG
+//
+//	r, g, b: [0, 1]
 func DisplayP3ToRec2100HLG(r, g, b float64) (float64, float64, float64) {
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
 
@@ -224,6 +247,8 @@ func DisplayP3ToRec2100HLG(r, g, b float64) (float64, float64, float64) {
 //	-> Linear Display P3
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
+//
+//	r, g, b: [0, 1]
 func DisplayP3ToXyzD50(r, g, b float64) (x, y, z float64) {
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
 
@@ -239,6 +264,8 @@ func DisplayP3ToXyzD50(r, g, b float64) (x, y, z float64) {
 //	Display P3
 //	-> Linear Display P3
 //	-> CIE XYZ D65
+//
+//	r, g, b: [0, 1]
 func DisplayP3ToXyzD65(r, g, b float64) (x, y, z float64) {
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
 
@@ -249,12 +276,21 @@ func DisplayP3ToXyzD65(r, g, b float64) (x, y, z float64) {
 	return
 }
 
+// DisplayP3ToXyz is an alias for [DisplayP3ToXyzD65].
+//
+//	r, g, b: [0, 1]
+func DisplayP3ToXyz(r, g, b float64) (x, y, z float64) {
+	return DisplayP3ToXyzD65(r, g, b)
+}
+
 // Conversion path (3 steps):
 //
 //	Display P3
 //	-> Linear Display P3
 //	-> CIE XYZ D65
 //	-> Absolute XYZ D65
+//
+//	r, g, b: [0, 1]
 func DisplayP3ToXyzAbsD65(r, g, b float64) (x, y, z float64) {
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
 
@@ -272,6 +308,8 @@ func DisplayP3ToXyzAbsD65(r, g, b float64) (x, y, z float64) {
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
 //	-> CIE xyY
+//
+//	r, g, b: [0, 1]
 func DisplayP3ToXyYD50(r, g, b float64) (x, y, luminance float64) {
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
 
@@ -288,6 +326,8 @@ func DisplayP3ToXyYD50(r, g, b float64) (x, y, luminance float64) {
 //	-> Linear Display P3
 //	-> CIE XYZ D65
 //	-> CIE xyY
+//
+//	r, g, b: [0, 1]
 func DisplayP3ToXyYD65(r, g, b float64) (x, y, luminance float64) {
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
 
@@ -298,6 +338,13 @@ func DisplayP3ToXyYD65(r, g, b float64) (x, y, luminance float64) {
 	return XyzToXyY(x, y, z)
 }
 
+// DisplayP3ToXyY is an alias for [DisplayP3ToXyYD65].
+//
+//	r, g, b: [0, 1]
+func DisplayP3ToXyY(r, g, b float64) (x, y, luminance float64) {
+	return DisplayP3ToXyYD65(r, g, b)
+}
+
 // Conversion path (4 steps):
 //
 //	Display P3
@@ -305,6 +352,8 @@ func DisplayP3ToXyYD65(r, g, b float64) (x, y, luminance float64) {
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
 //	-> CIE Lab D50
+//
+//	r, g, b: [0, 1]
 func DisplayP3ToLabD50(r, g, b float64) (float64, float64, float64) {
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
 
@@ -315,6 +364,13 @@ func DisplayP3ToLabD50(r, g, b float64) (float64, float64, float64) {
 	return XyzD50ToLabD50(x, y, z)
 }
 
+// DisplayP3ToLab is an alias for [DisplayP3ToLabD50].
+//
+//	r, g, b: [0, 1]
+func DisplayP3ToLab(r, g, b float64) (float64, float64, float64) {
+	return DisplayP3ToLabD50(r, g, b)
+}
+
 // Conversion path (5 steps):
 //
 //	Display P3
@@ -323,6 +379,8 @@ func DisplayP3ToLabD50(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D50
 //	-> CIE Lab D50
 //	-> CIE LCh D50
+//
+//	r, g, b: [0, 1]
 func DisplayP3ToLchD50(r, g, b float64) (l, c, h float64) {
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
 
@@ -334,12 +392,21 @@ func DisplayP3ToLchD50(r, g, b float64) (l, c, h float64) {
 	return LxyToLch(l, a, b)
 }
 
+// DisplayP3ToLch is an alias for [DisplayP3ToLchD50].
+//
+//	r, g, b: [0, 1]
+func DisplayP3ToLch(r, g, b float64) (l, c, h float64) {
+	return DisplayP3ToLchD50(r, g, b)
+}
+
 // Conversion path (3 steps):
 //
 //	Display P3
 //	-> Linear Display P3
 //	-> CIE XYZ D65
 //	-> CIE Lab D65
+//
+//	r, g, b: [0, 1]
 func DisplayP3ToLabD65(r, g, b float64) (float64, float64, float64) {
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
 
@@ -357,6 +424,8 @@ func DisplayP3ToLabD65(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> CIE Lab D65
 //	-> CIE LCh D65
+//
+//	r, g, b: [0, 1]
 func DisplayP3ToLchD65(r, g, b float64) (l, c, h float64) {
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
 
@@ -375,6 +444,8 @@ func DisplayP3ToLchD65(r, g, b float64) (l, c, h float64) {
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
 //	-> CIE Luv D50
+//
+//	r, g, b: [0, 1]
 func DisplayP3ToLuvD50(r, g, b float64) (l, u, v float64) {
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
 
@@ -385,6 +456,13 @@ func DisplayP3ToLuvD50(r, g, b float64) (l, u, v float64) {
 	return XyzD50ToLuvD50(x, y, z)
 }
 
+// DisplayP3ToLuv is an alias for [DisplayP3ToLuvD50].
+//
+//	r, g, b: [0, 1]
+func DisplayP3ToLuv(r, g, b float64) (l, u, v float64) {
+	return DisplayP3ToLuvD50(r, g, b)
+}
+
 // Conversion path (5 steps):
 //
 //	Display P3
@@ -393,6 +471,8 @@ func DisplayP3ToLuvD50(r, g, b float64) (l, u, v float64) {
 //	-> CIE XYZ D50
 //	-> CIE Luv D50
 //	-> CIE LChuv D50
+//
+//	r, g, b: [0, 1]
 func DisplayP3ToLchuvD50(r, g, b float64) (l, c, h float64) {
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
 
@@ -404,12 +484,21 @@ func DisplayP3ToLchuvD50(r, g, b float64) (l, c, h float64) {
 	return LxyToLch(l, u, v)
 }
 
+// DisplayP3ToLchuv is an alias for [DisplayP3ToLchuvD50].
+//
+//	r, g, b: [0, 1]
+func DisplayP3ToLchuv(r, g, b float64) (l, c, h float64) {
+	return DisplayP3ToLchuvD50(r, g, b)
+}
+
 // Conversion path (3 steps):
 //
 //	Display P3
 //	-> Linear Display P3
 //	-> CIE XYZ D65
 //	-> CIE Luv D65
+//
+//	r, g, b: [0, 1]
 func DisplayP3ToLuvD65(r, g, b float64) (l, u, v float64) {
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
 
@@ -427,6 +516,8 @@ func DisplayP3ToLuvD65(r, g, b float64) (l, u, v float64) {
 //	-> CIE XYZ D65
 //	-> CIE Luv D65
 //	-> CIE LChuv D65
+//
+//	r, g, b: [0, 1]
 func DisplayP3ToLchuvD65(r, g, b float64) (l, c, h float64) {
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
 
@@ -444,6 +535,8 @@ func DisplayP3ToLchuvD65(r, g, b float64) (l, c, h float64) {
 //	-> Linear Display P3
 //	-> CIE XYZ D65
 //	-> Oklab
+//
+//	r, g, b: [0, 1]
 func DisplayP3ToOklab(r, g, b float64) (float64, float64, float64) {
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
 
@@ -469,6 +562,8 @@ func DisplayP3ToOklab(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> Oklab
 //	-> Oklch
+//
+//	r, g, b: [0, 1]
 func DisplayP3ToOklch(r, g, b float64) (l, c, h float64) {
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
 
@@ -495,6 +590,8 @@ func DisplayP3ToOklch(r, g, b float64) (l, c, h float64) {
 //	-> Linear sRGB
 //	-> sRGB
 //	-> HSL
+//
+//	r, g, b: [0, 1]
 func DisplayP3ToHsl(r, g, b float64) (h, s, l float64) {
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
 
@@ -514,6 +611,8 @@ func DisplayP3ToHsl(r, g, b float64) (h, s, l float64) {
 //	-> Linear sRGB
 //	-> sRGB
 //	-> HSV
+//
+//	r, g, b: [0, 1]
 func DisplayP3ToHsv(r, g, b float64) (h, s, v float64) {
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
 
@@ -533,6 +632,8 @@ func DisplayP3ToHsv(r, g, b float64) (h, s, v float64) {
 //	-> Linear sRGB
 //	-> sRGB
 //	-> HWB
+//
+//	r, g, b: [0, 1]
 func DisplayP3ToHwb(r, g, b float64) (float64, float64, float64) {
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
 

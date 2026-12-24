@@ -14,6 +14,10 @@ import (
 //	-> CIE XYZ D65
 //	-> Linear sRGB
 //	-> sRGB
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
 func LchuvD50ToSrgb(l, c, h float64) (r, g, b float64) {
 	l, u, v := LchToLxy(l, c, h)
 	x, y, z := LuvD50ToXyzD50(l, u, v)
@@ -32,6 +36,10 @@ func LchuvD50ToSrgb(l, c, h float64) (r, g, b float64) {
 //	-> CIE XYZ D50
 //	-> CIE XYZ D65
 //	-> Linear sRGB
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
 func LchuvD50ToLinearSrgb(l, c, h float64) (r, g, b float64) {
 	l, u, v := LchToLxy(l, c, h)
 	x, y, z := LuvD50ToXyzD50(l, u, v)
@@ -51,6 +59,10 @@ func LchuvD50ToLinearSrgb(l, c, h float64) (r, g, b float64) {
 //	-> CIE XYZ D65
 //	-> Linear Display P3
 //	-> Display P3
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
 func LchuvD50ToDisplayP3(l, c, h float64) (r, g, b float64) {
 	l, u, v := LchToLxy(l, c, h)
 	x, y, z := LuvD50ToXyzD50(l, u, v)
@@ -69,6 +81,10 @@ func LchuvD50ToDisplayP3(l, c, h float64) (r, g, b float64) {
 //	-> CIE XYZ D50
 //	-> CIE XYZ D65
 //	-> Linear Display P3
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
 func LchuvD50ToLinearDisplayP3(l, c, h float64) (r, g, b float64) {
 	l, u, v := LchToLxy(l, c, h)
 	x, y, z := LuvD50ToXyzD50(l, u, v)
@@ -88,6 +104,10 @@ func LchuvD50ToLinearDisplayP3(l, c, h float64) (r, g, b float64) {
 //	-> CIE XYZ D65
 //	-> Linear Adobe RGB (1998)
 //	-> Adobe RGB (1998)
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
 func LchuvD50ToA98(l, c, h float64) (r, g, b float64) {
 	l, u, v := LchToLxy(l, c, h)
 	x, y, z := LuvD50ToXyzD50(l, u, v)
@@ -106,6 +126,10 @@ func LchuvD50ToA98(l, c, h float64) (r, g, b float64) {
 //	-> CIE XYZ D50
 //	-> CIE XYZ D65
 //	-> Linear Adobe RGB (1998)
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
 func LchuvD50ToLinearA98(l, c, h float64) (r, g, b float64) {
 	l, u, v := LchToLxy(l, c, h)
 	x, y, z := LuvD50ToXyzD50(l, u, v)
@@ -124,6 +148,10 @@ func LchuvD50ToLinearA98(l, c, h float64) (r, g, b float64) {
 //	-> CIE XYZ D50
 //	-> Linear ProPhoto
 //	-> ProPhoto
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
 func LchuvD50ToProPhoto(l, c, h float64) (r, g, b float64) {
 	l, u, v := LchToLxy(l, c, h)
 	x, y, z := LuvD50ToXyzD50(l, u, v)
@@ -141,6 +169,10 @@ func LchuvD50ToProPhoto(l, c, h float64) (r, g, b float64) {
 //	-> CIE Luv D50
 //	-> CIE XYZ D50
 //	-> Linear ProPhoto
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
 func LchuvD50ToLinearProPhoto(l, c, h float64) (r, g, b float64) {
 	l, u, v := LchToLxy(l, c, h)
 	x, y, z := LuvD50ToXyzD50(l, u, v)
@@ -160,6 +192,10 @@ func LchuvD50ToLinearProPhoto(l, c, h float64) (r, g, b float64) {
 //	-> CIE XYZ D65
 //	-> Linear Rec. 2020
 //	-> Rec. 2020
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
 func LchuvD50ToRec2020(l, c, h float64) (r, g, b float64) {
 	l, u, v := LchToLxy(l, c, h)
 	x, y, z := LuvD50ToXyzD50(l, u, v)
@@ -179,6 +215,10 @@ func LchuvD50ToRec2020(l, c, h float64) (r, g, b float64) {
 //	-> CIE XYZ D65
 //	-> Linear Rec. 2020
 //	-> Rec. 2020 Scene Referred
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
 func LchuvD50ToRec2020OETF(l, c, h float64) (r, g, b float64) {
 	l, u, v := LchToLxy(l, c, h)
 	x, y, z := LuvD50ToXyzD50(l, u, v)
@@ -197,6 +237,10 @@ func LchuvD50ToRec2020OETF(l, c, h float64) (r, g, b float64) {
 //	-> CIE XYZ D50
 //	-> CIE XYZ D65
 //	-> Linear Rec. 2020
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
 func LchuvD50ToLinearRec2020(l, c, h float64) (r, g, b float64) {
 	l, u, v := LchToLxy(l, c, h)
 	x, y, z := LuvD50ToXyzD50(l, u, v)
@@ -208,29 +252,35 @@ func LchuvD50ToLinearRec2020(l, c, h float64) (r, g, b float64) {
 	return
 }
 
-// Calls [LchuvD50ToLinearRec2020]
+// Equivalent to [LchuvD50ToLinearRec2020]
 //
+// Conversion path (4 steps):
+//
+//	CIE LChuv D50
+//	-> CIE Luv D50
+//	-> CIE XYZ D50
+//	-> CIE XYZ D65
+//	-> Linear Rec. 2100
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
+func LchuvD50ToLinearRec2100(l, c, h float64) (r, g, b float64) {
+	return LchuvD50ToLinearRec2020(l, c, h)
+}
+
 // Conversion path (5 steps):
 //
 //	CIE LChuv D50
 //	-> CIE Luv D50
 //	-> CIE XYZ D50
 //	-> CIE XYZ D65
-//	-> Linear Rec. 2020
-//	-> Linear Rec. 2100
-func LchuvD50ToLinearRec2100(l, c, h float64) (r, g, b float64) {
-	return LchuvD50ToLinearRec2020(l, c, h)
-}
-
-// Conversion path (6 steps):
-//
-//	CIE LChuv D50
-//	-> CIE Luv D50
-//	-> CIE XYZ D50
-//	-> CIE XYZ D65
-//	-> Linear Rec. 2020
 //	-> Linear Rec. 2100
 //	-> Rec. 2100 PQ
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
 func LchuvD50ToRec2100PQ(l, c, h float64) (r, g, b float64) {
 	l, u, v := LchToLxy(l, c, h)
 	x, y, z := LuvD50ToXyzD50(l, u, v)
@@ -242,15 +292,18 @@ func LchuvD50ToRec2100PQ(l, c, h float64) (r, g, b float64) {
 	return Rec2100PQEncode(r), Rec2100PQEncode(g), Rec2100PQEncode(b)
 }
 
-// Conversion path (6 steps):
+// Conversion path (5 steps):
 //
 //	CIE LChuv D50
 //	-> CIE Luv D50
 //	-> CIE XYZ D50
 //	-> CIE XYZ D65
-//	-> Linear Rec. 2020
 //	-> Linear Rec. 2100
 //	-> Rec. 2100 HLG
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
 func LchuvD50ToRec2100HLG(l, c, h float64) (r, g, b float64) {
 	l, u, v := LchToLxy(l, c, h)
 	x, y, z := LuvD50ToXyzD50(l, u, v)
@@ -267,6 +320,10 @@ func LchuvD50ToRec2100HLG(l, c, h float64) (r, g, b float64) {
 //	CIE LChuv D50
 //	-> CIE Luv D50
 //	-> CIE XYZ D50
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
 func LchuvD50ToXyzD50(l, c, h float64) (x, y, z float64) {
 	l, u, v := LchToLxy(l, c, h)
 	return LuvD50ToXyzD50(l, u, v)
@@ -278,6 +335,10 @@ func LchuvD50ToXyzD50(l, c, h float64) (x, y, z float64) {
 //	-> CIE Luv D50
 //	-> CIE XYZ D50
 //	-> CIE XYZ D65
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
 func LchuvD50ToXyzD65(l, c, h float64) (x, y, z float64) {
 	l, u, v := LchToLxy(l, c, h)
 	x, y, z = LuvD50ToXyzD50(l, u, v)
@@ -289,6 +350,15 @@ func LchuvD50ToXyzD65(l, c, h float64) (x, y, z float64) {
 	return f1, f2, f3
 }
 
+// LchuvD50ToXyz is an alias for [LchuvD50ToXyzD65].
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
+func LchuvD50ToXyz(l, c, h float64) (x, y, z float64) {
+	return LchuvD50ToXyzD65(l, c, h)
+}
+
 // Conversion path (4 steps):
 //
 //	CIE LChuv D50
@@ -296,6 +366,10 @@ func LchuvD50ToXyzD65(l, c, h float64) (x, y, z float64) {
 //	-> CIE XYZ D50
 //	-> CIE XYZ D65
 //	-> Absolute XYZ D65
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
 func LchuvD50ToXyzAbsD65(l, c, h float64) (x, y, z float64) {
 	l, u, v := LchToLxy(l, c, h)
 	x, y, z = LuvD50ToXyzD50(l, u, v)
@@ -313,6 +387,10 @@ func LchuvD50ToXyzAbsD65(l, c, h float64) (x, y, z float64) {
 //	-> CIE Luv D50
 //	-> CIE XYZ D50
 //	-> CIE xyY
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
 func LchuvD50ToXyYD50(l, c, h float64) (x, y, luminance float64) {
 	l, u, v := LchToLxy(l, c, h)
 	x, y, z := LuvD50ToXyzD50(l, u, v)
@@ -326,6 +404,10 @@ func LchuvD50ToXyYD50(l, c, h float64) (x, y, luminance float64) {
 //	-> CIE XYZ D50
 //	-> CIE XYZ D65
 //	-> CIE xyY
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
 func LchuvD50ToXyYD65(l, c, h float64) (x, y, luminance float64) {
 	l, u, v := LchToLxy(l, c, h)
 	x, y, z := LuvD50ToXyzD50(l, u, v)
@@ -337,16 +419,38 @@ func LchuvD50ToXyYD65(l, c, h float64) (x, y, luminance float64) {
 	return XyzToXyY(f1, f2, f3)
 }
 
+// LchuvD50ToXyY is an alias for [LchuvD50ToXyYD65].
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
+func LchuvD50ToXyY(l, c, h float64) (x, y, luminance float64) {
+	return LchuvD50ToXyYD65(l, c, h)
+}
+
 // Conversion path (3 steps):
 //
 //	CIE LChuv D50
 //	-> CIE Luv D50
 //	-> CIE XYZ D50
 //	-> CIE Lab D50
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
 func LchuvD50ToLabD50(l, c, h float64) (float64, float64, float64) {
 	l, u, v := LchToLxy(l, c, h)
 	x, y, z := LuvD50ToXyzD50(l, u, v)
 	return XyzD50ToLabD50(x, y, z)
+}
+
+// LchuvD50ToLab is an alias for [LchuvD50ToLabD50].
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
+func LchuvD50ToLab(l, c, h float64) (float64, float64, float64) {
+	return LchuvD50ToLabD50(l, c, h)
 }
 
 // Conversion path (4 steps):
@@ -356,11 +460,24 @@ func LchuvD50ToLabD50(l, c, h float64) (float64, float64, float64) {
 //	-> CIE XYZ D50
 //	-> CIE Lab D50
 //	-> CIE LCh D50
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
 func LchuvD50ToLchD50(l, c, h float64) (float64, float64, float64) {
 	l, u, v := LchToLxy(l, c, h)
 	x, y, z := LuvD50ToXyzD50(l, u, v)
 	l, a, b := XyzD50ToLabD50(x, y, z)
 	return LxyToLch(l, a, b)
+}
+
+// LchuvD50ToLch is an alias for [LchuvD50ToLchD50].
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
+func LchuvD50ToLch(l, c, h float64) (float64, float64, float64) {
+	return LchuvD50ToLchD50(l, c, h)
 }
 
 // Conversion path (4 steps):
@@ -370,6 +487,10 @@ func LchuvD50ToLchD50(l, c, h float64) (float64, float64, float64) {
 //	-> CIE XYZ D50
 //	-> CIE XYZ D65
 //	-> CIE Lab D65
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
 func LchuvD50ToLabD65(l, c, h float64) (float64, float64, float64) {
 	l, u, v := LchToLxy(l, c, h)
 	x, y, z := LuvD50ToXyzD50(l, u, v)
@@ -389,6 +510,10 @@ func LchuvD50ToLabD65(l, c, h float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> CIE Lab D65
 //	-> CIE LCh D65
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
 func LchuvD50ToLchD65(l, c, h float64) (float64, float64, float64) {
 	l, u, v := LchToLxy(l, c, h)
 	x, y, z := LuvD50ToXyzD50(l, u, v)
@@ -405,8 +530,21 @@ func LchuvD50ToLchD65(l, c, h float64) (float64, float64, float64) {
 //
 //	CIE LChuv D50
 //	-> CIE Luv D50
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
 func LchuvD50ToLuvD50(l, c, h float64) (float64, float64, float64) {
 	return LchToLxy(l, c, h)
+}
+
+// LchuvD50ToLuv is an alias for [LchuvD50ToLuvD50].
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
+func LchuvD50ToLuv(l, c, h float64) (float64, float64, float64) {
+	return LchuvD50ToLuvD50(l, c, h)
 }
 
 // Conversion path (4 steps):
@@ -416,6 +554,10 @@ func LchuvD50ToLuvD50(l, c, h float64) (float64, float64, float64) {
 //	-> CIE XYZ D50
 //	-> CIE XYZ D65
 //	-> CIE Luv D65
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
 func LchuvD50ToLuvD65(l, c, h float64) (float64, float64, float64) {
 	l, u, v := LchToLxy(l, c, h)
 	x, y, z := LuvD50ToXyzD50(l, u, v)
@@ -435,6 +577,10 @@ func LchuvD50ToLuvD65(l, c, h float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> CIE Luv D65
 //	-> CIE LChuv D65
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
 func LchuvD50ToLchuvD65(l, c, h float64) (float64, float64, float64) {
 	l, u, v := LchToLxy(l, c, h)
 	x, y, z := LuvD50ToXyzD50(l, u, v)
@@ -454,6 +600,10 @@ func LchuvD50ToLchuvD65(l, c, h float64) (float64, float64, float64) {
 //	-> CIE XYZ D50
 //	-> CIE XYZ D65
 //	-> Oklab
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
 func LchuvD50ToOklab(l, c, h float64) (float64, float64, float64) {
 	l, u, v := LchToLxy(l, c, h)
 	x, y, z := LuvD50ToXyzD50(l, u, v)
@@ -481,6 +631,10 @@ func LchuvD50ToOklab(l, c, h float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> Oklab
 //	-> Oklch
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
 func LchuvD50ToOklch(l, c, h float64) (float64, float64, float64) {
 	l, u, v := LchToLxy(l, c, h)
 	x, y, z := LuvD50ToXyzD50(l, u, v)
@@ -509,6 +663,10 @@ func LchuvD50ToOklch(l, c, h float64) (float64, float64, float64) {
 //	-> Linear sRGB
 //	-> sRGB
 //	-> HSL
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
 func LchuvD50ToHsl(l, c, h float64) (float64, float64, float64) {
 	l, u, v := LchToLxy(l, c, h)
 	x, y, z := LuvD50ToXyzD50(l, u, v)
@@ -530,6 +688,10 @@ func LchuvD50ToHsl(l, c, h float64) (float64, float64, float64) {
 //	-> Linear sRGB
 //	-> sRGB
 //	-> HSV
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
 func LchuvD50ToHsv(l, c, h float64) (float64, float64, float64) {
 	l, u, v := LchToLxy(l, c, h)
 	x, y, z := LuvD50ToXyzD50(l, u, v)
@@ -551,6 +713,10 @@ func LchuvD50ToHsv(l, c, h float64) (float64, float64, float64) {
 //	-> Linear sRGB
 //	-> sRGB
 //	-> HWB
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
 func LchuvD50ToHwb(l, c, h float64) (float64, float64, float64) {
 	l, u, v := LchToLxy(l, c, h)
 	x, y, z := LuvD50ToXyzD50(l, u, v)
@@ -561,4 +727,328 @@ func LchuvD50ToHwb(l, c, h float64) (float64, float64, float64) {
 
 	r, g, b = SrgbEncode(r), SrgbEncode(g), SrgbEncode(b)
 	return SrgbToHwb(r, g, b)
+}
+
+// LchuvToSrgb is an alias for [LchuvD50ToSrgb].
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
+func LchuvToSrgb(l, c, h float64) (r, g, b float64) {
+	return LchuvD50ToSrgb(l, c, h)
+}
+
+// LchuvToLinearSrgb is an alias for [LchuvD50ToLinearSrgb].
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
+func LchuvToLinearSrgb(l, c, h float64) (r, g, b float64) {
+	return LchuvD50ToLinearSrgb(l, c, h)
+}
+
+// LchuvToDisplayP3 is an alias for [LchuvD50ToDisplayP3].
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
+func LchuvToDisplayP3(l, c, h float64) (r, g, b float64) {
+	return LchuvD50ToDisplayP3(l, c, h)
+}
+
+// LchuvToLinearDisplayP3 is an alias for [LchuvD50ToLinearDisplayP3].
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
+func LchuvToLinearDisplayP3(l, c, h float64) (r, g, b float64) {
+	return LchuvD50ToLinearDisplayP3(l, c, h)
+}
+
+// LchuvToA98 is an alias for [LchuvD50ToA98].
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
+func LchuvToA98(l, c, h float64) (r, g, b float64) {
+	return LchuvD50ToA98(l, c, h)
+}
+
+// LchuvToLinearA98 is an alias for [LchuvD50ToLinearA98].
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
+func LchuvToLinearA98(l, c, h float64) (r, g, b float64) {
+	return LchuvD50ToLinearA98(l, c, h)
+}
+
+// LchuvToProPhoto is an alias for [LchuvD50ToProPhoto].
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
+func LchuvToProPhoto(l, c, h float64) (r, g, b float64) {
+	return LchuvD50ToProPhoto(l, c, h)
+}
+
+// LchuvToLinearProPhoto is an alias for [LchuvD50ToLinearProPhoto].
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
+func LchuvToLinearProPhoto(l, c, h float64) (r, g, b float64) {
+	return LchuvD50ToLinearProPhoto(l, c, h)
+}
+
+// LchuvToRec2020 is an alias for [LchuvD50ToRec2020].
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
+func LchuvToRec2020(l, c, h float64) (r, g, b float64) {
+	return LchuvD50ToRec2020(l, c, h)
+}
+
+// LchuvToRec2020OETF is an alias for [LchuvD50ToRec2020OETF].
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
+func LchuvToRec2020OETF(l, c, h float64) (r, g, b float64) {
+	return LchuvD50ToRec2020OETF(l, c, h)
+}
+
+// LchuvToLinearRec2020 is an alias for [LchuvD50ToLinearRec2020].
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
+func LchuvToLinearRec2020(l, c, h float64) (r, g, b float64) {
+	return LchuvD50ToLinearRec2020(l, c, h)
+}
+
+// LchuvToLinearRec2100 is an alias for [LchuvD50ToLinearRec2100].
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
+func LchuvToLinearRec2100(l, c, h float64) (r, g, b float64) {
+	return LchuvD50ToLinearRec2020(l, c, h)
+}
+
+// LchuvToRec2100PQ is an alias for [LchuvD50ToRec2100PQ].
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
+func LchuvToRec2100PQ(l, c, h float64) (r, g, b float64) {
+	return LchuvD50ToRec2100PQ(l, c, h)
+}
+
+// LchuvToRec2100HLG is an alias for [LchuvD50ToRec2100HLG].
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
+func LchuvToRec2100HLG(l, c, h float64) (r, g, b float64) {
+	return LchuvD50ToRec2100HLG(l, c, h)
+}
+
+// LchuvToXyzD50 is an alias for [LchuvD50ToXyzD50].
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
+func LchuvToXyzD50(l, c, h float64) (x, y, z float64) {
+	return LchuvD50ToXyzD50(l, c, h)
+}
+
+// LchuvToXyzD65 is an alias for [LchuvD50ToXyzD65].
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
+func LchuvToXyzD65(l, c, h float64) (x, y, z float64) {
+	return LchuvD50ToXyzD65(l, c, h)
+}
+
+// LchuvToXyz is an alias for [LchuvD50ToXyzD65].
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
+func LchuvToXyz(l, c, h float64) (x, y, z float64) {
+	return LchuvD50ToXyzD65(l, c, h)
+}
+
+// LchuvToXyzAbsD65 is an alias for [LchuvD50ToXyzAbsD65].
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
+func LchuvToXyzAbsD65(l, c, h float64) (x, y, z float64) {
+	return LchuvD50ToXyzAbsD65(l, c, h)
+}
+
+// LchuvToXyYD50 is an alias for [LchuvD50ToXyYD50].
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
+func LchuvToXyYD50(l, c, h float64) (x, y, luminance float64) {
+	return LchuvD50ToXyYD50(l, c, h)
+}
+
+// LchuvToXyYD65 is an alias for [LchuvD50ToXyYD65].
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
+func LchuvToXyYD65(l, c, h float64) (x, y, luminance float64) {
+	return LchuvD50ToXyYD65(l, c, h)
+}
+
+// LchuvToXyY is an alias for [LchuvD50ToXyYD65].
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
+func LchuvToXyY(l, c, h float64) (x, y, luminance float64) {
+	return LchuvD50ToXyYD65(l, c, h)
+}
+
+// LchuvToLabD50 is an alias for [LchuvD50ToLabD50].
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
+func LchuvToLabD50(l, c, h float64) (float64, float64, float64) {
+	return LchuvD50ToLabD50(l, c, h)
+}
+
+// LchuvToLab is an alias for [LchuvD50ToLabD50].
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
+func LchuvToLab(l, c, h float64) (float64, float64, float64) {
+	return LchuvD50ToLabD50(l, c, h)
+}
+
+// LchuvToLchD50 is an alias for [LchuvD50ToLchD50].
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
+func LchuvToLchD50(l, c, h float64) (float64, float64, float64) {
+	return LchuvD50ToLchD50(l, c, h)
+}
+
+// LchuvToLch is an alias for [LchuvD50ToLchD50].
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
+func LchuvToLch(l, c, h float64) (float64, float64, float64) {
+	return LchuvD50ToLchD50(l, c, h)
+}
+
+// LchuvToLabD65 is an alias for [LchuvD50ToLabD65].
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
+func LchuvToLabD65(l, c, h float64) (float64, float64, float64) {
+	return LchuvD50ToLabD65(l, c, h)
+}
+
+// LchuvToLchD65 is an alias for [LchuvD50ToLchD65].
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
+func LchuvToLchD65(l, c, h float64) (float64, float64, float64) {
+	return LchuvD50ToLchD65(l, c, h)
+}
+
+// LchuvToLuvD50 is an alias for [LchuvD50ToLuvD50].
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
+func LchuvToLuvD50(l, c, h float64) (float64, float64, float64) {
+	return LchuvD50ToLuvD50(l, c, h)
+}
+
+// LchuvToLuv is an alias for [LchuvD50ToLuvD50].
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
+func LchuvToLuv(l, c, h float64) (float64, float64, float64) {
+	return LchuvD50ToLuvD50(l, c, h)
+}
+
+// LchuvToLuvD65 is an alias for [LchuvD50ToLuvD65].
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
+func LchuvToLuvD65(l, c, h float64) (float64, float64, float64) {
+	return LchuvD50ToLuvD65(l, c, h)
+}
+
+// LchuvToLchuvD65 is an alias for [LchuvD50ToLchuvD65].
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
+func LchuvToLchuvD65(l, c, h float64) (float64, float64, float64) {
+	return LchuvD50ToLchuvD65(l, c, h)
+}
+
+// LchuvToOklab is an alias for [LchuvD50ToOklab].
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
+func LchuvToOklab(l, c, h float64) (float64, float64, float64) {
+	return LchuvD50ToOklab(l, c, h)
+}
+
+// LchuvToOklch is an alias for [LchuvD50ToOklch].
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
+func LchuvToOklch(l, c, h float64) (float64, float64, float64) {
+	return LchuvD50ToOklch(l, c, h)
+}
+
+// LchuvToHsl is an alias for [LchuvD50ToHsl].
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
+func LchuvToHsl(l, c, h float64) (float64, float64, float64) {
+	return LchuvD50ToHsl(l, c, h)
+}
+
+// LchuvToHsv is an alias for [LchuvD50ToHsv].
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
+func LchuvToHsv(l, c, h float64) (float64, float64, float64) {
+	return LchuvD50ToHsv(l, c, h)
+}
+
+// LchuvToHwb is an alias for [LchuvD50ToHwb].
+//
+//	l: [0, 100]
+//	c: [0, 180] (typical)
+//	h: [0, 360)
+func LchuvToHwb(l, c, h float64) (float64, float64, float64) {
+	return LchuvD50ToHwb(l, c, h)
 }

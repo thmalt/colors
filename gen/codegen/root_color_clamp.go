@@ -57,7 +57,7 @@ func rootPkgClampGroup(ctx *Context, w *writer.GoWriter) []groupSpaceValue {
 				continue
 			}
 
-			w.LineWrite("c.c", j+1, " = ")
+			w.LineWritef("c.c%d = ", j+1)
 
 			min := snapToAnchor(ch.Min)
 			max := snapToAnchor(ch.Max)
@@ -76,8 +76,10 @@ func rootPkgClampGroup(ctx *Context, w *writer.GoWriter) []groupSpaceValue {
 
 			count++
 		}
-		gs.Append(string(w.Bytes()), count, i, space)
+		if w.Len() > 0 {
+			gs.Append(string(w.Bytes()), count, i, space)
+		}
 	}
 
-	return gs.SortedSlice()
+	return gs.Slice()
 }

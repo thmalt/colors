@@ -2,7 +2,7 @@
 
 package convert
 
-// Calls [LinearRec2020ToSrgb]
+// Equivalent to [LinearRec2020ToSrgb]
 //
 // Conversion path (4 steps):
 //
@@ -11,11 +11,13 @@ package convert
 //	-> CIE XYZ D65
 //	-> Linear sRGB
 //	-> sRGB
+//
+//	r, g, b: [0, 1]
 func LinearRec2100ToSrgb(r, g, b float64) (float64, float64, float64) {
 	return LinearRec2020ToSrgb(r, g, b)
 }
 
-// Calls [LinearRec2020ToLinearSrgb]
+// Equivalent to [LinearRec2020ToLinearSrgb]
 //
 // Conversion path (3 steps):
 //
@@ -23,11 +25,13 @@ func LinearRec2100ToSrgb(r, g, b float64) (float64, float64, float64) {
 //	-> Linear Rec. 2020
 //	-> CIE XYZ D65
 //	-> Linear sRGB
+//
+//	r, g, b: [0, 1]
 func LinearRec2100ToLinearSrgb(r, g, b float64) (float64, float64, float64) {
 	return LinearRec2020ToLinearSrgb(r, g, b)
 }
 
-// Calls [LinearRec2020ToDisplayP3]
+// Equivalent to [LinearRec2020ToDisplayP3]
 //
 // Conversion path (4 steps):
 //
@@ -36,11 +40,13 @@ func LinearRec2100ToLinearSrgb(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> Linear Display P3
 //	-> Display P3
+//
+//	r, g, b: [0, 1]
 func LinearRec2100ToDisplayP3(r, g, b float64) (float64, float64, float64) {
 	return LinearRec2020ToDisplayP3(r, g, b)
 }
 
-// Calls [LinearRec2020ToLinearDisplayP3]
+// Equivalent to [LinearRec2020ToLinearDisplayP3]
 //
 // Conversion path (3 steps):
 //
@@ -48,11 +54,13 @@ func LinearRec2100ToDisplayP3(r, g, b float64) (float64, float64, float64) {
 //	-> Linear Rec. 2020
 //	-> CIE XYZ D65
 //	-> Linear Display P3
+//
+//	r, g, b: [0, 1]
 func LinearRec2100ToLinearDisplayP3(r, g, b float64) (float64, float64, float64) {
 	return LinearRec2020ToLinearDisplayP3(r, g, b)
 }
 
-// Calls [LinearRec2020ToA98]
+// Equivalent to [LinearRec2020ToA98]
 //
 // Conversion path (4 steps):
 //
@@ -61,11 +69,13 @@ func LinearRec2100ToLinearDisplayP3(r, g, b float64) (float64, float64, float64)
 //	-> CIE XYZ D65
 //	-> Linear Adobe RGB (1998)
 //	-> Adobe RGB (1998)
+//
+//	r, g, b: [0, 1]
 func LinearRec2100ToA98(r, g, b float64) (float64, float64, float64) {
 	return LinearRec2020ToA98(r, g, b)
 }
 
-// Calls [LinearRec2020ToLinearA98]
+// Equivalent to [LinearRec2020ToLinearA98]
 //
 // Conversion path (3 steps):
 //
@@ -73,11 +83,13 @@ func LinearRec2100ToA98(r, g, b float64) (float64, float64, float64) {
 //	-> Linear Rec. 2020
 //	-> CIE XYZ D65
 //	-> Linear Adobe RGB (1998)
+//
+//	r, g, b: [0, 1]
 func LinearRec2100ToLinearA98(r, g, b float64) (float64, float64, float64) {
 	return LinearRec2020ToLinearA98(r, g, b)
 }
 
-// Calls [LinearRec2020ToProPhoto]
+// Equivalent to [LinearRec2020ToProPhoto]
 //
 // Conversion path (5 steps):
 //
@@ -87,11 +99,13 @@ func LinearRec2100ToLinearA98(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D50
 //	-> Linear ProPhoto
 //	-> ProPhoto
+//
+//	r, g, b: [0, 1]
 func LinearRec2100ToProPhoto(r, g, b float64) (float64, float64, float64) {
 	return LinearRec2020ToProPhoto(r, g, b)
 }
 
-// Calls [LinearRec2020ToLinearProPhoto]
+// Equivalent to [LinearRec2020ToLinearProPhoto]
 //
 // Conversion path (4 steps):
 //
@@ -100,28 +114,34 @@ func LinearRec2100ToProPhoto(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
 //	-> Linear ProPhoto
+//
+//	r, g, b: [0, 1]
 func LinearRec2100ToLinearProPhoto(r, g, b float64) (float64, float64, float64) {
 	return LinearRec2020ToLinearProPhoto(r, g, b)
 }
 
-// Calls [LinearRec2020ToRec2020]
+// Equivalent to [LinearRec2020ToRec2020]
 //
 // Conversion path (2 steps):
 //
 //	Linear Rec. 2100
 //	-> Linear Rec. 2020
 //	-> Rec. 2020
+//
+//	r, g, b: [0, 1]
 func LinearRec2100ToRec2020(r, g, b float64) (float64, float64, float64) {
 	return LinearRec2020ToRec2020(r, g, b)
 }
 
-// Calls [LinearRec2020ToRec2020OETF]
+// Equivalent to [LinearRec2020ToRec2020OETF]
 //
 // Conversion path (2 steps):
 //
 //	Linear Rec. 2100
 //	-> Linear Rec. 2020
 //	-> Rec. 2020 Scene Referred
+//
+//	r, g, b: [0, 1]
 func LinearRec2100ToRec2020OETF(r, g, b float64) (float64, float64, float64) {
 	return LinearRec2020ToRec2020OETF(r, g, b)
 }
@@ -130,6 +150,8 @@ func LinearRec2100ToRec2020OETF(r, g, b float64) (float64, float64, float64) {
 //
 //	Linear Rec. 2100
 //	-> Linear Rec. 2020
+//
+//	r, g, b: [0, 1]
 func LinearRec2100ToLinearRec2020(r, g, b float64) (float64, float64, float64) {
 	return r, g, b
 }
@@ -138,6 +160,8 @@ func LinearRec2100ToLinearRec2020(r, g, b float64) (float64, float64, float64) {
 //
 //	Linear Rec. 2100
 //	-> Rec. 2100 PQ
+//
+//	r, g, b: [0, 1]
 func LinearRec2100ToRec2100PQ(r, g, b float64) (float64, float64, float64) {
 	return Rec2100PQEncode(r), Rec2100PQEncode(g), Rec2100PQEncode(b)
 }
@@ -146,11 +170,13 @@ func LinearRec2100ToRec2100PQ(r, g, b float64) (float64, float64, float64) {
 //
 //	Linear Rec. 2100
 //	-> Rec. 2100 HLG
+//
+//	r, g, b: [0, 1]
 func LinearRec2100ToRec2100HLG(r, g, b float64) (float64, float64, float64) {
 	return Rec2100HLGEncode(r), Rec2100HLGEncode(g), Rec2100HLGEncode(b)
 }
 
-// Calls [LinearRec2020ToXyzD50]
+// Equivalent to [LinearRec2020ToXyzD50]
 //
 // Conversion path (3 steps):
 //
@@ -158,22 +184,33 @@ func LinearRec2100ToRec2100HLG(r, g, b float64) (float64, float64, float64) {
 //	-> Linear Rec. 2020
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
+//
+//	r, g, b: [0, 1]
 func LinearRec2100ToXyzD50(r, g, b float64) (x, y, z float64) {
 	return LinearRec2020ToXyzD50(r, g, b)
 }
 
-// Calls [LinearRec2020ToXyzD65]
+// Equivalent to [LinearRec2020ToXyzD65]
 //
 // Conversion path (2 steps):
 //
 //	Linear Rec. 2100
 //	-> Linear Rec. 2020
 //	-> CIE XYZ D65
+//
+//	r, g, b: [0, 1]
 func LinearRec2100ToXyzD65(r, g, b float64) (x, y, z float64) {
 	return LinearRec2020ToXyzD65(r, g, b)
 }
 
-// Calls [LinearRec2020ToXyzAbsD65]
+// LinearRec2100ToXyz is an alias for [LinearRec2100ToXyzD65].
+//
+//	r, g, b: [0, 1]
+func LinearRec2100ToXyz(r, g, b float64) (x, y, z float64) {
+	return LinearRec2020ToXyzD65(r, g, b)
+}
+
+// Equivalent to [LinearRec2020ToXyzAbsD65]
 //
 // Conversion path (3 steps):
 //
@@ -181,11 +218,13 @@ func LinearRec2100ToXyzD65(r, g, b float64) (x, y, z float64) {
 //	-> Linear Rec. 2020
 //	-> CIE XYZ D65
 //	-> Absolute XYZ D65
+//
+//	r, g, b: [0, 1]
 func LinearRec2100ToXyzAbsD65(r, g, b float64) (x, y, z float64) {
 	return LinearRec2020ToXyzAbsD65(r, g, b)
 }
 
-// Calls [LinearRec2020ToXyYD50]
+// Equivalent to [LinearRec2020ToXyYD50]
 //
 // Conversion path (4 steps):
 //
@@ -194,11 +233,13 @@ func LinearRec2100ToXyzAbsD65(r, g, b float64) (x, y, z float64) {
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
 //	-> CIE xyY
+//
+//	r, g, b: [0, 1]
 func LinearRec2100ToXyYD50(r, g, b float64) (x, y, luminance float64) {
 	return LinearRec2020ToXyYD50(r, g, b)
 }
 
-// Calls [LinearRec2020ToXyYD65]
+// Equivalent to [LinearRec2020ToXyYD65]
 //
 // Conversion path (3 steps):
 //
@@ -206,11 +247,20 @@ func LinearRec2100ToXyYD50(r, g, b float64) (x, y, luminance float64) {
 //	-> Linear Rec. 2020
 //	-> CIE XYZ D65
 //	-> CIE xyY
+//
+//	r, g, b: [0, 1]
 func LinearRec2100ToXyYD65(r, g, b float64) (x, y, luminance float64) {
 	return LinearRec2020ToXyYD65(r, g, b)
 }
 
-// Calls [LinearRec2020ToLabD50]
+// LinearRec2100ToXyY is an alias for [LinearRec2100ToXyYD65].
+//
+//	r, g, b: [0, 1]
+func LinearRec2100ToXyY(r, g, b float64) (x, y, luminance float64) {
+	return LinearRec2020ToXyYD65(r, g, b)
+}
+
+// Equivalent to [LinearRec2020ToLabD50]
 //
 // Conversion path (4 steps):
 //
@@ -219,11 +269,20 @@ func LinearRec2100ToXyYD65(r, g, b float64) (x, y, luminance float64) {
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
 //	-> CIE Lab D50
+//
+//	r, g, b: [0, 1]
 func LinearRec2100ToLabD50(r, g, b float64) (float64, float64, float64) {
 	return LinearRec2020ToLabD50(r, g, b)
 }
 
-// Calls [LinearRec2020ToLchD50]
+// LinearRec2100ToLab is an alias for [LinearRec2100ToLabD50].
+//
+//	r, g, b: [0, 1]
+func LinearRec2100ToLab(r, g, b float64) (float64, float64, float64) {
+	return LinearRec2020ToLabD50(r, g, b)
+}
+
+// Equivalent to [LinearRec2020ToLchD50]
 //
 // Conversion path (5 steps):
 //
@@ -233,11 +292,20 @@ func LinearRec2100ToLabD50(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D50
 //	-> CIE Lab D50
 //	-> CIE LCh D50
+//
+//	r, g, b: [0, 1]
 func LinearRec2100ToLchD50(r, g, b float64) (l, c, h float64) {
 	return LinearRec2020ToLchD50(r, g, b)
 }
 
-// Calls [LinearRec2020ToLabD65]
+// LinearRec2100ToLch is an alias for [LinearRec2100ToLchD50].
+//
+//	r, g, b: [0, 1]
+func LinearRec2100ToLch(r, g, b float64) (l, c, h float64) {
+	return LinearRec2020ToLchD50(r, g, b)
+}
+
+// Equivalent to [LinearRec2020ToLabD65]
 //
 // Conversion path (3 steps):
 //
@@ -245,11 +313,13 @@ func LinearRec2100ToLchD50(r, g, b float64) (l, c, h float64) {
 //	-> Linear Rec. 2020
 //	-> CIE XYZ D65
 //	-> CIE Lab D65
+//
+//	r, g, b: [0, 1]
 func LinearRec2100ToLabD65(r, g, b float64) (float64, float64, float64) {
 	return LinearRec2020ToLabD65(r, g, b)
 }
 
-// Calls [LinearRec2020ToLchD65]
+// Equivalent to [LinearRec2020ToLchD65]
 //
 // Conversion path (4 steps):
 //
@@ -258,11 +328,13 @@ func LinearRec2100ToLabD65(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> CIE Lab D65
 //	-> CIE LCh D65
+//
+//	r, g, b: [0, 1]
 func LinearRec2100ToLchD65(r, g, b float64) (l, c, h float64) {
 	return LinearRec2020ToLchD65(r, g, b)
 }
 
-// Calls [LinearRec2020ToLuvD50]
+// Equivalent to [LinearRec2020ToLuvD50]
 //
 // Conversion path (4 steps):
 //
@@ -271,11 +343,20 @@ func LinearRec2100ToLchD65(r, g, b float64) (l, c, h float64) {
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
 //	-> CIE Luv D50
+//
+//	r, g, b: [0, 1]
 func LinearRec2100ToLuvD50(r, g, b float64) (l, u, v float64) {
 	return LinearRec2020ToLuvD50(r, g, b)
 }
 
-// Calls [LinearRec2020ToLchuvD50]
+// LinearRec2100ToLuv is an alias for [LinearRec2100ToLuvD50].
+//
+//	r, g, b: [0, 1]
+func LinearRec2100ToLuv(r, g, b float64) (l, u, v float64) {
+	return LinearRec2020ToLuvD50(r, g, b)
+}
+
+// Equivalent to [LinearRec2020ToLchuvD50]
 //
 // Conversion path (5 steps):
 //
@@ -285,11 +366,20 @@ func LinearRec2100ToLuvD50(r, g, b float64) (l, u, v float64) {
 //	-> CIE XYZ D50
 //	-> CIE Luv D50
 //	-> CIE LChuv D50
+//
+//	r, g, b: [0, 1]
 func LinearRec2100ToLchuvD50(r, g, b float64) (l, c, h float64) {
 	return LinearRec2020ToLchuvD50(r, g, b)
 }
 
-// Calls [LinearRec2020ToLuvD65]
+// LinearRec2100ToLchuv is an alias for [LinearRec2100ToLchuvD50].
+//
+//	r, g, b: [0, 1]
+func LinearRec2100ToLchuv(r, g, b float64) (l, c, h float64) {
+	return LinearRec2020ToLchuvD50(r, g, b)
+}
+
+// Equivalent to [LinearRec2020ToLuvD65]
 //
 // Conversion path (3 steps):
 //
@@ -297,11 +387,13 @@ func LinearRec2100ToLchuvD50(r, g, b float64) (l, c, h float64) {
 //	-> Linear Rec. 2020
 //	-> CIE XYZ D65
 //	-> CIE Luv D65
+//
+//	r, g, b: [0, 1]
 func LinearRec2100ToLuvD65(r, g, b float64) (l, u, v float64) {
 	return LinearRec2020ToLuvD65(r, g, b)
 }
 
-// Calls [LinearRec2020ToLchuvD65]
+// Equivalent to [LinearRec2020ToLchuvD65]
 //
 // Conversion path (4 steps):
 //
@@ -310,11 +402,13 @@ func LinearRec2100ToLuvD65(r, g, b float64) (l, u, v float64) {
 //	-> CIE XYZ D65
 //	-> CIE Luv D65
 //	-> CIE LChuv D65
+//
+//	r, g, b: [0, 1]
 func LinearRec2100ToLchuvD65(r, g, b float64) (l, c, h float64) {
 	return LinearRec2020ToLchuvD65(r, g, b)
 }
 
-// Calls [LinearRec2020ToOklab]
+// Equivalent to [LinearRec2020ToOklab]
 //
 // Conversion path (3 steps):
 //
@@ -322,11 +416,13 @@ func LinearRec2100ToLchuvD65(r, g, b float64) (l, c, h float64) {
 //	-> Linear Rec. 2020
 //	-> CIE XYZ D65
 //	-> Oklab
+//
+//	r, g, b: [0, 1]
 func LinearRec2100ToOklab(r, g, b float64) (float64, float64, float64) {
 	return LinearRec2020ToOklab(r, g, b)
 }
 
-// Calls [LinearRec2020ToOklch]
+// Equivalent to [LinearRec2020ToOklch]
 //
 // Conversion path (4 steps):
 //
@@ -335,11 +431,13 @@ func LinearRec2100ToOklab(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> Oklab
 //	-> Oklch
+//
+//	r, g, b: [0, 1]
 func LinearRec2100ToOklch(r, g, b float64) (l, c, h float64) {
 	return LinearRec2020ToOklch(r, g, b)
 }
 
-// Calls [LinearRec2020ToHsl]
+// Equivalent to [LinearRec2020ToHsl]
 //
 // Conversion path (5 steps):
 //
@@ -349,11 +447,13 @@ func LinearRec2100ToOklch(r, g, b float64) (l, c, h float64) {
 //	-> Linear sRGB
 //	-> sRGB
 //	-> HSL
+//
+//	r, g, b: [0, 1]
 func LinearRec2100ToHsl(r, g, b float64) (h, s, l float64) {
 	return LinearRec2020ToHsl(r, g, b)
 }
 
-// Calls [LinearRec2020ToHsv]
+// Equivalent to [LinearRec2020ToHsv]
 //
 // Conversion path (5 steps):
 //
@@ -363,11 +463,13 @@ func LinearRec2100ToHsl(r, g, b float64) (h, s, l float64) {
 //	-> Linear sRGB
 //	-> sRGB
 //	-> HSV
+//
+//	r, g, b: [0, 1]
 func LinearRec2100ToHsv(r, g, b float64) (h, s, v float64) {
 	return LinearRec2020ToHsv(r, g, b)
 }
 
-// Calls [LinearRec2020ToHwb]
+// Equivalent to [LinearRec2020ToHwb]
 //
 // Conversion path (5 steps):
 //
@@ -377,6 +479,8 @@ func LinearRec2100ToHsv(r, g, b float64) (h, s, v float64) {
 //	-> Linear sRGB
 //	-> sRGB
 //	-> HWB
+//
+//	r, g, b: [0, 1]
 func LinearRec2100ToHwb(r, g, b float64) (float64, float64, float64) {
 	return LinearRec2020ToHwb(r, g, b)
 }

@@ -79,8 +79,11 @@ func genSpacePkgSpace(ctx *Context, w *writer.GoWriter) {
 			if space.Description != "" {
 				w.Write(" ", space.Description)
 			}
-			w.Separate()
-			writeSpaceCommentChannel(w, space)
+			if space.Equivalent != "" {
+				w.Separate()
+				w.Writef("It is equivalent to [%s].", space.Equivalent)
+			}
+			writeChannelComments(w, space)
 		})
 		w.LineWriteln(space.Name)
 
@@ -139,7 +142,8 @@ func genSpacePkgSpace(ctx *Context, w *writer.GoWriter) {
 	w.End()
 }
 
-func writeSpaceCommentChannel(w *writer.GoWriter, space *model.Space) {
+func writeChannelComments(w *writer.GoWriter, space *model.Space) {
+	w.Separate()
 	for i := 0; i < len(space.Channels); {
 		first := space.Channels[i]
 
@@ -147,7 +151,6 @@ func writeSpaceCommentChannel(w *writer.GoWriter, space *model.Space) {
 		for j < len(space.Channels) && sameRange(first, space.Channels[j]) {
 			j++
 		}
-
 		w.Write("\n\t")
 		for k := i; k < j; k++ {
 			if k > i {

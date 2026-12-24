@@ -13,6 +13,8 @@ import (
 //	-> CIE XYZ D65
 //	-> Linear sRGB
 //	-> sRGB
+//
+//	r, g, b: [0, 1]
 func Rec2020OETFToSrgb(r, g, b float64) (float64, float64, float64) {
 	r, g, b = Rec2020OETFDecode(r), Rec2020OETFDecode(g), Rec2020OETFDecode(b)
 
@@ -29,6 +31,8 @@ func Rec2020OETFToSrgb(r, g, b float64) (float64, float64, float64) {
 //	-> Linear Rec. 2020
 //	-> CIE XYZ D65
 //	-> Linear sRGB
+//
+//	r, g, b: [0, 1]
 func Rec2020OETFToLinearSrgb(r, g, b float64) (float64, float64, float64) {
 	r, g, b = Rec2020OETFDecode(r), Rec2020OETFDecode(g), Rec2020OETFDecode(b)
 
@@ -46,6 +50,8 @@ func Rec2020OETFToLinearSrgb(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> Linear Display P3
 //	-> Display P3
+//
+//	r, g, b: [0, 1]
 func Rec2020OETFToDisplayP3(r, g, b float64) (float64, float64, float64) {
 	r, g, b = Rec2020OETFDecode(r), Rec2020OETFDecode(g), Rec2020OETFDecode(b)
 
@@ -62,6 +68,8 @@ func Rec2020OETFToDisplayP3(r, g, b float64) (float64, float64, float64) {
 //	-> Linear Rec. 2020
 //	-> CIE XYZ D65
 //	-> Linear Display P3
+//
+//	r, g, b: [0, 1]
 func Rec2020OETFToLinearDisplayP3(r, g, b float64) (float64, float64, float64) {
 	r, g, b = Rec2020OETFDecode(r), Rec2020OETFDecode(g), Rec2020OETFDecode(b)
 
@@ -79,6 +87,8 @@ func Rec2020OETFToLinearDisplayP3(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> Linear Adobe RGB (1998)
 //	-> Adobe RGB (1998)
+//
+//	r, g, b: [0, 1]
 func Rec2020OETFToA98(r, g, b float64) (float64, float64, float64) {
 	r, g, b = Rec2020OETFDecode(r), Rec2020OETFDecode(g), Rec2020OETFDecode(b)
 
@@ -95,6 +105,8 @@ func Rec2020OETFToA98(r, g, b float64) (float64, float64, float64) {
 //	-> Linear Rec. 2020
 //	-> CIE XYZ D65
 //	-> Linear Adobe RGB (1998)
+//
+//	r, g, b: [0, 1]
 func Rec2020OETFToLinearA98(r, g, b float64) (float64, float64, float64) {
 	r, g, b = Rec2020OETFDecode(r), Rec2020OETFDecode(g), Rec2020OETFDecode(b)
 
@@ -113,6 +125,8 @@ func Rec2020OETFToLinearA98(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D50
 //	-> Linear ProPhoto
 //	-> ProPhoto
+//
+//	r, g, b: [0, 1]
 func Rec2020OETFToProPhoto(r, g, b float64) (float64, float64, float64) {
 	r, g, b = Rec2020OETFDecode(r), Rec2020OETFDecode(g), Rec2020OETFDecode(b)
 
@@ -130,6 +144,8 @@ func Rec2020OETFToProPhoto(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
 //	-> Linear ProPhoto
+//
+//	r, g, b: [0, 1]
 func Rec2020OETFToLinearProPhoto(r, g, b float64) (float64, float64, float64) {
 	r, g, b = Rec2020OETFDecode(r), Rec2020OETFDecode(g), Rec2020OETFDecode(b)
 
@@ -145,6 +161,8 @@ func Rec2020OETFToLinearProPhoto(r, g, b float64) (float64, float64, float64) {
 //	Rec. 2020 Scene Referred
 //	-> Linear Rec. 2020
 //	-> Rec. 2020
+//
+//	r, g, b: [0, 1]
 func Rec2020OETFToRec2020(r, g, b float64) (float64, float64, float64) {
 	r, g, b = Rec2020OETFDecode(r), Rec2020OETFDecode(g), Rec2020OETFDecode(b)
 	return Rec2020Encode(r), Rec2020Encode(g), Rec2020Encode(b)
@@ -154,36 +172,41 @@ func Rec2020OETFToRec2020(r, g, b float64) (float64, float64, float64) {
 //
 //	Rec. 2020 Scene Referred
 //	-> Linear Rec. 2020
+//
+//	r, g, b: [0, 1]
 func Rec2020OETFToLinearRec2020(r, g, b float64) (float64, float64, float64) {
+	return Rec2020OETFDecode(r), Rec2020OETFDecode(g), Rec2020OETFDecode(b)
+}
+
+// Conversion path (1 steps):
+//
+//	Rec. 2020 Scene Referred
+//	-> Linear Rec. 2100
+//
+//	r, g, b: [0, 1]
+func Rec2020OETFToLinearRec2100(r, g, b float64) (float64, float64, float64) {
 	return Rec2020OETFDecode(r), Rec2020OETFDecode(g), Rec2020OETFDecode(b)
 }
 
 // Conversion path (2 steps):
 //
 //	Rec. 2020 Scene Referred
-//	-> Linear Rec. 2020
-//	-> Linear Rec. 2100
-func Rec2020OETFToLinearRec2100(r, g, b float64) (float64, float64, float64) {
-	return Rec2020OETFDecode(r), Rec2020OETFDecode(g), Rec2020OETFDecode(b)
-}
-
-// Conversion path (3 steps):
-//
-//	Rec. 2020 Scene Referred
-//	-> Linear Rec. 2020
 //	-> Linear Rec. 2100
 //	-> Rec. 2100 PQ
+//
+//	r, g, b: [0, 1]
 func Rec2020OETFToRec2100PQ(r, g, b float64) (float64, float64, float64) {
 	r, g, b = Rec2020OETFDecode(r), Rec2020OETFDecode(g), Rec2020OETFDecode(b)
 	return Rec2100PQEncode(r), Rec2100PQEncode(g), Rec2100PQEncode(b)
 }
 
-// Conversion path (3 steps):
+// Conversion path (2 steps):
 //
 //	Rec. 2020 Scene Referred
-//	-> Linear Rec. 2020
 //	-> Linear Rec. 2100
 //	-> Rec. 2100 HLG
+//
+//	r, g, b: [0, 1]
 func Rec2020OETFToRec2100HLG(r, g, b float64) (float64, float64, float64) {
 	r, g, b = Rec2020OETFDecode(r), Rec2020OETFDecode(g), Rec2020OETFDecode(b)
 	return Rec2100HLGEncode(r), Rec2100HLGEncode(g), Rec2100HLGEncode(b)
@@ -195,6 +218,8 @@ func Rec2020OETFToRec2100HLG(r, g, b float64) (float64, float64, float64) {
 //	-> Linear Rec. 2020
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
+//
+//	r, g, b: [0, 1]
 func Rec2020OETFToXyzD50(r, g, b float64) (x, y, z float64) {
 	r, g, b = Rec2020OETFDecode(r), Rec2020OETFDecode(g), Rec2020OETFDecode(b)
 
@@ -210,6 +235,8 @@ func Rec2020OETFToXyzD50(r, g, b float64) (x, y, z float64) {
 //	Rec. 2020 Scene Referred
 //	-> Linear Rec. 2020
 //	-> CIE XYZ D65
+//
+//	r, g, b: [0, 1]
 func Rec2020OETFToXyzD65(r, g, b float64) (x, y, z float64) {
 	r, g, b = Rec2020OETFDecode(r), Rec2020OETFDecode(g), Rec2020OETFDecode(b)
 
@@ -220,12 +247,21 @@ func Rec2020OETFToXyzD65(r, g, b float64) (x, y, z float64) {
 	return
 }
 
+// Rec2020OETFToXyz is an alias for [Rec2020OETFToXyzD65].
+//
+//	r, g, b: [0, 1]
+func Rec2020OETFToXyz(r, g, b float64) (x, y, z float64) {
+	return Rec2020OETFToXyzD65(r, g, b)
+}
+
 // Conversion path (3 steps):
 //
 //	Rec. 2020 Scene Referred
 //	-> Linear Rec. 2020
 //	-> CIE XYZ D65
 //	-> Absolute XYZ D65
+//
+//	r, g, b: [0, 1]
 func Rec2020OETFToXyzAbsD65(r, g, b float64) (x, y, z float64) {
 	r, g, b = Rec2020OETFDecode(r), Rec2020OETFDecode(g), Rec2020OETFDecode(b)
 
@@ -243,6 +279,8 @@ func Rec2020OETFToXyzAbsD65(r, g, b float64) (x, y, z float64) {
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
 //	-> CIE xyY
+//
+//	r, g, b: [0, 1]
 func Rec2020OETFToXyYD50(r, g, b float64) (x, y, luminance float64) {
 	r, g, b = Rec2020OETFDecode(r), Rec2020OETFDecode(g), Rec2020OETFDecode(b)
 
@@ -259,6 +297,8 @@ func Rec2020OETFToXyYD50(r, g, b float64) (x, y, luminance float64) {
 //	-> Linear Rec. 2020
 //	-> CIE XYZ D65
 //	-> CIE xyY
+//
+//	r, g, b: [0, 1]
 func Rec2020OETFToXyYD65(r, g, b float64) (x, y, luminance float64) {
 	r, g, b = Rec2020OETFDecode(r), Rec2020OETFDecode(g), Rec2020OETFDecode(b)
 
@@ -269,6 +309,13 @@ func Rec2020OETFToXyYD65(r, g, b float64) (x, y, luminance float64) {
 	return XyzToXyY(x, y, z)
 }
 
+// Rec2020OETFToXyY is an alias for [Rec2020OETFToXyYD65].
+//
+//	r, g, b: [0, 1]
+func Rec2020OETFToXyY(r, g, b float64) (x, y, luminance float64) {
+	return Rec2020OETFToXyYD65(r, g, b)
+}
+
 // Conversion path (4 steps):
 //
 //	Rec. 2020 Scene Referred
@@ -276,6 +323,8 @@ func Rec2020OETFToXyYD65(r, g, b float64) (x, y, luminance float64) {
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
 //	-> CIE Lab D50
+//
+//	r, g, b: [0, 1]
 func Rec2020OETFToLabD50(r, g, b float64) (float64, float64, float64) {
 	r, g, b = Rec2020OETFDecode(r), Rec2020OETFDecode(g), Rec2020OETFDecode(b)
 
@@ -286,6 +335,13 @@ func Rec2020OETFToLabD50(r, g, b float64) (float64, float64, float64) {
 	return XyzD50ToLabD50(x, y, z)
 }
 
+// Rec2020OETFToLab is an alias for [Rec2020OETFToLabD50].
+//
+//	r, g, b: [0, 1]
+func Rec2020OETFToLab(r, g, b float64) (float64, float64, float64) {
+	return Rec2020OETFToLabD50(r, g, b)
+}
+
 // Conversion path (5 steps):
 //
 //	Rec. 2020 Scene Referred
@@ -294,6 +350,8 @@ func Rec2020OETFToLabD50(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D50
 //	-> CIE Lab D50
 //	-> CIE LCh D50
+//
+//	r, g, b: [0, 1]
 func Rec2020OETFToLchD50(r, g, b float64) (l, c, h float64) {
 	r, g, b = Rec2020OETFDecode(r), Rec2020OETFDecode(g), Rec2020OETFDecode(b)
 
@@ -305,12 +363,21 @@ func Rec2020OETFToLchD50(r, g, b float64) (l, c, h float64) {
 	return LxyToLch(l, a, b)
 }
 
+// Rec2020OETFToLch is an alias for [Rec2020OETFToLchD50].
+//
+//	r, g, b: [0, 1]
+func Rec2020OETFToLch(r, g, b float64) (l, c, h float64) {
+	return Rec2020OETFToLchD50(r, g, b)
+}
+
 // Conversion path (3 steps):
 //
 //	Rec. 2020 Scene Referred
 //	-> Linear Rec. 2020
 //	-> CIE XYZ D65
 //	-> CIE Lab D65
+//
+//	r, g, b: [0, 1]
 func Rec2020OETFToLabD65(r, g, b float64) (float64, float64, float64) {
 	r, g, b = Rec2020OETFDecode(r), Rec2020OETFDecode(g), Rec2020OETFDecode(b)
 
@@ -328,6 +395,8 @@ func Rec2020OETFToLabD65(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> CIE Lab D65
 //	-> CIE LCh D65
+//
+//	r, g, b: [0, 1]
 func Rec2020OETFToLchD65(r, g, b float64) (l, c, h float64) {
 	r, g, b = Rec2020OETFDecode(r), Rec2020OETFDecode(g), Rec2020OETFDecode(b)
 
@@ -346,6 +415,8 @@ func Rec2020OETFToLchD65(r, g, b float64) (l, c, h float64) {
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
 //	-> CIE Luv D50
+//
+//	r, g, b: [0, 1]
 func Rec2020OETFToLuvD50(r, g, b float64) (l, u, v float64) {
 	r, g, b = Rec2020OETFDecode(r), Rec2020OETFDecode(g), Rec2020OETFDecode(b)
 
@@ -356,6 +427,13 @@ func Rec2020OETFToLuvD50(r, g, b float64) (l, u, v float64) {
 	return XyzD50ToLuvD50(x, y, z)
 }
 
+// Rec2020OETFToLuv is an alias for [Rec2020OETFToLuvD50].
+//
+//	r, g, b: [0, 1]
+func Rec2020OETFToLuv(r, g, b float64) (l, u, v float64) {
+	return Rec2020OETFToLuvD50(r, g, b)
+}
+
 // Conversion path (5 steps):
 //
 //	Rec. 2020 Scene Referred
@@ -364,6 +442,8 @@ func Rec2020OETFToLuvD50(r, g, b float64) (l, u, v float64) {
 //	-> CIE XYZ D50
 //	-> CIE Luv D50
 //	-> CIE LChuv D50
+//
+//	r, g, b: [0, 1]
 func Rec2020OETFToLchuvD50(r, g, b float64) (l, c, h float64) {
 	r, g, b = Rec2020OETFDecode(r), Rec2020OETFDecode(g), Rec2020OETFDecode(b)
 
@@ -375,12 +455,21 @@ func Rec2020OETFToLchuvD50(r, g, b float64) (l, c, h float64) {
 	return LxyToLch(l, u, v)
 }
 
+// Rec2020OETFToLchuv is an alias for [Rec2020OETFToLchuvD50].
+//
+//	r, g, b: [0, 1]
+func Rec2020OETFToLchuv(r, g, b float64) (l, c, h float64) {
+	return Rec2020OETFToLchuvD50(r, g, b)
+}
+
 // Conversion path (3 steps):
 //
 //	Rec. 2020 Scene Referred
 //	-> Linear Rec. 2020
 //	-> CIE XYZ D65
 //	-> CIE Luv D65
+//
+//	r, g, b: [0, 1]
 func Rec2020OETFToLuvD65(r, g, b float64) (l, u, v float64) {
 	r, g, b = Rec2020OETFDecode(r), Rec2020OETFDecode(g), Rec2020OETFDecode(b)
 
@@ -398,6 +487,8 @@ func Rec2020OETFToLuvD65(r, g, b float64) (l, u, v float64) {
 //	-> CIE XYZ D65
 //	-> CIE Luv D65
 //	-> CIE LChuv D65
+//
+//	r, g, b: [0, 1]
 func Rec2020OETFToLchuvD65(r, g, b float64) (l, c, h float64) {
 	r, g, b = Rec2020OETFDecode(r), Rec2020OETFDecode(g), Rec2020OETFDecode(b)
 
@@ -415,6 +506,8 @@ func Rec2020OETFToLchuvD65(r, g, b float64) (l, c, h float64) {
 //	-> Linear Rec. 2020
 //	-> CIE XYZ D65
 //	-> Oklab
+//
+//	r, g, b: [0, 1]
 func Rec2020OETFToOklab(r, g, b float64) (float64, float64, float64) {
 	r, g, b = Rec2020OETFDecode(r), Rec2020OETFDecode(g), Rec2020OETFDecode(b)
 
@@ -440,6 +533,8 @@ func Rec2020OETFToOklab(r, g, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> Oklab
 //	-> Oklch
+//
+//	r, g, b: [0, 1]
 func Rec2020OETFToOklch(r, g, b float64) (l, c, h float64) {
 	r, g, b = Rec2020OETFDecode(r), Rec2020OETFDecode(g), Rec2020OETFDecode(b)
 
@@ -466,6 +561,8 @@ func Rec2020OETFToOklch(r, g, b float64) (l, c, h float64) {
 //	-> Linear sRGB
 //	-> sRGB
 //	-> HSL
+//
+//	r, g, b: [0, 1]
 func Rec2020OETFToHsl(r, g, b float64) (h, s, l float64) {
 	r, g, b = Rec2020OETFDecode(r), Rec2020OETFDecode(g), Rec2020OETFDecode(b)
 
@@ -485,6 +582,8 @@ func Rec2020OETFToHsl(r, g, b float64) (h, s, l float64) {
 //	-> Linear sRGB
 //	-> sRGB
 //	-> HSV
+//
+//	r, g, b: [0, 1]
 func Rec2020OETFToHsv(r, g, b float64) (h, s, v float64) {
 	r, g, b = Rec2020OETFDecode(r), Rec2020OETFDecode(g), Rec2020OETFDecode(b)
 
@@ -504,6 +603,8 @@ func Rec2020OETFToHsv(r, g, b float64) (h, s, v float64) {
 //	-> Linear sRGB
 //	-> sRGB
 //	-> HWB
+//
+//	r, g, b: [0, 1]
 func Rec2020OETFToHwb(r, g, b float64) (float64, float64, float64) {
 	r, g, b = Rec2020OETFDecode(r), Rec2020OETFDecode(g), Rec2020OETFDecode(b)
 

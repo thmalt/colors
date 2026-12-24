@@ -3,6 +3,8 @@ package convert
 import "math"
 
 // SrgbDecode converts a sRGB component to linear sRGB component.
+//
+//	x: [0, 1] (typical)
 func SrgbDecode(x float64) float64 {
 	const (
 		invSlope = 1 / 12.92
@@ -24,6 +26,8 @@ func SrgbDecode(x float64) float64 {
 }
 
 // SrgbEncode converts a linear sRGB component to sRGB component.
+//
+//	x: [0, 1] (typical)
 func SrgbEncode(x float64) float64 {
 	abs := math.Abs(x)
 
@@ -41,6 +45,8 @@ func SrgbEncode(x float64) float64 {
 
 // SrgbDecodeExp converts a sRGB component to linear sRGB component
 // using a Log/Exp power approximation for improved performance.
+//
+//	x: [0, 1] (typical)
 func SrgbDecodeExp(x float64) float64 {
 	const (
 		invSlope = 1 / 12.92
@@ -65,6 +71,8 @@ func SrgbDecodeExp(x float64) float64 {
 
 // SrgbEncodeExp converts a linear sRGB component to sRGB component
 // using a Log/Exp power approximation for improved performance.
+//
+//	x: [0, 1] (typical)
 func SrgbEncodeExp(x float64) float64 {
 	const invGamma = 1 / 2.4
 

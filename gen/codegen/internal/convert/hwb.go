@@ -6,6 +6,9 @@ import "math"
 //
 //	HWB
 //	-> sRGB
+//
+//	h: [0, 360)
+//	w, b: [0, 1]
 func HwbToSrgb(h, w, b float64) (red, green, blue float64) {
 	if sum := w + b; sum >= 1 {
 		gray := w / sum
@@ -44,6 +47,9 @@ func HwbToSrgb(h, w, b float64) (red, green, blue float64) {
 //
 //	HWB
 //	-> HSL
+//
+//	h: [0, 360)
+//	w, b: [0, 1]
 func HwbToHsl(h, w, b float64) (float64, float64, float64) {
 	sum := w + b
 	if sum >= 1 {
@@ -64,6 +70,9 @@ func HwbToHsl(h, w, b float64) (float64, float64, float64) {
 //
 //	HWB
 //	-> HSV
+//
+//	h: [0, 360)
+//	w, b: [0, 1]
 func HwbToHsv(h, w, b float64) (float64, float64, float64) {
 	if sum := w + b; sum >= 1 {
 		return h, 0, w / sum

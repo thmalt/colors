@@ -11,6 +11,9 @@ import (
 //	HWB
 //	-> sRGB
 //	-> Linear sRGB
+//
+//	h: [0, 360)
+//	w, b: [0, 1]
 func HwbToLinearSrgb(h, w, b float64) (float64, float64, float64) {
 	r, g, b := HwbToSrgb(h, w, b)
 	return SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -24,6 +27,9 @@ func HwbToLinearSrgb(h, w, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> Linear Display P3
 //	-> Display P3
+//
+//	h: [0, 360)
+//	w, b: [0, 1]
 func HwbToDisplayP3(h, w, b float64) (float64, float64, float64) {
 	r, g, b := HwbToSrgb(h, w, b)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -42,6 +48,9 @@ func HwbToDisplayP3(h, w, b float64) (float64, float64, float64) {
 //	-> Linear sRGB
 //	-> CIE XYZ D65
 //	-> Linear Display P3
+//
+//	h: [0, 360)
+//	w, b: [0, 1]
 func HwbToLinearDisplayP3(h, w, b float64) (float64, float64, float64) {
 	r, g, b := HwbToSrgb(h, w, b)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -61,6 +70,9 @@ func HwbToLinearDisplayP3(h, w, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> Linear Adobe RGB (1998)
 //	-> Adobe RGB (1998)
+//
+//	h: [0, 360)
+//	w, b: [0, 1]
 func HwbToA98(h, w, b float64) (float64, float64, float64) {
 	r, g, b := HwbToSrgb(h, w, b)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -79,6 +91,9 @@ func HwbToA98(h, w, b float64) (float64, float64, float64) {
 //	-> Linear sRGB
 //	-> CIE XYZ D65
 //	-> Linear Adobe RGB (1998)
+//
+//	h: [0, 360)
+//	w, b: [0, 1]
 func HwbToLinearA98(h, w, b float64) (float64, float64, float64) {
 	r, g, b := HwbToSrgb(h, w, b)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -98,6 +113,9 @@ func HwbToLinearA98(h, w, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D50
 //	-> Linear ProPhoto
 //	-> ProPhoto
+//
+//	h: [0, 360)
+//	w, b: [0, 1]
 func HwbToProPhoto(h, w, b float64) (float64, float64, float64) {
 	r, g, b := HwbToSrgb(h, w, b)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -117,6 +135,9 @@ func HwbToProPhoto(h, w, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
 //	-> Linear ProPhoto
+//
+//	h: [0, 360)
+//	w, b: [0, 1]
 func HwbToLinearProPhoto(h, w, b float64) (float64, float64, float64) {
 	r, g, b := HwbToSrgb(h, w, b)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -136,6 +157,9 @@ func HwbToLinearProPhoto(h, w, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> Linear Rec. 2020
 //	-> Rec. 2020
+//
+//	h: [0, 360)
+//	w, b: [0, 1]
 func HwbToRec2020(h, w, b float64) (float64, float64, float64) {
 	r, g, b := HwbToSrgb(h, w, b)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -155,6 +179,9 @@ func HwbToRec2020(h, w, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> Linear Rec. 2020
 //	-> Rec. 2020 Scene Referred
+//
+//	h: [0, 360)
+//	w, b: [0, 1]
 func HwbToRec2020OETF(h, w, b float64) (float64, float64, float64) {
 	r, g, b := HwbToSrgb(h, w, b)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -173,6 +200,9 @@ func HwbToRec2020OETF(h, w, b float64) (float64, float64, float64) {
 //	-> Linear sRGB
 //	-> CIE XYZ D65
 //	-> Linear Rec. 2020
+//
+//	h: [0, 360)
+//	w, b: [0, 1]
 func HwbToLinearRec2020(h, w, b float64) (float64, float64, float64) {
 	r, g, b := HwbToSrgb(h, w, b)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -184,29 +214,33 @@ func HwbToLinearRec2020(h, w, b float64) (float64, float64, float64) {
 	return f1, f2, f3
 }
 
-// Calls [HwbToLinearRec2020]
+// Equivalent to [HwbToLinearRec2020]
 //
+// Conversion path (4 steps):
+//
+//	HWB
+//	-> sRGB
+//	-> Linear sRGB
+//	-> CIE XYZ D65
+//	-> Linear Rec. 2100
+//
+//	h: [0, 360)
+//	w, b: [0, 1]
+func HwbToLinearRec2100(h, w, b float64) (float64, float64, float64) {
+	return HwbToLinearRec2020(h, w, b)
+}
+
 // Conversion path (5 steps):
 //
 //	HWB
 //	-> sRGB
 //	-> Linear sRGB
 //	-> CIE XYZ D65
-//	-> Linear Rec. 2020
-//	-> Linear Rec. 2100
-func HwbToLinearRec2100(h, w, b float64) (float64, float64, float64) {
-	return HwbToLinearRec2020(h, w, b)
-}
-
-// Conversion path (6 steps):
-//
-//	HWB
-//	-> sRGB
-//	-> Linear sRGB
-//	-> CIE XYZ D65
-//	-> Linear Rec. 2020
 //	-> Linear Rec. 2100
 //	-> Rec. 2100 PQ
+//
+//	h: [0, 360)
+//	w, b: [0, 1]
 func HwbToRec2100PQ(h, w, b float64) (float64, float64, float64) {
 	r, g, b := HwbToSrgb(h, w, b)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -218,15 +252,17 @@ func HwbToRec2100PQ(h, w, b float64) (float64, float64, float64) {
 	return Rec2100PQEncode(f1), Rec2100PQEncode(f2), Rec2100PQEncode(f3)
 }
 
-// Conversion path (6 steps):
+// Conversion path (5 steps):
 //
 //	HWB
 //	-> sRGB
 //	-> Linear sRGB
 //	-> CIE XYZ D65
-//	-> Linear Rec. 2020
 //	-> Linear Rec. 2100
 //	-> Rec. 2100 HLG
+//
+//	h: [0, 360)
+//	w, b: [0, 1]
 func HwbToRec2100HLG(h, w, b float64) (float64, float64, float64) {
 	r, g, b := HwbToSrgb(h, w, b)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -245,6 +281,9 @@ func HwbToRec2100HLG(h, w, b float64) (float64, float64, float64) {
 //	-> Linear sRGB
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
+//
+//	h: [0, 360)
+//	w, b: [0, 1]
 func HwbToXyzD50(h, w, b float64) (x, y, z float64) {
 	r, g, b := HwbToSrgb(h, w, b)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -262,6 +301,9 @@ func HwbToXyzD50(h, w, b float64) (x, y, z float64) {
 //	-> sRGB
 //	-> Linear sRGB
 //	-> CIE XYZ D65
+//
+//	h: [0, 360)
+//	w, b: [0, 1]
 func HwbToXyzD65(h, w, b float64) (x, y, z float64) {
 	r, g, b := HwbToSrgb(h, w, b)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -273,6 +315,14 @@ func HwbToXyzD65(h, w, b float64) (x, y, z float64) {
 	return
 }
 
+// HwbToXyz is an alias for [HwbToXyzD65].
+//
+//	h: [0, 360)
+//	w, b: [0, 1]
+func HwbToXyz(h, w, b float64) (x, y, z float64) {
+	return HwbToXyzD65(h, w, b)
+}
+
 // Conversion path (4 steps):
 //
 //	HWB
@@ -280,6 +330,9 @@ func HwbToXyzD65(h, w, b float64) (x, y, z float64) {
 //	-> Linear sRGB
 //	-> CIE XYZ D65
 //	-> Absolute XYZ D65
+//
+//	h: [0, 360)
+//	w, b: [0, 1]
 func HwbToXyzAbsD65(h, w, b float64) (x, y, z float64) {
 	r, g, b := HwbToSrgb(h, w, b)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -299,6 +352,9 @@ func HwbToXyzAbsD65(h, w, b float64) (x, y, z float64) {
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
 //	-> CIE xyY
+//
+//	h: [0, 360)
+//	w, b: [0, 1]
 func HwbToXyYD50(h, w, b float64) (x, y, luminance float64) {
 	r, g, b := HwbToSrgb(h, w, b)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -317,6 +373,9 @@ func HwbToXyYD50(h, w, b float64) (x, y, luminance float64) {
 //	-> Linear sRGB
 //	-> CIE XYZ D65
 //	-> CIE xyY
+//
+//	h: [0, 360)
+//	w, b: [0, 1]
 func HwbToXyYD65(h, w, b float64) (x, y, luminance float64) {
 	r, g, b := HwbToSrgb(h, w, b)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -328,6 +387,14 @@ func HwbToXyYD65(h, w, b float64) (x, y, luminance float64) {
 	return XyzToXyY(x, y, z)
 }
 
+// HwbToXyY is an alias for [HwbToXyYD65].
+//
+//	h: [0, 360)
+//	w, b: [0, 1]
+func HwbToXyY(h, w, b float64) (x, y, luminance float64) {
+	return HwbToXyYD65(h, w, b)
+}
+
 // Conversion path (5 steps):
 //
 //	HWB
@@ -336,6 +403,9 @@ func HwbToXyYD65(h, w, b float64) (x, y, luminance float64) {
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
 //	-> CIE Lab D50
+//
+//	h: [0, 360)
+//	w, b: [0, 1]
 func HwbToLabD50(h, w, b float64) (float64, float64, float64) {
 	r, g, b := HwbToSrgb(h, w, b)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -347,6 +417,14 @@ func HwbToLabD50(h, w, b float64) (float64, float64, float64) {
 	return XyzD50ToLabD50(x, y, z)
 }
 
+// HwbToLab is an alias for [HwbToLabD50].
+//
+//	h: [0, 360)
+//	w, b: [0, 1]
+func HwbToLab(h, w, b float64) (float64, float64, float64) {
+	return HwbToLabD50(h, w, b)
+}
+
 // Conversion path (6 steps):
 //
 //	HWB
@@ -356,6 +434,9 @@ func HwbToLabD50(h, w, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D50
 //	-> CIE Lab D50
 //	-> CIE LCh D50
+//
+//	h: [0, 360)
+//	w, b: [0, 1]
 func HwbToLchD50(h, w, b float64) (float64, float64, float64) {
 	r, g, b := HwbToSrgb(h, w, b)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -368,6 +449,14 @@ func HwbToLchD50(h, w, b float64) (float64, float64, float64) {
 	return LxyToLch(l, a, b)
 }
 
+// HwbToLch is an alias for [HwbToLchD50].
+//
+//	h: [0, 360)
+//	w, b: [0, 1]
+func HwbToLch(h, w, b float64) (float64, float64, float64) {
+	return HwbToLchD50(h, w, b)
+}
+
 // Conversion path (4 steps):
 //
 //	HWB
@@ -375,6 +464,9 @@ func HwbToLchD50(h, w, b float64) (float64, float64, float64) {
 //	-> Linear sRGB
 //	-> CIE XYZ D65
 //	-> CIE Lab D65
+//
+//	h: [0, 360)
+//	w, b: [0, 1]
 func HwbToLabD65(h, w, b float64) (float64, float64, float64) {
 	r, g, b := HwbToSrgb(h, w, b)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -394,6 +486,9 @@ func HwbToLabD65(h, w, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> CIE Lab D65
 //	-> CIE LCh D65
+//
+//	h: [0, 360)
+//	w, b: [0, 1]
 func HwbToLchD65(h, w, b float64) (float64, float64, float64) {
 	r, g, b := HwbToSrgb(h, w, b)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -414,6 +509,9 @@ func HwbToLchD65(h, w, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
 //	-> CIE Luv D50
+//
+//	h: [0, 360)
+//	w, b: [0, 1]
 func HwbToLuvD50(h, w, b float64) (l, u, v float64) {
 	r, g, b := HwbToSrgb(h, w, b)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -425,6 +523,14 @@ func HwbToLuvD50(h, w, b float64) (l, u, v float64) {
 	return XyzD50ToLuvD50(x, y, z)
 }
 
+// HwbToLuv is an alias for [HwbToLuvD50].
+//
+//	h: [0, 360)
+//	w, b: [0, 1]
+func HwbToLuv(h, w, b float64) (l, u, v float64) {
+	return HwbToLuvD50(h, w, b)
+}
+
 // Conversion path (6 steps):
 //
 //	HWB
@@ -434,6 +540,9 @@ func HwbToLuvD50(h, w, b float64) (l, u, v float64) {
 //	-> CIE XYZ D50
 //	-> CIE Luv D50
 //	-> CIE LChuv D50
+//
+//	h: [0, 360)
+//	w, b: [0, 1]
 func HwbToLchuvD50(h, w, b float64) (float64, float64, float64) {
 	r, g, b := HwbToSrgb(h, w, b)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -446,6 +555,14 @@ func HwbToLchuvD50(h, w, b float64) (float64, float64, float64) {
 	return LxyToLch(l, u, v)
 }
 
+// HwbToLchuv is an alias for [HwbToLchuvD50].
+//
+//	h: [0, 360)
+//	w, b: [0, 1]
+func HwbToLchuv(h, w, b float64) (float64, float64, float64) {
+	return HwbToLchuvD50(h, w, b)
+}
+
 // Conversion path (4 steps):
 //
 //	HWB
@@ -453,6 +570,9 @@ func HwbToLchuvD50(h, w, b float64) (float64, float64, float64) {
 //	-> Linear sRGB
 //	-> CIE XYZ D65
 //	-> CIE Luv D65
+//
+//	h: [0, 360)
+//	w, b: [0, 1]
 func HwbToLuvD65(h, w, b float64) (l, u, v float64) {
 	r, g, b := HwbToSrgb(h, w, b)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -472,6 +592,9 @@ func HwbToLuvD65(h, w, b float64) (l, u, v float64) {
 //	-> CIE XYZ D65
 //	-> CIE Luv D65
 //	-> CIE LChuv D65
+//
+//	h: [0, 360)
+//	w, b: [0, 1]
 func HwbToLchuvD65(h, w, b float64) (float64, float64, float64) {
 	r, g, b := HwbToSrgb(h, w, b)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -491,6 +614,9 @@ func HwbToLchuvD65(h, w, b float64) (float64, float64, float64) {
 //	-> Linear sRGB
 //	-> CIE XYZ D65
 //	-> Oklab
+//
+//	h: [0, 360)
+//	w, b: [0, 1]
 func HwbToOklab(h, w, b float64) (float64, float64, float64) {
 	r, g, b := HwbToSrgb(h, w, b)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -518,6 +644,9 @@ func HwbToOklab(h, w, b float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> Oklab
 //	-> Oklch
+//
+//	h: [0, 360)
+//	w, b: [0, 1]
 func HwbToOklch(h, w, b float64) (float64, float64, float64) {
 	r, g, b := HwbToSrgb(h, w, b)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)

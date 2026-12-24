@@ -6,6 +6,8 @@ func Srgb8Decode(x uint8) float64 {
 }
 
 // Srgb8Encode converts a linear sRGB value to an 8-bit sRGB value.
+//
+//	x: [0, 1]
 func Srgb8Encode(x float64) uint8 {
 	const (
 		size     = 1 << 8
@@ -36,10 +38,13 @@ func Srgb8Encode(x float64) uint8 {
 
 // Srgb16Decode converts a 16-bit sRGB value to linear sRGB.
 func Srgb16Decode(x uint16) float64 {
+	srgb16Once.Do(initSrgb16)
 	return srgb16DecLUT[x]
 }
 
 // Srgb16Encode converts a linear sRGB value to a 16-bit sRGB value.
+//
+//	x: [0, 1]
 func Srgb16Encode(x float64) uint16 {
 	const (
 		size     = 1 << 16
@@ -59,6 +64,7 @@ func Srgb16Encode(x float64) uint16 {
 		return maxValue
 	}
 
+	srgb16Once.Do(initSrgb16)
 	n := srgb16EncCLUT[uint16(x*size)]
 
 	for n < maxValue && x >= srgb16EncTLUT[n+1] {
@@ -74,6 +80,8 @@ func Srgb8ToLinearSrgb(r, g, b uint8) (float64, float64, float64) {
 }
 
 // LinearSrgbToSrgb8 converts linear sRGB components to 8-bit sRGB.
+//
+//	r, g, b: [0, 1]
 func LinearSrgbToSrgb8(r, g, b float64) (uint8, uint8, uint8) {
 	return Srgb8Encode(r), Srgb8Encode(g), Srgb8Encode(b)
 }
@@ -84,6 +92,8 @@ func Srgb16ToLinearSrgb(r, g, b uint16) (float64, float64, float64) {
 }
 
 // LinearSrgbToSrgb16 converts linear sRGB components to 16-bit sRGB.
+//
+//	r, g, b: [0, 1]
 func LinearSrgbToSrgb16(r, g, b float64) (uint16, uint16, uint16) {
 	return Srgb16Encode(r), Srgb16Encode(g), Srgb16Encode(b)
 }

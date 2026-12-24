@@ -3,6 +3,8 @@ package convert
 import "math"
 
 // ProPhotoDecode converts a ProPhoto RGB component to linear ProPhoto RGB component.
+//
+//	x: [0, 1] (typical)
 func ProPhotoDecode(x float64) float64 {
 	abs := math.Abs(x)
 
@@ -19,6 +21,8 @@ func ProPhotoDecode(x float64) float64 {
 }
 
 // ProPhotoEncode converts a linear ProPhoto RGB component to ProPhoto RGB component.
+//
+//	x: [0, 1] (typical)
 func ProPhotoEncode(x float64) float64 {
 	abs := math.Abs(x)
 

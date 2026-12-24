@@ -11,6 +11,7 @@ import (
 
 func genConvertPkgSpaceConversions(ctx *Context, w *writer.GoWriter, space *model.Space) int {
 	count := 0
+	params := space.ChannelIdent()
 	for i, to := range ctx.BuiltSpaces {
 		if to == nil {
 			log.Printf("space at index %d is nil\n", i)
@@ -25,18 +26,110 @@ func genConvertPkgSpaceConversions(ctx *Context, w *writer.GoWriter, space *mode
 			continue
 		}
 
-		if _, ok := ctx.impls[Pair{space.Name, to.Name}]; ok {
-			continue
+		// canonical -> canonical
+		if genConvertPkgSpacePair(ctx, w, space, to) {
+			count++
 		}
 
-		genConvertPkgSpacePair(ctx, w, space, to)
+		results := to.ChannelIdent()
+		for _, dstAlias := range to.Aliases {
+			alias, target, implTarget := convertPkgAliasTargets("", dstAlias, space, to)
+			// canonical -> alias
+			count += genConvertPkgAliasFunc(
+				ctx, w,
+				space,
+				alias, target, implTarget,
+				params, results,
+			)
+		}
 
-		w.Separate()
+	}
 
-		count++
+	for _, srcAlias := range space.Aliases {
+		for _, to := range ctx.BuiltSpaces {
+			if space == to {
+				continue
+			}
+			results := to.ChannelIdent()
+			alias, target, implTarget := convertPkgAliasTargets(srcAlias, "", space, to)
+			// alias -> canonical
+			count += genConvertPkgAliasFunc(
+				ctx, w,
+				space,
+				alias, target, implTarget,
+				params, results,
+			)
+
+			for _, dstAlias := range to.Aliases {
+				alias, target, implTarget := convertPkgAliasTargets(srcAlias, dstAlias, space, to)
+				// alias -> alias
+				count += genConvertPkgAliasFunc(
+					ctx, w,
+					space,
+					alias, target, implTarget,
+					params, results,
+				)
+			}
+		}
 	}
 
 	return count
+}
+
+func convertPkgAliasTargets(srcAlias, dstAlias string, src, dst *model.Space) (alias, target, implTarget Pair) {
+	if srcAlias == "" {
+		srcAlias = src.Name
+	}
+	if dstAlias == "" {
+		dstAlias = dst.Name
+	}
+
+	alias = Pair{srcAlias, dstAlias}
+	target = Pair{src.Name, dst.Name}
+	implTarget = target
+
+	if src.Equivalent != "" {
+		implTarget.From = src.Equivalent
+	}
+	if dst.Equivalent != "" {
+		implTarget.To = dst.Equivalent
+	}
+
+	return
+}
+
+func genConvertPkgAliasFunc(ctx *Context, w *writer.GoWriter, space *model.Space, alias, target, implTarget Pair, params, result []string) int {
+	if _, ok := ctx.impls[alias]; ok {
+		return 0
+	}
+
+	ctx.impls[alias] = struct{}{}
+
+	aliasFn := alias.FuncName()
+	targetFn := target.FuncName()
+
+	w.Separate()
+	w.CommentFunc(func(w *writer.GoWriter) {
+		w.Writef("%s is an alias for [%s].\n", aliasFn, targetFn)
+		writeChannelComments(w, space)
+	})
+	w.Func(aliasFn)
+	w.FuncParams(joinIdentsWithType(FloatType, params...))
+	if ContainsAny(params, result) {
+		w.FuncResults(joinRepeatN(FloatType, len(result)))
+	} else {
+		w.FuncResults(joinIdentsWithType(FloatType, result...))
+	}
+	w.FuncBody()
+	w.ReturnInline()
+	if !implTarget.IsNone() {
+		w.WriteCallln(implTarget.FuncName(), params...)
+	} else {
+		w.WriteCallln(targetFn, params...)
+	}
+	w.End()
+
+	return 1
 }
 
 func buildConversion(ctx *Context, from, to *model.Space) (Path, []GenOp) {
@@ -110,6 +203,11 @@ func buildConversion(ctx *Context, from, to *model.Space) (Path, []GenOp) {
 }
 
 func genConvertPkgSpacePair(ctx *Context, w *writer.GoWriter, from, to *model.Space) bool {
+	pair := Pair{from.Name, to.Name}
+	if _, ok := ctx.impls[pair]; ok {
+		return false
+	}
+
 	path, ops := buildConversion(ctx, from, to)
 
 	if len(path) == 0 {
@@ -117,7 +215,7 @@ func genConvertPkgSpacePair(ctx *Context, w *writer.GoWriter, from, to *model.Sp
 		return false
 	}
 
-	ctx.impls[Pair{from.Name, to.Name}] = struct{}{}
+	ctx.impls[pair] = struct{}{}
 
 	if !ctx.Opts.EmbedMatrix {
 		ops = replaceMatrixWithCall(ops)
@@ -142,39 +240,45 @@ func genConvertPkgSpacePair(ctx *Context, w *writer.GoWriter, from, to *model.Sp
 
 	funcName := FuncName(from.Name, to.Name)
 
+	commentPath := make([]*Node, 0, len(path))
+	for _, next := range path {
+		if n := len(commentPath); n > 0 && next.To.Equivalent == commentPath[n-1].To.Name {
+			commentPath = commentPath[:n-1]
+		}
+		commentPath = append(commentPath, next)
+	}
+
 	w.Separate()
+	w.CommentFunc(func(w *writer.GoWriter) {
+		eqFrom, eqTo := ctx.ResolveSpacePairName(from.Equivalent, to.Equivalent)
+		if eqFrom != nil || eqTo != nil {
+			f := from
+			t := to
 
-	eqFrom, eqTo := ctx.ResolveSpacePairName(from.Equivalent, to.Equivalent)
-	if eqFrom != nil || eqTo != nil {
-		f := from
-		t := to
+			if eqFrom != nil {
+				f = eqFrom
+			}
+			if eqTo != nil {
+				t = eqTo
+			}
 
-		if eqFrom != nil {
-			f = eqFrom
+			if f != t && (len(ops) > 0 && ops[0].Type != OpTransfer) {
+				w.Writef("Equivalent to [%s]\n", FuncName(f.Name, t.Name))
+				w.Writeln()
+			}
 		}
-		if eqTo != nil {
-			t = eqTo
+		w.Writef("Conversion path (%d steps):\n", len(commentPath))
+		w.Separate()
+		w.Writeln("\t", from.DisplayName)
+		for _, node := range commentPath {
+			w.Writeln("\t-> ", node.To.DisplayName)
 		}
-
-		if f != t && (len(ops) > 0 && ops[0].Type != OpTransfer) {
-			w.Comment("Calls [", Pair{f.Name, t.Name}.FuncName(), ']')
-			w.Comment()
-		}
-	}
-
-	w.Comment("Conversion path (", len(path), " steps):")
-	w.Comment()
-	w.Comment("\t", from.DisplayName)
-	for _, node := range path {
-		w.Comment("\t-> ", node.To.DisplayName)
-	}
-
+		writeChannelComments(w, from)
+	})
 	w.Func(funcName)
 	w.FuncParams(joinIdentsWithType(FloatType, paramsVars...))
 	w.FuncResults(retString)
 	w.FuncBody()
-
-	imported := false
 
 	sub := w.SubWriter()
 	inputVars := paramsVars
@@ -256,10 +360,7 @@ func genConvertPkgSpacePair(ctx *Context, w *writer.GoWriter, from, to *model.Sp
 			}
 			separate = true
 
-			if !imported {
-				w.Import("math")
-				imported = true
-			}
+			w.Import("math")
 
 			for _, v := range inputVars {
 				sub.LineWriteln(v, " = math.Cbrt(", v, ")")

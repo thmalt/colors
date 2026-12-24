@@ -11,6 +11,9 @@ import (
 //	HSV
 //	-> sRGB
 //	-> Linear sRGB
+//
+//	h: [0, 360)
+//	s, v: [0, 1]
 func HsvToLinearSrgb(h, s, v float64) (r, g, b float64) {
 	r, g, b = HsvToSrgb(h, s, v)
 	return SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -24,6 +27,9 @@ func HsvToLinearSrgb(h, s, v float64) (r, g, b float64) {
 //	-> CIE XYZ D65
 //	-> Linear Display P3
 //	-> Display P3
+//
+//	h: [0, 360)
+//	s, v: [0, 1]
 func HsvToDisplayP3(h, s, v float64) (r, g, b float64) {
 	r, g, b = HsvToSrgb(h, s, v)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -42,6 +48,9 @@ func HsvToDisplayP3(h, s, v float64) (r, g, b float64) {
 //	-> Linear sRGB
 //	-> CIE XYZ D65
 //	-> Linear Display P3
+//
+//	h: [0, 360)
+//	s, v: [0, 1]
 func HsvToLinearDisplayP3(h, s, v float64) (r, g, b float64) {
 	r, g, b = HsvToSrgb(h, s, v)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -61,6 +70,9 @@ func HsvToLinearDisplayP3(h, s, v float64) (r, g, b float64) {
 //	-> CIE XYZ D65
 //	-> Linear Adobe RGB (1998)
 //	-> Adobe RGB (1998)
+//
+//	h: [0, 360)
+//	s, v: [0, 1]
 func HsvToA98(h, s, v float64) (r, g, b float64) {
 	r, g, b = HsvToSrgb(h, s, v)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -79,6 +91,9 @@ func HsvToA98(h, s, v float64) (r, g, b float64) {
 //	-> Linear sRGB
 //	-> CIE XYZ D65
 //	-> Linear Adobe RGB (1998)
+//
+//	h: [0, 360)
+//	s, v: [0, 1]
 func HsvToLinearA98(h, s, v float64) (r, g, b float64) {
 	r, g, b = HsvToSrgb(h, s, v)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -98,6 +113,9 @@ func HsvToLinearA98(h, s, v float64) (r, g, b float64) {
 //	-> CIE XYZ D50
 //	-> Linear ProPhoto
 //	-> ProPhoto
+//
+//	h: [0, 360)
+//	s, v: [0, 1]
 func HsvToProPhoto(h, s, v float64) (r, g, b float64) {
 	r, g, b = HsvToSrgb(h, s, v)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -117,6 +135,9 @@ func HsvToProPhoto(h, s, v float64) (r, g, b float64) {
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
 //	-> Linear ProPhoto
+//
+//	h: [0, 360)
+//	s, v: [0, 1]
 func HsvToLinearProPhoto(h, s, v float64) (r, g, b float64) {
 	r, g, b = HsvToSrgb(h, s, v)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -136,6 +157,9 @@ func HsvToLinearProPhoto(h, s, v float64) (r, g, b float64) {
 //	-> CIE XYZ D65
 //	-> Linear Rec. 2020
 //	-> Rec. 2020
+//
+//	h: [0, 360)
+//	s, v: [0, 1]
 func HsvToRec2020(h, s, v float64) (r, g, b float64) {
 	r, g, b = HsvToSrgb(h, s, v)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -155,6 +179,9 @@ func HsvToRec2020(h, s, v float64) (r, g, b float64) {
 //	-> CIE XYZ D65
 //	-> Linear Rec. 2020
 //	-> Rec. 2020 Scene Referred
+//
+//	h: [0, 360)
+//	s, v: [0, 1]
 func HsvToRec2020OETF(h, s, v float64) (r, g, b float64) {
 	r, g, b = HsvToSrgb(h, s, v)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -173,6 +200,9 @@ func HsvToRec2020OETF(h, s, v float64) (r, g, b float64) {
 //	-> Linear sRGB
 //	-> CIE XYZ D65
 //	-> Linear Rec. 2020
+//
+//	h: [0, 360)
+//	s, v: [0, 1]
 func HsvToLinearRec2020(h, s, v float64) (r, g, b float64) {
 	r, g, b = HsvToSrgb(h, s, v)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -184,29 +214,33 @@ func HsvToLinearRec2020(h, s, v float64) (r, g, b float64) {
 	return f1, f2, f3
 }
 
-// Calls [HsvToLinearRec2020]
+// Equivalent to [HsvToLinearRec2020]
 //
+// Conversion path (4 steps):
+//
+//	HSV
+//	-> sRGB
+//	-> Linear sRGB
+//	-> CIE XYZ D65
+//	-> Linear Rec. 2100
+//
+//	h: [0, 360)
+//	s, v: [0, 1]
+func HsvToLinearRec2100(h, s, v float64) (r, g, b float64) {
+	return HsvToLinearRec2020(h, s, v)
+}
+
 // Conversion path (5 steps):
 //
 //	HSV
 //	-> sRGB
 //	-> Linear sRGB
 //	-> CIE XYZ D65
-//	-> Linear Rec. 2020
-//	-> Linear Rec. 2100
-func HsvToLinearRec2100(h, s, v float64) (r, g, b float64) {
-	return HsvToLinearRec2020(h, s, v)
-}
-
-// Conversion path (6 steps):
-//
-//	HSV
-//	-> sRGB
-//	-> Linear sRGB
-//	-> CIE XYZ D65
-//	-> Linear Rec. 2020
 //	-> Linear Rec. 2100
 //	-> Rec. 2100 PQ
+//
+//	h: [0, 360)
+//	s, v: [0, 1]
 func HsvToRec2100PQ(h, s, v float64) (r, g, b float64) {
 	r, g, b = HsvToSrgb(h, s, v)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -218,15 +252,17 @@ func HsvToRec2100PQ(h, s, v float64) (r, g, b float64) {
 	return Rec2100PQEncode(f1), Rec2100PQEncode(f2), Rec2100PQEncode(f3)
 }
 
-// Conversion path (6 steps):
+// Conversion path (5 steps):
 //
 //	HSV
 //	-> sRGB
 //	-> Linear sRGB
 //	-> CIE XYZ D65
-//	-> Linear Rec. 2020
 //	-> Linear Rec. 2100
 //	-> Rec. 2100 HLG
+//
+//	h: [0, 360)
+//	s, v: [0, 1]
 func HsvToRec2100HLG(h, s, v float64) (r, g, b float64) {
 	r, g, b = HsvToSrgb(h, s, v)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -245,6 +281,9 @@ func HsvToRec2100HLG(h, s, v float64) (r, g, b float64) {
 //	-> Linear sRGB
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
+//
+//	h: [0, 360)
+//	s, v: [0, 1]
 func HsvToXyzD50(h, s, v float64) (x, y, z float64) {
 	r, g, b := HsvToSrgb(h, s, v)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -262,6 +301,9 @@ func HsvToXyzD50(h, s, v float64) (x, y, z float64) {
 //	-> sRGB
 //	-> Linear sRGB
 //	-> CIE XYZ D65
+//
+//	h: [0, 360)
+//	s, v: [0, 1]
 func HsvToXyzD65(h, s, v float64) (x, y, z float64) {
 	r, g, b := HsvToSrgb(h, s, v)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -273,6 +315,14 @@ func HsvToXyzD65(h, s, v float64) (x, y, z float64) {
 	return
 }
 
+// HsvToXyz is an alias for [HsvToXyzD65].
+//
+//	h: [0, 360)
+//	s, v: [0, 1]
+func HsvToXyz(h, s, v float64) (x, y, z float64) {
+	return HsvToXyzD65(h, s, v)
+}
+
 // Conversion path (4 steps):
 //
 //	HSV
@@ -280,6 +330,9 @@ func HsvToXyzD65(h, s, v float64) (x, y, z float64) {
 //	-> Linear sRGB
 //	-> CIE XYZ D65
 //	-> Absolute XYZ D65
+//
+//	h: [0, 360)
+//	s, v: [0, 1]
 func HsvToXyzAbsD65(h, s, v float64) (x, y, z float64) {
 	r, g, b := HsvToSrgb(h, s, v)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -299,6 +352,9 @@ func HsvToXyzAbsD65(h, s, v float64) (x, y, z float64) {
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
 //	-> CIE xyY
+//
+//	h: [0, 360)
+//	s, v: [0, 1]
 func HsvToXyYD50(h, s, v float64) (x, y, luminance float64) {
 	r, g, b := HsvToSrgb(h, s, v)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -317,6 +373,9 @@ func HsvToXyYD50(h, s, v float64) (x, y, luminance float64) {
 //	-> Linear sRGB
 //	-> CIE XYZ D65
 //	-> CIE xyY
+//
+//	h: [0, 360)
+//	s, v: [0, 1]
 func HsvToXyYD65(h, s, v float64) (x, y, luminance float64) {
 	r, g, b := HsvToSrgb(h, s, v)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -328,6 +387,14 @@ func HsvToXyYD65(h, s, v float64) (x, y, luminance float64) {
 	return XyzToXyY(x, y, z)
 }
 
+// HsvToXyY is an alias for [HsvToXyYD65].
+//
+//	h: [0, 360)
+//	s, v: [0, 1]
+func HsvToXyY(h, s, v float64) (x, y, luminance float64) {
+	return HsvToXyYD65(h, s, v)
+}
+
 // Conversion path (5 steps):
 //
 //	HSV
@@ -336,6 +403,9 @@ func HsvToXyYD65(h, s, v float64) (x, y, luminance float64) {
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
 //	-> CIE Lab D50
+//
+//	h: [0, 360)
+//	s, v: [0, 1]
 func HsvToLabD50(h, s, v float64) (l, a, b float64) {
 	r, g, b := HsvToSrgb(h, s, v)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -347,6 +417,14 @@ func HsvToLabD50(h, s, v float64) (l, a, b float64) {
 	return XyzD50ToLabD50(x, y, z)
 }
 
+// HsvToLab is an alias for [HsvToLabD50].
+//
+//	h: [0, 360)
+//	s, v: [0, 1]
+func HsvToLab(h, s, v float64) (l, a, b float64) {
+	return HsvToLabD50(h, s, v)
+}
+
 // Conversion path (6 steps):
 //
 //	HSV
@@ -356,6 +434,9 @@ func HsvToLabD50(h, s, v float64) (l, a, b float64) {
 //	-> CIE XYZ D50
 //	-> CIE Lab D50
 //	-> CIE LCh D50
+//
+//	h: [0, 360)
+//	s, v: [0, 1]
 func HsvToLchD50(h, s, v float64) (float64, float64, float64) {
 	r, g, b := HsvToSrgb(h, s, v)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -368,6 +449,14 @@ func HsvToLchD50(h, s, v float64) (float64, float64, float64) {
 	return LxyToLch(l, a, b)
 }
 
+// HsvToLch is an alias for [HsvToLchD50].
+//
+//	h: [0, 360)
+//	s, v: [0, 1]
+func HsvToLch(h, s, v float64) (float64, float64, float64) {
+	return HsvToLchD50(h, s, v)
+}
+
 // Conversion path (4 steps):
 //
 //	HSV
@@ -375,6 +464,9 @@ func HsvToLchD50(h, s, v float64) (float64, float64, float64) {
 //	-> Linear sRGB
 //	-> CIE XYZ D65
 //	-> CIE Lab D65
+//
+//	h: [0, 360)
+//	s, v: [0, 1]
 func HsvToLabD65(h, s, v float64) (l, a, b float64) {
 	r, g, b := HsvToSrgb(h, s, v)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -394,6 +486,9 @@ func HsvToLabD65(h, s, v float64) (l, a, b float64) {
 //	-> CIE XYZ D65
 //	-> CIE Lab D65
 //	-> CIE LCh D65
+//
+//	h: [0, 360)
+//	s, v: [0, 1]
 func HsvToLchD65(h, s, v float64) (float64, float64, float64) {
 	r, g, b := HsvToSrgb(h, s, v)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -414,6 +509,9 @@ func HsvToLchD65(h, s, v float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> CIE XYZ D50
 //	-> CIE Luv D50
+//
+//	h: [0, 360)
+//	s, v: [0, 1]
 func HsvToLuvD50(h, s, v float64) (float64, float64, float64) {
 	r, g, b := HsvToSrgb(h, s, v)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -425,6 +523,14 @@ func HsvToLuvD50(h, s, v float64) (float64, float64, float64) {
 	return XyzD50ToLuvD50(x, y, z)
 }
 
+// HsvToLuv is an alias for [HsvToLuvD50].
+//
+//	h: [0, 360)
+//	s, v: [0, 1]
+func HsvToLuv(h, s, v float64) (float64, float64, float64) {
+	return HsvToLuvD50(h, s, v)
+}
+
 // Conversion path (6 steps):
 //
 //	HSV
@@ -434,6 +540,9 @@ func HsvToLuvD50(h, s, v float64) (float64, float64, float64) {
 //	-> CIE XYZ D50
 //	-> CIE Luv D50
 //	-> CIE LChuv D50
+//
+//	h: [0, 360)
+//	s, v: [0, 1]
 func HsvToLchuvD50(h, s, v float64) (float64, float64, float64) {
 	r, g, b := HsvToSrgb(h, s, v)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -446,6 +555,14 @@ func HsvToLchuvD50(h, s, v float64) (float64, float64, float64) {
 	return LxyToLch(l, u, v)
 }
 
+// HsvToLchuv is an alias for [HsvToLchuvD50].
+//
+//	h: [0, 360)
+//	s, v: [0, 1]
+func HsvToLchuv(h, s, v float64) (float64, float64, float64) {
+	return HsvToLchuvD50(h, s, v)
+}
+
 // Conversion path (4 steps):
 //
 //	HSV
@@ -453,6 +570,9 @@ func HsvToLchuvD50(h, s, v float64) (float64, float64, float64) {
 //	-> Linear sRGB
 //	-> CIE XYZ D65
 //	-> CIE Luv D65
+//
+//	h: [0, 360)
+//	s, v: [0, 1]
 func HsvToLuvD65(h, s, v float64) (float64, float64, float64) {
 	r, g, b := HsvToSrgb(h, s, v)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -472,6 +592,9 @@ func HsvToLuvD65(h, s, v float64) (float64, float64, float64) {
 //	-> CIE XYZ D65
 //	-> CIE Luv D65
 //	-> CIE LChuv D65
+//
+//	h: [0, 360)
+//	s, v: [0, 1]
 func HsvToLchuvD65(h, s, v float64) (float64, float64, float64) {
 	r, g, b := HsvToSrgb(h, s, v)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -491,6 +614,9 @@ func HsvToLchuvD65(h, s, v float64) (float64, float64, float64) {
 //	-> Linear sRGB
 //	-> CIE XYZ D65
 //	-> Oklab
+//
+//	h: [0, 360)
+//	s, v: [0, 1]
 func HsvToOklab(h, s, v float64) (l, a, b float64) {
 	r, g, b := HsvToSrgb(h, s, v)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
@@ -518,6 +644,9 @@ func HsvToOklab(h, s, v float64) (l, a, b float64) {
 //	-> CIE XYZ D65
 //	-> Oklab
 //	-> Oklch
+//
+//	h: [0, 360)
+//	s, v: [0, 1]
 func HsvToOklch(h, s, v float64) (float64, float64, float64) {
 	r, g, b := HsvToSrgb(h, s, v)
 	r, g, b = SrgbDecode(r), SrgbDecode(g), SrgbDecode(b)
