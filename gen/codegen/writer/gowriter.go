@@ -671,16 +671,30 @@ func (w *GoWriter) Switch(a ...any) {
 	w.begin(blockSwitch, '{', "switch ", a, ' ')
 }
 
-func (w *GoWriter) Case(a ...any) {
+func (w *GoWriter) beginCase() {
 	if w.lastBlock != blockSwitch {
 		panic(fmt.Errorf("%s must be: %s", w.lastBlock, blockSwitch))
 	}
 
 	w.Out()
 	w.LineWrite("case ")
-	w.Write(a...)
+}
+
+func (w *GoWriter) endCase() {
 	w.Writeln(':')
 	w.In()
+}
+
+func (w *GoWriter) Case(a ...any) {
+	w.beginCase()
+	w.Write(a...)
+	w.endCase()
+}
+
+func (w *GoWriter) Casef(format string, a ...any) {
+	w.beginCase()
+	w.Writef(format, a...)
+	w.endCase()
 }
 
 func (w *GoWriter) Default() {

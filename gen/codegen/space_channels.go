@@ -177,8 +177,8 @@ func genSpacePkgChannelIdent(ctx *Context, w *writer.GoWriter) {
 	w.End()
 
 	w.Separate()
-	// func LookupChIdentFlags(ident string) ChIdent
-	w.Func("LookupChIdentFlags")
+	// func LookupChIdent(ident string) ChIdent
+	w.Func("LookupChIdent")
 	w.FuncParams("ident string")
 	w.FuncResults(chIdentType)
 	w.FuncBody()

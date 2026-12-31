@@ -44,7 +44,6 @@ func (c Color) Dither(x, y int) Color {
 	c.c1 = clamp01(r + d)
 	c.c2 = clamp01(g + d)
 	c.c3 = clamp01(b + d)
-	c.c4 = 0
 
 	return c
 }

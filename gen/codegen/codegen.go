@@ -18,7 +18,7 @@ func emitGoFile(ctx *Context, w *writer.GoWriter, filename string, emit func(w *
 	rel := filepath.Join(w.Pkg().Path, normalizeGenFilename(filename))
 	written := w.SaveGoFile(filepath.Join(ctx.Directory, rel), ctx.Opts.ForceWrite)
 	if written {
-		log.Printf("· Generate file %q", filepath.ToSlash(rel))
+		log.Printf("· Generate file .%s", filepath.ToSlash(rel))
 	}
 }
 

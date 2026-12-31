@@ -8,8 +8,7 @@ import (
 )
 
 const (
-	// for RawMixer, Color.Channel[N]
-	MinGeneratedChannelCount = 4
+	colorChannelCount = 3
 
 	FloatType = "float64"
 

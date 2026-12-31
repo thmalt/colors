@@ -4,6 +4,18 @@ import (
 	"colors.thma.dev/space"
 )
 
+// Color represents a color in a [space.Space].
+type Color struct {
+	space space.Space
+
+	// channels
+	c1 float64
+	c2 float64
+	c3 float64
+
+	alpha float64
+}
+
 // New creates a [Color] from a color space and its channel values.
 // The number of values must match the color space's channel count,
 // optionally followed by an alpha value. Alpha defaults to 1.
@@ -41,16 +53,6 @@ func TryNew(space space.Space, channels ...float64) (Color, bool) {
 			c3:    channels[2],
 			alpha: alpha,
 		}, true
-	case 4:
-		_ = channels[3] // Help the compiler eliminate redundant bounds checks.
-		return Color{
-			space: space,
-			c1:    channels[0],
-			c2:    channels[1],
-			c3:    channels[2],
-			c4:    channels[3],
-			alpha: alpha,
-		}, true
 	default:
 		return Color{}, false
 	}
@@ -74,41 +76,6 @@ func (c Color) CoordinateSystem() space.CoordinateSystem {
 // ChannelCount returns the number of color channels.
 func (c Color) ChannelCount() int {
 	return c.space.ChannelCount()
-}
-
-// Alpha returns the alpha value.
-func (c Color) Alpha() float64 {
-	return c.alpha
-}
-
-// Alpha8 returns the alpha value as an 8-bit value in the range [0, 255].
-func (c Color) Alpha8() uint8 {
-	return uint8(clamp01(c.alpha)*maxUint8 + 0.5)
-}
-
-// WithAlpha returns a copy of [Color] with the specified alpha value.
-// Alpha values in the range [0, 1].
-func (c Color) WithAlpha(alpha float64) Color {
-	c.alpha = clamp01(alpha)
-	return c
-}
-
-// WithAlpha8 returns a copy of [Color] with the specified 8-bit alpha value
-// in the range [0, 255].
-func (c Color) WithAlpha8(alpha uint8) Color {
-	c.alpha = float64(alpha) * invMaxUint8
-	return c
-}
-
-// IsOpaque reports whether the color has an alpha value of at least 1.
-func (c Color) IsOpaque() bool {
-	return c.alpha >= 1
-}
-
-// Opaque returns a copy of [Color] with its alpha set to 1.
-func (c Color) Opaque() Color {
-	c.alpha = 1
-	return c
 }
 
 // Rgb returns an sRGB [Color] from RGB components.

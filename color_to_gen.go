@@ -40,162 +40,130 @@ func (c *Color) toPtr(dst space.Space) bool {
 	switch dst {
 	case space.Srgb:
 		c.c1, c.c2, c.c3 = c.srgbPtr()
-		c.c4 = 0
 		c.space = space.Srgb
 		return true
 	case space.LinearSrgb:
 		c.c1, c.c2, c.c3 = c.linearSrgbPtr()
-		c.c4 = 0
 		c.space = space.LinearSrgb
 		return true
 	case space.DisplayP3:
 		c.c1, c.c2, c.c3 = c.displayP3Ptr()
-		c.c4 = 0
 		c.space = space.DisplayP3
 		return true
 	case space.LinearDisplayP3:
 		c.c1, c.c2, c.c3 = c.linearDisplayP3Ptr()
-		c.c4 = 0
 		c.space = space.LinearDisplayP3
 		return true
 	case space.A98:
 		c.c1, c.c2, c.c3 = c.a98Ptr()
-		c.c4 = 0
 		c.space = space.A98
 		return true
 	case space.LinearA98:
 		c.c1, c.c2, c.c3 = c.linearA98Ptr()
-		c.c4 = 0
 		c.space = space.LinearA98
 		return true
 	case space.ProPhoto:
 		c.c1, c.c2, c.c3 = c.proPhotoPtr()
-		c.c4 = 0
 		c.space = space.ProPhoto
 		return true
 	case space.LinearProPhoto:
 		c.c1, c.c2, c.c3 = c.linearProPhotoPtr()
-		c.c4 = 0
 		c.space = space.LinearProPhoto
 		return true
 	case space.Rec2020:
 		c.c1, c.c2, c.c3 = c.rec2020Ptr()
-		c.c4 = 0
 		c.space = space.Rec2020
 		return true
 	case space.Rec2020OETF:
 		c.c1, c.c2, c.c3 = c.rec2020OETFPtr()
-		c.c4 = 0
 		c.space = space.Rec2020OETF
 		return true
 	case space.LinearRec2020:
 		c.c1, c.c2, c.c3 = c.linearRec2020Ptr()
-		c.c4 = 0
 		c.space = space.LinearRec2020
 		return true
 	case space.LinearRec2100:
 		c.c1, c.c2, c.c3 = c.linearRec2100Ptr()
-		c.c4 = 0
 		c.space = space.LinearRec2100
 		return true
 	case space.Rec2100PQ:
 		c.c1, c.c2, c.c3 = c.rec2100PQPtr()
-		c.c4 = 0
 		c.space = space.Rec2100PQ
 		return true
 	case space.Rec2100HLG:
 		c.c1, c.c2, c.c3 = c.rec2100HLGPtr()
-		c.c4 = 0
 		c.space = space.Rec2100HLG
 		return true
 	case space.XyzD50:
 		c.c1, c.c2, c.c3 = c.xyzD50Ptr()
-		c.c4 = 0
 		c.space = space.XyzD50
 		return true
 	case space.XyzD65:
 		c.c1, c.c2, c.c3 = c.xyzD65Ptr()
-		c.c4 = 0
 		c.space = space.XyzD65
 		return true
 	case space.XyzAbsD65:
 		c.c1, c.c2, c.c3 = c.xyzAbsD65Ptr()
-		c.c4 = 0
 		c.space = space.XyzAbsD65
 		return true
 	case space.XyYD50:
 		c.c1, c.c2, c.c3 = c.xyYD50Ptr()
-		c.c4 = 0
 		c.space = space.XyYD50
 		return true
 	case space.XyYD65:
 		c.c1, c.c2, c.c3 = c.xyYD65Ptr()
-		c.c4 = 0
 		c.space = space.XyYD65
 		return true
 	case space.LabD50:
 		c.c1, c.c2, c.c3 = c.labD50Ptr()
-		c.c4 = 0
 		c.space = space.LabD50
 		return true
 	case space.LchD50:
 		c.c1, c.c2, c.c3 = c.lchD50Ptr()
-		c.c4 = 0
 		c.space = space.LchD50
 		return true
 	case space.LabD65:
 		c.c1, c.c2, c.c3 = c.labD65Ptr()
-		c.c4 = 0
 		c.space = space.LabD65
 		return true
 	case space.LchD65:
 		c.c1, c.c2, c.c3 = c.lchD65Ptr()
-		c.c4 = 0
 		c.space = space.LchD65
 		return true
 	case space.LuvD50:
 		c.c1, c.c2, c.c3 = c.luvD50Ptr()
-		c.c4 = 0
 		c.space = space.LuvD50
 		return true
 	case space.LchuvD50:
 		c.c1, c.c2, c.c3 = c.lchuvD50Ptr()
-		c.c4 = 0
 		c.space = space.LchuvD50
 		return true
 	case space.LuvD65:
 		c.c1, c.c2, c.c3 = c.luvD65Ptr()
-		c.c4 = 0
 		c.space = space.LuvD65
 		return true
 	case space.LchuvD65:
 		c.c1, c.c2, c.c3 = c.lchuvD65Ptr()
-		c.c4 = 0
 		c.space = space.LchuvD65
 		return true
 	case space.Oklab:
 		c.c1, c.c2, c.c3 = c.oklabPtr()
-		c.c4 = 0
 		c.space = space.Oklab
 		return true
 	case space.Oklch:
 		c.c1, c.c2, c.c3 = c.oklchPtr()
-		c.c4 = 0
 		c.space = space.Oklch
 		return true
 	case space.Hsl:
 		c.c1, c.c2, c.c3 = c.hslPtr()
-		c.c4 = 0
 		c.space = space.Hsl
 		return true
 	case space.Hsv:
 		c.c1, c.c2, c.c3 = c.hsvPtr()
-		c.c4 = 0
 		c.space = space.Hsv
 		return true
 	case space.Hwb:
 		c.c1, c.c2, c.c3 = c.hwbPtr()
-		c.c4 = 0
 		c.space = space.Hwb
 		return true
 	default:

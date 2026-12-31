@@ -509,7 +509,7 @@ func (p *parser) parseMathPrefix(ctx *colorCompCtx, depth int) (numValue, bool) 
 	switch p.t.Kind() {
 	case token.Ident:
 		if ctx != nil && ctx.chSet != 0 {
-			if chid := space.LookupChIdentFlags(p.t.Text()); ctx.chSet.Has(chid) {
+			if chid := space.LookupChIdent(p.t.Text()); ctx.chSet.Has(chid) {
 				p.mathNext()
 				return numValue{value: ctx.channel(chid), kind: kindNumber}, true
 			}

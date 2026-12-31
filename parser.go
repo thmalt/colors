@@ -745,7 +745,7 @@ func (p *parser) parseColorComponent(ctx *colorCompCtx, allowNone bool, allowKin
 			p.setErrMsg("keyword is not allowed")
 		} else if ctx.chSet == 0 {
 			p.setErrMsg("channel keyword requires an origin color")
-		} else if chid := space.LookupChIdentFlags(text); ctx.chSet.Has(chid) {
+		} else if chid := space.LookupChIdent(text); ctx.chSet.Has(chid) {
 			p.next()
 			return numValue{value: ctx.channel(chid), kind: kindNumber}, true
 		} else if chid != 0 {

@@ -4,6 +4,8 @@ package space
 
 import (
 	"strconv"
+
+	"colors.thma.dev/internal/ascii"
 )
 
 type Space uint8
@@ -293,5 +295,328 @@ func (s Space) String() string {
 		return "Hwb"
 	default:
 		return "Space(" + strconv.FormatUint(uint64(s), 10) + ")"
+	}
+}
+
+func (s Space) Name() string {
+	switch s {
+	case Invalid:
+		return "Invalid"
+	case Srgb:
+		return "srgb"
+	case LinearSrgb:
+		return "srgb-linear"
+	case DisplayP3:
+		return "display-p3"
+	case LinearDisplayP3:
+		return "display-p3-linear"
+	case A98:
+		return "a98-rgb"
+	case LinearA98:
+		return "a98-rgb-linear"
+	case ProPhoto:
+		return "prophoto-rgb"
+	case LinearProPhoto:
+		return "prophoto-rgb-linear"
+	case Rec2020:
+		return "rec2020"
+	case Rec2020OETF:
+		return "rec2020-oetf"
+	case LinearRec2020:
+		return "rec2020-linear"
+	case LinearRec2100:
+		return "rec2100-linear"
+	case Rec2100PQ:
+		return "rec2100-pq"
+	case Rec2100HLG:
+		return "rec2100-hlg"
+	case XyzD50:
+		return "xyz-d50"
+	case XyzD65:
+		return "xyz-d65"
+	case XyzAbsD65:
+		return "xyz-abs-d65"
+	case XyYD50:
+		return "xyy-d50"
+	case XyYD65:
+		return "xyy-d65"
+	case LabD50:
+		return "lab"
+	case LchD50:
+		return "lch"
+	case LabD65:
+		return "lab-d65"
+	case LchD65:
+		return "lch-d65"
+	case LuvD50:
+		return "luv"
+	case LchuvD50:
+		return "lchuv"
+	case LuvD65:
+		return "luv-d65"
+	case LchuvD65:
+		return "lchuv-d65"
+	case Oklab:
+		return "oklab"
+	case Oklch:
+		return "oklch"
+	case Hsl:
+		return "hsl"
+	case Hsv:
+		return "hsv"
+	case Hwb:
+		return "hwb"
+	default:
+		return ""
+	}
+}
+
+func (s Space) CssName() string {
+	switch s {
+	case Invalid:
+		return ""
+	case Srgb:
+		return "srgb"
+	case LinearSrgb:
+		return "srgb-linear"
+	case DisplayP3:
+		return "display-p3"
+	case LinearDisplayP3:
+		return "display-p3-linear"
+	case A98:
+		return "a98-rgb"
+	case LinearA98:
+		return "a98-rgb-linear"
+	case ProPhoto:
+		return "prophoto-rgb"
+	case LinearProPhoto:
+		return "prophoto-rgb-linear"
+	case Rec2020:
+		return "rec2020"
+	case Rec2020OETF:
+		return "rec2020-oetf"
+	case LinearRec2020:
+		return "rec2020-linear"
+	case LinearRec2100:
+		return "rec2100-linear"
+	case Rec2100PQ:
+		return "rec2100-pq"
+	case Rec2100HLG:
+		return "rec2100-hlg"
+	case XyzD50:
+		return "xyz-d50"
+	case XyzD65:
+		return "xyz-d65"
+	case XyzAbsD65:
+		return "xyz-abs-d65"
+	case XyYD50:
+		return "xyy-d50"
+	case XyYD65:
+		return "xyy-d65"
+	case LabD50:
+		return "lab"
+	case LchD50:
+		return "lch"
+	case LabD65:
+		return "lab-d65"
+	case LchD65:
+		return "lch-d65"
+	case LuvD50:
+		return "luv"
+	case LchuvD50:
+		return "lchuv"
+	case LuvD65:
+		return "luv-d65"
+	case LchuvD65:
+		return "lchuv-d65"
+	case Oklab:
+		return "oklab"
+	case Oklch:
+		return "oklch"
+	case Hsl:
+		return "hsl"
+	case Hsv:
+		return "hsv"
+	case Hwb:
+		return "hwb"
+	default:
+		return ""
+	}
+}
+
+func LookupName(name string) Space {
+	switch name {
+	case "Srgb":
+		return Srgb
+	case "LinearSrgb":
+		return LinearSrgb
+	case "DisplayP3":
+		return DisplayP3
+	case "LinearDisplayP3":
+		return LinearDisplayP3
+	case "A98":
+		return A98
+	case "LinearA98":
+		return LinearA98
+	case "ProPhoto":
+		return ProPhoto
+	case "LinearProPhoto":
+		return LinearProPhoto
+	case "Rec2020":
+		return Rec2020
+	case "Rec2020OETF":
+		return Rec2020OETF
+	case "LinearRec2020":
+		return LinearRec2020
+	case "LinearRec2100":
+		return LinearRec2100
+	case "Rec2100PQ":
+		return Rec2100PQ
+	case "Rec2100HLG":
+		return Rec2100HLG
+	case "XyzD50":
+		return XyzD50
+	case "XyzD65":
+		return XyzD65
+	case "Xyz":
+		return XyzD65
+	case "XyzAbsD65":
+		return XyzAbsD65
+	case "XyYD50":
+		return XyYD50
+	case "XyYD65":
+		return XyYD65
+	case "XyY":
+		return XyYD65
+	case "LabD50":
+		return LabD50
+	case "Lab":
+		return LabD50
+	case "LchD50":
+		return LchD50
+	case "Lch":
+		return LchD50
+	case "LabD65":
+		return LabD65
+	case "LchD65":
+		return LchD65
+	case "LuvD50":
+		return LuvD50
+	case "Luv":
+		return LuvD50
+	case "LchuvD50":
+		return LchuvD50
+	case "Lchuv":
+		return LchuvD50
+	case "LuvD65":
+		return LuvD65
+	case "LchuvD65":
+		return LchuvD65
+	case "Oklab":
+		return Oklab
+	case "Oklch":
+		return Oklch
+	case "Hsl":
+		return Hsl
+	case "Hsv":
+		return Hsv
+	case "Hwb":
+		return Hwb
+	default:
+		return Invalid
+	}
+}
+
+func LookupCssName(name string) Space {
+	const (
+		minLen = 3
+		maxLen = 19
+	)
+	if len(name) < minLen || len(name) > maxLen {
+		return Invalid
+	}
+	var buf [maxLen]byte
+	n := copy(buf[:], name)
+	ascii.ToLowerBytes(buf[:n])
+
+	switch string(buf[:n]) {
+	case "srgb":
+		return Srgb
+	case "srgb-linear":
+		return LinearSrgb
+	case "display-p3":
+		return DisplayP3
+	case "display-p3-linear":
+		return LinearDisplayP3
+	case "a98-rgb":
+		return A98
+	case "a98-rgb-linear":
+		return LinearA98
+	case "prophoto-rgb":
+		return ProPhoto
+	case "prophoto-rgb-linear":
+		return LinearProPhoto
+	case "rec2020":
+		return Rec2020
+	case "rec2020-oetf":
+		return Rec2020OETF
+	case "rec2020-linear":
+		return LinearRec2020
+	case "rec2100-linear":
+		return LinearRec2100
+	case "rec2100-pq":
+		return Rec2100PQ
+	case "rec2100-hlg":
+		return Rec2100HLG
+	case "xyz-d50":
+		return XyzD50
+	case "xyz-d65":
+		return XyzD65
+	case "xyz":
+		return XyzD65
+	case "xyz-abs-d65":
+		return XyzAbsD65
+	case "xyy-d50":
+		return XyYD50
+	case "xyy-d65":
+		return XyYD65
+	case "xyy":
+		return XyYD65
+	case "lab":
+		return LabD50
+	case "lab-d50":
+		return LabD50
+	case "lch":
+		return LchD50
+	case "lch-d50":
+		return LchD50
+	case "lab-d65":
+		return LabD65
+	case "lch-d65":
+		return LchD65
+	case "luv":
+		return LuvD50
+	case "luv-d50":
+		return LuvD50
+	case "lchuv":
+		return LchuvD50
+	case "lchuv-d50":
+		return LchuvD50
+	case "luv-d65":
+		return LuvD65
+	case "lchuv-d65":
+		return LchuvD65
+	case "oklab":
+		return Oklab
+	case "oklch":
+		return Oklch
+	case "hsl":
+		return Hsl
+	case "hsv":
+		return Hsv
+	case "hwb":
+		return Hwb
+	default:
+		return Invalid
 	}
 }

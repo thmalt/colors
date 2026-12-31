@@ -8,7 +8,7 @@ import (
 	"colors.thma.dev/internal/ascii"
 )
 
-const MaxChannelCount = 4
+const MaxChannelCount = 3
 
 type (
 	ChIdent    uint8
@@ -106,7 +106,7 @@ func (ch ChIdent) String() string {
 	}
 }
 
-func LookupChIdentFlags(ident string) ChIdent {
+func LookupChIdent(ident string) ChIdent {
 	switch len(ident) {
 	case 1:
 		switch ident[0] | ('a' - 'A') {

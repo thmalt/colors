@@ -14,11 +14,6 @@ func GenerateRootPkg(ctx *Context) {
 
 	w := newWriter(ctx, pkg)
 
-	emitGoFile(ctx, w, "color", func(w *writer.GoWriter) {
-		genRootPkgColor(ctx, w)
-		genRootPkgColorChannel(ctx, w)
-	})
-
 	emitGoFile(ctx, w, "color_convert", func(w *writer.GoWriter) {
 		genRootPkgColorConvertPublicMethods(ctx, w)
 	})

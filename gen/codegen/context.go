@@ -211,6 +211,13 @@ func (ctx *Context) buildSpaces() {
 			continue
 		}
 
+		if n := s.ChannelCount(); n != colorChannelCount {
+			log.Fatalf(
+				"color space %q has %d channels, expected %d",
+				s.Name, n, colorChannelCount,
+			)
+		}
+
 		if eq := ctx.SpaceByName(s.Equivalent); eq != nil {
 			if slices.Contains(eq.Equivalents, s.Name) {
 				log.Fatalln("duplicate space equivalent:", s.Name, " -> ", eq.Name)
@@ -227,7 +234,7 @@ func (ctx *Context) buildSpaces() {
 		maxCssNameLength = max(maxCssNameLength, len(s.CssName))
 	}
 
-	ctx.MaxChannelCount = max(MinGeneratedChannelCount, maxChannelCount)
+	ctx.MaxChannelCount = maxChannelCount
 	ctx.MaxCssNameLength = maxCssNameLength
 	ctx.BuiltSpaces = out
 }

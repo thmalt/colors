@@ -2,6 +2,7 @@ package codegen
 
 import (
 	"log"
+	"math"
 
 	"colors.thma.dev/gen/codegen/model"
 	"colors.thma.dev/gen/codegen/writer"
@@ -19,6 +20,7 @@ func GenerateSpacePkg(ctx *Context) {
 		w.Import("strconv")
 
 		genSpacePkgSpace(ctx, w)
+		genSpacePkgLookupFunc(ctx, w)
 	})
 
 	emitGoFile(ctx, w, pkg.Name+"_info", func(w *writer.GoWriter) {
@@ -123,22 +125,107 @@ func genSpacePkgSpace(ctx *Context, w *writer.GoWriter) {
 	w.Method("s Space", "String")
 	w.FuncResults("string")
 	w.FuncBody()
-
 	w.Switch("s")
 	w.Case(nameInvalid)
 	w.Return('"', nameInvalid, '"')
-
 	for _, space := range ctx.BuiltSpaces {
 		w.Case(space.Name)
 		w.Return('"', space.Name, '"')
 	}
-
 	w.Default()
-
 	w.Return(`"Space(" + strconv.FormatUint(uint64(s), 10) + ")"`)
-
+	w.End()
 	w.End()
 
+	w.Separate()
+	w.Method("s Space", "Name")
+	w.FuncResults("string")
+	w.FuncBody()
+	w.Switch("s")
+	w.Case(nameInvalid)
+	w.Returnf(`"%s"`, nameInvalid)
+	for _, space := range ctx.BuiltSpaces {
+		w.Case(space.Name)
+		w.Return('"', space.CssName, '"')
+	}
+	w.Default()
+	w.Return(`""`)
+	w.End()
+	w.End()
+
+	w.Separate()
+	w.Method("s Space", "CssName")
+	w.FuncResults("string")
+	w.FuncBody()
+	w.Switch("s")
+	w.Case(nameInvalid)
+	w.Return(`""`)
+	for _, space := range ctx.BuiltSpaces {
+		w.Case(space.Name)
+		w.Return('"', space.CssName, '"')
+	}
+	w.Default()
+	w.Return(`""`)
+	w.End()
+	w.End()
+}
+
+func genSpacePkgLookupFunc(ctx *Context, w *writer.GoWriter) {
+	minCssName, maxCssName := math.MaxInt, 0
+
+	w.Separate()
+	w.Func("LookupName")
+	w.FuncParams("name string")
+	w.FuncResults("Space")
+	w.FuncBody()
+	w.Switch("name")
+	for _, space := range ctx.BuiltSpaces {
+		w.Casef(`"%s"`, space.Name)
+		w.Return(space.Name)
+		minCssName, maxCssName = min(minCssName, len(space.CssName)), max(maxCssName, len(space.CssName))
+		for _, alias := range space.Aliases {
+			w.Casef(`"%s"`, alias)
+			w.Return(space.Name)
+		}
+		for _, alias := range space.CssAliases {
+			minCssName, maxCssName = min(minCssName, len(alias)), max(maxCssName, len(alias))
+		}
+	}
+	w.Default()
+	w.Return(nameInvalid)
+	w.End()
+	w.End()
+
+	w.Import("/internal/ascii")
+
+	w.Separate()
+	w.Func("LookupCssName")
+	w.FuncParams("name string")
+	w.FuncResults("Space")
+	w.FuncBody()
+	w.BeginGroup("const ")
+	w.LineWrite("minLen = ", minCssName)
+	w.LineWrite("maxLen = ", maxCssName)
+	w.End()
+	w.If("len(name) < minLen || len(name) > maxLen")
+	w.Return(nameInvalid)
+	w.End()
+	w.LineWriteln("var buf [maxLen]byte")
+	w.LineWriteln("n := copy(buf[:], name)")
+	w.LineWriteln("ascii.ToLowerBytes(buf[:n])")
+	w.Separate()
+	w.Switch("string(buf[:n])")
+	for _, space := range ctx.BuiltSpaces {
+		w.Casef(`"%s"`, space.CssName)
+		w.Return(space.Name)
+		for _, alias := range space.CssAliases {
+			w.Casef(`"%s"`, alias)
+			w.Return(space.Name)
+		}
+	}
+	w.Default()
+	w.Return(nameInvalid)
+	w.End()
 	w.End()
 }
 

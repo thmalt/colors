@@ -132,8 +132,6 @@ func (c Color) appendDebug(buf []byte, prec int, unhandled bool) []byte {
 	buf = appendFloat(buf, c.c2, prec)
 	buf = append(buf, ' ')
 	buf = appendFloat(buf, c.c3, prec)
-	buf = append(buf, ' ')
-	buf = appendFloat(buf, c.c4, prec)
 	buf = append(buf, " / "...)
 	buf = appendFloat(buf, c.alpha, prec)
 	buf = append(buf, ']')
